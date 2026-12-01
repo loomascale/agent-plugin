@@ -36,6 +36,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "Google Ads audit for PPC: campaigns, search terms and conversion tracking; find wasted ad spend and negative keywords",
       "Manage Google Ads Search, Shopping and Performance Max campaigns, ads, keywords, bids and budgets after approval",

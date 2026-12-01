@@ -21,6 +21,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "YouTube ad views, view rate, cost per view, clicks and conversions by account, campaign, ad group or ad, vs prior period",
       "Demand Gen results split by YouTube surface: in-stream, in-feed and Shorts, with 25/50/75/100% watch rates",

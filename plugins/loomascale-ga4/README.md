@@ -10,7 +10,7 @@ other Google sources, with GA4 offered first when you connect.
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/ga4` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin’s first suggested prompt or use `$getting-started-ga4` to compare two weeks of sessions and key events. See the [Google Analytics 4 getting-started skill](skills/getting-started-ga4/SKILL.md).
+Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a first weekly snapshot. See the [getting-started skill](skills/getting-started/SKILL.md).
 
 ## What it does
 
@@ -73,10 +73,17 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 
 ## Skills
 
+These are the all-in plugin's skills, shared as is.
+
 | Skill | What it covers |
 |---|---|
-| `ga4-insights` | Explain changes in the user's Google Analytics 4 (GA4) traffic, engagement, key events, revenue and funnel performance using connected LoomaScale reports. |
-| `loomascale-ga4` | Analyze and configure the user's connected Google Analytics 4 (GA4) properties with LoomaScale. |
+| [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a weekly snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
+| [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
+| `cross-source-insights` | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP, early access) evidence. |
+| `loomascale` | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP, early access). |
+| [`gbp-profile-audit`](skills/gbp-profile-audit/SKILL.md) | Audit a Google Business Profile location for missing or outdated details and rank what to complete first. Read-only until you approve a change. |
+| [`gbp-review-management`](skills/gbp-review-management/SKILL.md) | Analyze Google reviews, draft a personal reply to each and publish a reply only after you approve its exact text. |
+| [`gbp-local-seo-report`](skills/gbp-local-seo-report/SKILL.md) | Compare Google Search and Maps impressions, calls, direction requests and website clicks period over period, with the search keywords that showed your profile. |
 
 ## Questions
 

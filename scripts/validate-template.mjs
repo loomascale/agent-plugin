@@ -6,6 +6,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
+import { SHARED_SKILL_PLUGINS, SOURCE_PLUGIN, skillDrift, sourceSkillsDir } from "./shared-skills.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const repoRoot = path.resolve(path.dirname(scriptPath), "..");
@@ -277,6 +278,42 @@ function resolveMarketplaceSource(source, pluginRoot) {
   return `${normalizedRoot}/${normalizedSource}`;
 }
 
+// The all-in plugin's skills stay a real directory at plugins/loomascale/skills, where every
+// host reads them: Codex through its manifest's skills path, Grok Build and Antigravity from
+// the plugin's own skills/ dir, Gemini CLI through the root skills symlink. The slice plugins
+// listed in shared-skills.mjs carry generated copies, which must match.
+async function validateSharedSkills() {
+  const source = sourceSkillsDir();
+  const stat = await fs.lstat(source).catch(() => null);
+  if (!stat || !stat.isDirectory() || stat.isSymbolicLink()) {
+    addError(`plugins/${SOURCE_PLUGIN}/skills must be a real directory (the shared skills source).`);
+    return;
+  }
+  if (!(await pathExists(path.join(source, "getting-started", "SKILL.md")))) {
+    addError(`plugins/${SOURCE_PLUGIN}/skills/getting-started/SKILL.md is missing.`);
+  }
+  const rootLink = path.join(repoRoot, "skills");
+  const linkTarget = await fs.realpath(rootLink).catch(() => null);
+  if (linkTarget !== (await fs.realpath(source))) {
+    addError(`Root skills (Gemini CLI) must resolve to plugins/${SOURCE_PLUGIN}/skills.`);
+  }
+  for (const dir of [".codex-plugin", ".claude-plugin", ".cursor-plugin", ".grok-plugin", ".antigravity-plugin"]) {
+    const manifestPath = path.join(repoRoot, "plugins", SOURCE_PLUGIN, dir, "plugin.json");
+    if (!(await pathExists(manifestPath))) continue;
+    const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
+    const declared = typeof manifest.skills === "string" ? manifest.skills : "./skills/";
+    const resolved = path.resolve(path.join(repoRoot, "plugins", SOURCE_PLUGIN), declared);
+    if ((await fs.realpath(resolved).catch(() => null)) !== (await fs.realpath(source))) {
+      addError(`plugins/${SOURCE_PLUGIN}/${dir}/plugin.json skills path "${declared}" does not resolve to its skills directory.`);
+    }
+  }
+  for (const plugin of SHARED_SKILL_PLUGINS) {
+    for (const problem of skillDrift(plugin)) {
+      addError(`${problem}; run \`node scripts/shared-skills.mjs\`.`);
+    }
+  }
+}
+
 async function main() {
   const marketplacePath = path.join(repoRoot, ".cursor-plugin", "marketplace.json");
   const marketplace = await readJsonFile(marketplacePath, "Marketplace manifest");
@@ -393,6 +430,7 @@ async function main() {
     }
   }
 
+  await validateSharedSkills();
   summarizeAndExit();
 }
 

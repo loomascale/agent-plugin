@@ -22,6 +22,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "Google Business Profile (GBP, formerly Google My Business or GMB): accounts, locations and full profile details",
       "Local SEO performance: Google Search and Maps impressions, calls, direction requests and website clicks by day",

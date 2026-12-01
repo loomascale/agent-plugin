@@ -21,6 +21,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "See which pixels (datasets) your ad account uses, when each last received an event, and your custom conversions",
       "Count PageView, Lead, Purchase and other events over the last seven days, by browser pixel and Conversions API",

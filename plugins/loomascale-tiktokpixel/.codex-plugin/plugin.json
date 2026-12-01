@@ -21,6 +21,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "See the pixels of your TikTok ad account, how each was set up and the events each defines",
       "Count each event received over up to 30 days, by browser pixel and Events API, with events attributed to ads",

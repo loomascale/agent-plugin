@@ -32,6 +32,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "Merchant Center diagnostics: account issues and product disapprovals by destination and country",
       "Disapproved, pending and active products with Google's item issues and help links",
@@ -48,7 +49,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started-gmc to check my Merchant Center connection and show how many products are eligible to appear in Shopping.",
+      "Use $getting-started to check my Merchant Center connection and show how many products are eligible to appear in Shopping.",
       "Audit my Merchant Center product feeds for processing errors and failed fetches. Don't change anything.",
       "Which products get the most clicks from Google Shopping ads and free listings in my Merchant Center account?"
     ],

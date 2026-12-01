@@ -21,6 +21,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "Queries in positions 4 to 20 ranked by the clicks a top-3 position would add, brand terms excluded",
       "Page-one queries and pages whose titles earn fewer clicks than their position should",

@@ -32,6 +32,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "Audit Google Tag Manager conversion tracking in the published container or a named draft workspace",
       "Find paused tags, missing firing triggers and possible duplicate GA4 configuration or Google tags",
@@ -48,7 +49,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started-gtm to check my Tag Manager connection and show what tracking is published in my container.",
+      "Use $getting-started to check my Tag Manager connection and show what tracking is published in my container.",
       "Create a GA4 generate_lead event tag in my GTM Default Workspace. Ask me which trigger to use. Do not publish.",
       "Show unpublished changes in my GTM workspace and compare a saved version with the live container. Do not publish."
     ],

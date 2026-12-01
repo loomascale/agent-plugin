@@ -22,6 +22,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "Find a competitor's Google advertiser or Facebook Page by brand, company or Page name",
       "List the Google ads associated with a competitor website or advertiser, by country and date range",

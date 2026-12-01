@@ -32,6 +32,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "Google Search Console property discovery with access and verification status",
       "SEO reports: clicks, impressions, CTR and average keyword position by query, page, country, device and date",
@@ -48,7 +49,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started-gsc to check my Search Console connection and compare two weeks of organic clicks and impressions.",
+      "Use $getting-started to check my Search Console connection and compare two weeks of organic clicks and impressions.",
       "Find non-brand keywords with high impressions and low CTR in my Search Console data.",
       "Is my homepage indexed in Google? Check its canonical URL and my sitemap errors in Search Console."
     ],
@@ -61,7 +62,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-gsc",
   "skills": "./skills/",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "extensions": {
     "com.openai": {
       "review": {

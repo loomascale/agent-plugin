@@ -25,6 +25,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "TikTok Ads performance: spend, conversions and cost per conversion by campaign, ad group or ad",
       "Video creative analysis: hook rate, hold rate and completion rate by ad, video or Smart+ creative",

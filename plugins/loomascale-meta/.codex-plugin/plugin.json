@@ -26,6 +26,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "Meta Ads performance: spend, results, CPA and ROAS by campaign, ad set, ad, placement, age or gender",
       "Wasted spend: ad sets and ads spending without results",

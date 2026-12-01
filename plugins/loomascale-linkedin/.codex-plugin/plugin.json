@@ -21,6 +21,7 @@
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
     "capabilities": [
       "Campaign, campaign group and creative reports with leads, conversions and cost per lead, compared with prior period",
       "Leads and spend by job title, seniority, industry, company, job function, company size or country",
