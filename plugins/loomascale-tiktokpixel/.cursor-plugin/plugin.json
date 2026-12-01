@@ -1,7 +1,7 @@
 {
   "name": "loomascale-tiktokpixel",
   "displayName": "TikTok Pixel MCP by LoomaScale",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TikTok Pixel MCP for Cursor: pixel and Events API event counts, attributed events, pixel-to-ad-group mapping and TikTok's tracking diagnostics. Read-only.",
   "author": {
     "name": "LoomaScale"

@@ -1,6 +1,6 @@
 {
   "name": "loomascale-keywords",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Research Google Ads keywords with Keyword Planner data: new keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit. Read-only.",
   "author": {
     "name": "LoomaScale",
