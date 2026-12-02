@@ -1,6 +1,6 @@
 {
   "name": "loomascale-tiktokpixel",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Check TikTok Pixel and Events API health: browser vs server event counts, attributed events and TikTok's tracking diagnostics. Read-only.",
   "author": {
     "name": "LoomaScale",
