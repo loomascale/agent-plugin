@@ -1,7 +1,7 @@
 interface:
   display_name: "Getting started with Google Business Profile"
   short_description: "Find your biggest local visibility opportunities"
-  default_prompt: "Use $getting-started-gbp to analyze my Google Business Profile and show me the biggest opportunities to improve my local visibility."
+  default_prompt: "Use $getting-started-gbp to analyze my Google Business Profile and show my biggest opportunities to improve local visibility."
 
 dependencies:
   tools:

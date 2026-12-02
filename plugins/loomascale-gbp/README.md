@@ -25,7 +25,7 @@ Choose the plugin’s first suggested prompt or use `$getting-started-gbp` to se
 
 ## Example prompts
 
-- "Use $getting-started-gbp to analyze my Google Business Profile and show me the biggest opportunities to improve my local visibility."
+- "Use $getting-started-gbp to analyze my Google Business Profile and show my biggest opportunities to improve local visibility."
 - "Show my recent Google reviews that have no owner reply and draft a reply to each. Don't publish anything until I approve."
 - "Compare my Google Business Profile impressions, calls and direction requests for the last 30 days with the 30 days before."
 

@@ -11,12 +11,16 @@ The OpenAI plugin portal (platform.openai.com -> Plugins) validates every
   the limit, the upload fails with "Description must be 4,000 characters or fewer." Cut
   sentences that repeat another section first; keep every question heading, capability claim
   and stated limit. Aim for about 3,900 so a small edit does not tip it over.
+- **`interface.defaultPrompt` (conversation starters): each entry must be 128 characters or
+  fewer.** Over the limit, the upload fails with "Conversation starter N: Prompt must be 128
+  characters or fewer." The same prompt usually also lives in the plugin's `README.md` and the
+  skill's `agents/openai.yaml` `default_prompt`; change all copies together.
 
 Check every plugin before building:
 
 ```bash
 for f in plugins/*/.codex-plugin/plugin.json; do
-  node -e 'const f=process.argv[1],m=require("./"+f);for(const c of m.interface.capabilities||[])if(c.length>120)console.log(f,"capability",c.length,c);const l=(m.interface.longDescription||"").length;if(l>4000)console.log(f,"longDescription",l)' "$f"
+  node -e 'const f=process.argv[1],m=require("./"+f);for(const c of m.interface.capabilities||[])if(c.length>120)console.log(f,"capability",c.length,c);const l=(m.interface.longDescription||"").length;if(l>4000)console.log(f,"longDescription",l);(m.interface.defaultPrompt||[]).forEach((p,i)=>{if(p.length>128)console.log(f,"defaultPrompt",i+1,p.length,p)})' "$f"
 done
 ```
 
