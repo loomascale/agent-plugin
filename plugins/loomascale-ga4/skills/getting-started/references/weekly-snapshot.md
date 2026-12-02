@@ -29,11 +29,12 @@ For the selected account use one comparison call when supported, otherwise one t
 | Meta Ads | `meta_get_insights`, account level. Read spend, clicks and a single consistently reported outcome. Label purchases and cost per purchase when purchases are the available outcome. |
 | TikTok Ads | `tiktok_get_performance`, one advertiser, `ACCOUNT` level and `TOTAL` granularity. Request spend, clicks and conversions. |
 | LinkedIn Ads | `linkedin_get_insights`, account level, `metric_set="conversions"`, `compare_previous_period=true`. |
+| Reddit Ads | `reddit_get_performance`, one ad account, `ACCOUNT` level, one call per window. Read spend, clicks and key conversions. |
 | Google Analytics 4 (GA4) | `ga4_run_report`, two date ranges, no breakdown. Show sessions and `keyEvents` (events marked as conversions). |
 | Google Search Console | `gsc_compare_periods` with no dimensions. Compare organic clicks and impressions for two complete weeks of final data, normally ending three days ago in Pacific time. |
 | Google Merchant Center | `gmc_get_account_health`. Use a returned destination/country and its active, pending or disapproved product counts or a named issue. Label it “Product visibility now” with its as-of date. Avoid summing overlapping destinations or implying a weekly change. |
 | Google Tag Manager | GTM has configuration data only. Use `gtm_get_container` for a current snapshot of the published version, tags and triggers. Label it “Published tracking setup” with its as-of date. If nothing is published, say so. |
-| Google Business Profile (early access) | `gbp_get_performance` for one location, called once per window because there is no compare tool. Show Search impressions, Maps impressions, calls, direction requests and website clicks. If the latest days return no values, shift both windows back together and label the dates. Skip this source when the catalog does not offer it to the user. |
+| Google Business Profile | `gbp_get_performance` for one location, called once per window because there is no compare tool. Show Search impressions, Maps impressions, calls, direction requests and website clicks. If the latest days return no values, shift both windows back together and label the dates. Skip this source when the catalog does not offer it to the user. |
 
 For ads, show **spend, clicks, conversions and cost per conversion**. Divide period spend by period conversions, in the account currency. Use the same outcome and attribution basis in both windows. An unavailable outcome or a zero denominator gives “—” with a brief reason. Preserve an explicitly reported zero. If a tool flags withheld conversions, suppress dependent figures too.
 

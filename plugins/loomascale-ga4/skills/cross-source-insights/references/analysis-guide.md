@@ -9,7 +9,7 @@ drill down where the largest material change occurs.
 | Sources | Matching rule | Evidence limit |
 |---|---|---|
 | Google Ads + GA4 | Verify the property/account relationship with `ga4_list_google_ads_links`. In ordinary GA4 reports, use `sessionGoogleAdsCustomerId` and `sessionGoogleAdsCampaignId` when supported. Match to the explicit Ads customer ID and campaign ID, preserving IDs as strings. | A linked manager is not itself a matching client. Confirm the selected client and report IDs. Links do not guarantee populated dimensions or identical attribution. |
-| Meta Ads, TikTok Ads or LinkedIn Ads + GA4 | Inspect observed source/medium and manual campaign/UTM dimensions in GA4 and the campaign's tracking configuration when exposed. Prefer an explicit campaign ID recorded in a supported dimension or a verified, unique UTM mapping. | No automatic campaign join exists merely because both connections are present. Never fuzzy-match campaign names. Without a verified mapping, compare at the supported channel level and label the limitation. |
+| Meta Ads, TikTok Ads, LinkedIn Ads or Reddit Ads + GA4 | Inspect observed source/medium and manual campaign/UTM dimensions in GA4 and the campaign's tracking configuration when exposed. Prefer an explicit campaign ID recorded in a supported dimension or a verified, unique UTM mapping. | No automatic campaign join exists merely because both connections are present. Never fuzzy-match campaign names. Without a verified mapping, compare at the supported channel level and label the limitation. |
 | Campaigns + landing pages, devices or countries | Aggregate both inputs to the same verified keys, date grain and scope before joining. Check whether each key is unique on each side. | Joining campaign-level spend to several page/event rows repeats the cost. Do not allocate spend to pages, creatives or funnel steps without evidence for that allocation. |
 | Search Console + GA4 organic traffic | Verify the selected property covers the observed hostname/protocol/path; match page URLs to GA4 landing pages only after checking query strings, redirects and canonical variants. Filter GA4 to the intended organic source. | GSC clicks and GA4 sessions have different definitions, consent coverage, time zones and freshness. A Search Console query does not supply a GA4 session's keyword or establish keyword-level revenue. |
 | Merchant Center + Google Ads | Verify the campaign's merchant ID/feed label and match product identifiers at the available grain, including country/language/feed context where exposed. | Matching account names or an offer ID alone across feeds is insufficient. Current product disapproval does not establish historical eligibility during an earlier performance period. |
@@ -119,8 +119,7 @@ Merchant Center write tools, used only when the user asks for a change.
 
 ## How does local visibility relate to ads, search and site visits?
 
-Google Business Profile is in early access (preview); use these checks only when its
-tools are exposed. Resolve one location, then pick the check the question needs:
+Use these checks only when the Google Business Profile tools are exposed. Resolve one location, then pick the check the question needs:
 
 - Paid coverage of local demand: list the profile's search keywords for the last three
   full months and compare them with Google Ads search terms for the same months. Terms

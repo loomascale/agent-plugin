@@ -6,9 +6,6 @@ Profile locations through LoomaScale to analyze local SEO performance on Google 
 and Maps, read and answer Google reviews, and update your business listing after you
 approve each change.
 
-Google Business Profile is in early access (preview) on LoomaScale. The connection may
-not be offered to every account yet, and profile changes are in a separate write preview.
-
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/gbp` and
 ships skills that tell the model how to use its tools safely.
 
@@ -35,7 +32,7 @@ Choose the plugin’s first suggested prompt or use `$getting-started-gbp` to se
 ## Install
 
 You need a [LoomaScale](https://loomascale.com) account with Google Business Profile
-connected. During early access the connection may not be offered to your account yet.
+connected.
 
 Claude Code:
 
@@ -121,7 +118,7 @@ Network endpoints:
 - `https://api.loomascale.com/.well-known/oauth-authorization-server` and `/.well-known/oauth-protected-resource`: discovery metadata
 - `https://loomascale.com/oauth-consent`: sign-in and consent screen
 
-Your Google, Meta, TikTok and LinkedIn connections live in the LoomaScale dashboard, not in
+Your Google, Meta, TikTok, LinkedIn and Reddit connections live in the LoomaScale dashboard, not in
 this plugin. Changes run only after you approve them.
 
 ## Files

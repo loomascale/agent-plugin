@@ -2,7 +2,7 @@
   "author": {
     "name": "LoomaScale"
   },
-  "description": "Manage Google Business Profile in ChatGPT: analyze local SEO performance, reply to Google reviews and update business listings on approval. Early access.",
+  "description": "Manage Google Business Profile in ChatGPT: analyze local SEO performance, reply to Google reviews and update business listings on approval.",
   "keywords": [
     "google business profile",
     "google my business",
@@ -32,8 +32,7 @@
       "Review management: draft a personal reply to each review and publish it only after you approve the exact text",
       "Reputation management: find unanswered and low-rated reviews and recurring themes in customer feedback",
       "Business listing audit: missing description, hours, categories, attributes, phone or website link",
-      "Update description, website, phones, hours, categories and attributes after a dry run and your approval",
-      "Early access (preview) on LoomaScale: the connection may not be offered to every account yet"
+      "Update description, website, phones, hours, categories and attributes after a dry run and your approval"
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
@@ -41,7 +40,7 @@
       "Show my recent Google reviews that have no owner reply and draft a reply to each. Don't publish anything until I approve.",
       "Audit my Google Business Profile listing for missing details and tell me what to complete first. Don't change anything."
     ],
-    "longDescription": "Manage Google Business Profile (GBP, formerly Google My Business) in ChatGPT with LoomaScale. Analyze local SEO performance on Google Search and Maps, read and answer Google reviews, and update your business listing after you approve each change. Built for local businesses, multi-location brands and agencies.\n\nIs this available to everyone?\nGoogle Business Profile is in early access (preview) on LoomaScale. The connection may not be offered to every account yet, and profile changes are in a separate write preview.\n\nHow visible is my business on Google?\nReport daily impressions on Google Search and Google Maps, split by desktop and mobile, with calls, direction requests, website clicks, messages, bookings and food menu clicks where they apply. Read up to 20 locations at once. To compare two periods, the assistant reads both and calculates the change.\n\nWhich searches show my business?\nList the monthly search terms that showed your profile. Google reports an exact impression count or a privacy threshold that means \"fewer than\" a given number; a threshold is never shown as an exact count. These are your own discovery terms, not market search volume or ranking positions.\n\nWhat do customers say in reviews?\nRead reviews across locations with rating, comment, date and any owner reply. The assistant can summarize sentiment and recurring themes, find unanswered or low-rated reviews and draft a personal reply to each. A draft is published only after you approve its exact text. Publishing replaces an existing owner reply. There is no automatic reply.\n\nIs my business listing complete?\nAudit the description, website link, phone numbers, regular and special hours, categories, services and attributes of a location, and see which categories and attributes Google allows for it.\n\nCan it change my profile?\nOn request, update the description, website link, phone numbers, opening hours, categories and attributes. Every change starts as a dry run that shows the current value and the proposed value, and is applied only after you approve it in the conversation. Google may review an edit before it appears.\n\nWhat are the limits?\nThe plugin does not create, verify or delete locations, change the business name or address, or delete reviews. Changes are refused on suspended or disabled locations. It cannot guarantee a higher position in local search results.\n\nHow do I connect Google Business Profile?\nSign in to LoomaScale and authorize your Google Business Profile through Google, then ask your question in ChatGPT. Helper tools check your usage allowance or send a feature request when you ask.\n\nLoomaScale is an independent product and is not affiliated with or endorsed by Google.",
+    "longDescription": "Manage Google Business Profile (GBP, formerly Google My Business) in ChatGPT with LoomaScale. Analyze local SEO performance on Google Search and Maps, read and answer Google reviews, and update your business listing after you approve each change. Built for local businesses, multi-location brands and agencies.\n\nHow visible is my business on Google?\nReport daily impressions on Google Search and Google Maps, split by desktop and mobile, with calls, direction requests, website clicks, messages, bookings and food menu clicks where they apply. Read up to 20 locations at once. To compare two periods, the assistant reads both and calculates the change.\n\nWhich searches show my business?\nList the monthly search terms that showed your profile. Google reports an exact impression count or a privacy threshold that means \"fewer than\" a given number; a threshold is never shown as an exact count. These are your own discovery terms, not market search volume or ranking positions.\n\nWhat do customers say in reviews?\nRead reviews across locations with rating, comment, date and any owner reply. The assistant can summarize sentiment and recurring themes, find unanswered or low-rated reviews and draft a personal reply to each. A draft is published only after you approve its exact text. Publishing replaces an existing owner reply. There is no automatic reply.\n\nIs my business listing complete?\nAudit the description, website link, phone numbers, regular and special hours, categories, services and attributes of a location, and see which categories and attributes Google allows for it.\n\nCan it change my profile?\nOn request, update the description, website link, phone numbers, opening hours, categories and attributes. Every change starts as a dry run that shows the current value and the proposed value, and is applied only after you approve it in the conversation. Google may review an edit before it appears.\n\nWhat are the limits?\nThe plugin does not create, verify or delete locations, change the business name or address, or delete reviews. Changes are refused on suspended or disabled locations. It cannot guarantee a higher position in local search results.\n\nHow do I connect Google Business Profile?\nSign in to LoomaScale and authorize your Google Business Profile through Google, then ask your question in ChatGPT. Helper tools check your usage allowance or send a feature request when you ask.\n\nLoomaScale is an independent product and is not affiliated with or endorsed by Google.",
     "privacyPolicyURL": "https://loomascale.com/privacy",
     "supportURL": "https://loomascale.com/contact",
     "termsOfServiceURL": "https://loomascale.com/terms",
@@ -50,7 +49,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-gbp",
   "skills": "./skills/",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "extensions": {
     "com.openai": {
       "review": {

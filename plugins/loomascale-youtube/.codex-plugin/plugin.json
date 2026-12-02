@@ -16,7 +16,7 @@
     "youtube advertising"
   ],
   "interface": {
-    "displayName": "YouTube Ads | LoomaScale",
+    "displayName": "YouTube Ads & Demand Gen Looma",
     "shortDescription": "Report and run YouTube ads",
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
@@ -45,7 +45,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-youtube",
   "skills": "./skills/",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "extensions": {
     "com.openai": {
       "review": {

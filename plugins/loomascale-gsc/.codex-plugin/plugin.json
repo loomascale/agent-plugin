@@ -2,7 +2,7 @@
   "author": {
     "name": "LoomaScale"
   },
-  "description": "Google Search Console (GSC) SEO analysis in ChatGPT: compare organic search traffic, find keyword opportunities and low-CTR pages, and check URL indexing and sitemaps. Submit sitemaps and manage properties when you ask. Also includes Google Ads, Meta, TikTok and LinkedIn Ads tools.",
+  "description": "Google Search Console (GSC) SEO analysis in ChatGPT: compare organic search traffic, find keyword opportunities and low-CTR pages, and check URL indexing and sitemaps. Submit sitemaps and manage properties when you ask. Also includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
   "keywords": [
     "google search console",
     "search console",
@@ -27,7 +27,7 @@
     "google tag manager"
   ],
   "interface": {
-    "displayName": "Google Search Console | LoomaS",
+    "displayName": "Search Console GSC | LoomaS",
     "shortDescription": "SEO reports and indexing",
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
@@ -62,7 +62,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-gsc",
   "skills": "./skills/",
-  "version": "1.0.6",
+  "version": "1.0.8",
   "extensions": {
     "com.openai": {
       "review": {

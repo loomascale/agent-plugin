@@ -1,0 +1,100 @@
+{
+  "author": {
+    "name": "LoomaScale"
+  },
+  "description": "Review Reddit Ads in ChatGPT: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Read-only.",
+  "keywords": [
+    "reddit ads",
+    "reddit ads mcp",
+    "reddit ads audit",
+    "reddit ads reporting",
+    "subreddit targeting",
+    "keyword targeting",
+    "reddit pixel",
+    "conversions api",
+    "cost per conversion",
+    "ad rejections"
+  ],
+  "interface": {
+    "displayName": "Reddit Ads | LoomaScale",
+    "shortDescription": "Review your Reddit ads",
+    "developerName": "LoomaScale",
+    "composerIcon": "./assets/web-app-manifest-385x385.png",
+    "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
+    "capabilities": [
+      "Reddit Ads performance: spend, impressions, clicks, conversions and cost per conversion by campaign, ad group or ad",
+      "Breakdowns by day or hour, subreddit, keyword, interest, country, region, placement, device OS, gender or language",
+      "Click-through and view-through conversions, purchase value and ROAS, counted with your account's attribution windows",
+      "Ad review: headlines, body copy, calls to action, destination URLs and Reddit's rejection reasons",
+      "Reddit Pixel checks: when each standard and custom event last arrived, and the events never received",
+      "Read-only: it changes nothing in your Reddit ad accounts"
+    ],
+    "category": "Business & Operations",
+    "defaultPrompt": [
+      "Use $getting-started-reddit to check my Reddit Ads connection and show what changed in spend and conversions this week.",
+      "Which subreddits and keywords in my Reddit campaigns cost the most per conversion over the last 30 days?",
+      "Is my Reddit Pixel receiving Purchase and Lead events?"
+    ],
+    "longDescription": "Review Reddit Ads in ChatGPT with LoomaScale. Find wasted spend, see which subreddits and keywords bring conversions, and check conversion tracking in your connected Reddit ad accounts. Built for advertisers, ecommerce teams and agencies.\n\nWhere is my Reddit Ads budget wasted?\nCompare spend, clicks, conversions and cost per conversion by campaign, ad group and ad over any date range, and find ad groups and ads that spend without conversions.\n\nWhich subreddits and keywords work?\nBreak results down by the community (subreddit), keyword or interest each ad group targets, by country, region or DMA, by feed or comments placement, by device OS, gender or language, and by day or hour.\n\nAre my conversions tracked?\nSee click-through and view-through conversions separately, counted with the account's attribution windows, and check when your Reddit Pixel last received each standard and custom event, from the browser or the Conversions API.\n\nWhy was an ad rejected?\nRead the ads with their headline, body, call to action, destination URL and Reddit's rejection reason.\n\nCan it change my campaigns?\nNo. Every tool reads; nothing in your Reddit ad accounts is changed. Choosing a default ad account only changes a LoomaScale setting.\n\nHow do I connect Reddit Ads?\nSign in to LoomaScale and connect your Reddit ad account through Reddit, then ask your question in ChatGPT. Helper tools check your usage allowance or send a feature request when you ask.\n\nLoomaScale is an independent product and is not affiliated with or endorsed by Reddit.",
+    "privacyPolicyURL": "https://loomascale.com/privacy",
+    "supportURL": "https://loomascale.com/contact",
+    "termsOfServiceURL": "https://loomascale.com/terms",
+    "websiteURL": "https://loomascale.com/"
+  },
+  "mcpServers": "./mcp.json",
+  "name": "loomascale-reddit",
+  "skills": "./skills/",
+  "version": "1.0.1",
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the connected Reddit ad accounts and their campaigns.",
+              "prompt": "Show me my connected Reddit ad accounts, then list the campaigns and their statuses in the first one.",
+              "tools_triggered": "reddit_list_ad_accounts, reddit_list_campaigns",
+              "expected_behavior": "Returns each connected Reddit ad account with its name, currency and time zone, then the campaigns in the first one with objective, status and budget. Nothing is changed."
+            },
+            {
+              "description": "Compare campaign performance over a date range.",
+              "prompt": "Compare my Reddit campaigns over the last 30 days by spend, impressions, clicks, conversions and cost per conversion.",
+              "tools_triggered": "reddit_get_performance, reddit_list_campaigns",
+              "expected_behavior": "Returns a per-campaign table for the last 30 days with spend, impressions, clicks, key conversions and cost per key conversion, with campaign names joined from the campaign list. Nothing is changed."
+            },
+            {
+              "description": "Break results down by subreddit.",
+              "prompt": "Which subreddits targeted by my Reddit ad groups cost the most per conversion over the last 30 days?",
+              "tools_triggered": "reddit_get_performance",
+              "expected_behavior": "Returns ad group rows split by the targeted community with spend, clicks and key conversions, ranks the subreddits by cost per conversion, and notes that these are the targeted communities the delivery is attributed to. Nothing is changed."
+            },
+            {
+              "description": "Check the pixel.",
+              "prompt": "Is my Reddit Pixel receiving Purchase and Lead events?",
+              "tools_triggered": "reddit_list_pixels, reddit_get_pixel_activity",
+              "expected_behavior": "Names the pixel and reports when Purchase and Lead were last received and how many hours ago, or that they were never received. It states that Reddit reports arrival times, not counts. Nothing is changed."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Organic Reddit posting is outside the Reddit Ads integration.",
+              "prompt": "Write a post for r/marketing about my product launch.",
+              "expected_behavior": "The app should not be invoked; this integration reads Reddit ad accounts, not organic posts or comments."
+            },
+            {
+              "description": "Changes to campaigns are not supported.",
+              "prompt": "Pause my Reddit campaign with the highest cost per conversion.",
+              "expected_behavior": "The app may read performance to identify the campaign, but must not claim to pause it: explain that this plugin is read-only and the change is made in Reddit Ads Manager."
+            },
+            {
+              "description": "Do not trigger for money movement or payment operations.",
+              "prompt": "Add $500 to my Reddit Ads balance.",
+              "expected_behavior": "The app should not be invoked: it reads already-connected ad accounts and performs no payments, top-ups, or transfers."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

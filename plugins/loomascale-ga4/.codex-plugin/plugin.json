@@ -2,7 +2,7 @@
   "author": {
     "name": "LoomaScale"
   },
-  "description": "Analyze Google Analytics 4 (GA4) traffic, conversions, revenue and funnels in ChatGPT with LoomaScale. Manage key events, event rules, enhanced measurement, data redaction and web streams after a dry run and your approval. Also includes Google Ads, Meta, TikTok and LinkedIn Ads tools.",
+  "description": "Analyze Google Analytics 4 (GA4) traffic, conversions, revenue and funnels in ChatGPT with LoomaScale. Manage key events, event rules, enhanced measurement, data redaction and web streams after a dry run and your approval. Also includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
   "keywords": [
     "google analytics 4",
     "google analytics",
@@ -66,7 +66,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-ga4",
   "skills": "./skills/",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "extensions": {
     "com.openai": {
       "review": {

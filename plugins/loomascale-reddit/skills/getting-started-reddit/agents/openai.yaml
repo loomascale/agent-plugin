@@ -1,0 +1,15 @@
+interface:
+  display_name: "Getting started with Reddit Ads"
+  short_description: "See weekly Reddit Ads spend and cost per conversion"
+  default_prompt: "Use $getting-started-reddit to check my Reddit Ads connection and show what changed in spend and conversions this week."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-reddit"
+      description: "LoomaScale Reddit Ads connection and reporting tools"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/reddit"
+
+policy:
+  allow_implicit_invocation: true

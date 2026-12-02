@@ -5,8 +5,6 @@ description: Use on a first visit or setup recheck in the LoomaScale Google Busi
 
 # Getting started with Google Business Profile in LoomaScale
 
-Google Business Profile is in early access (preview) on LoomaScale. The connection may not be offered to every account yet.
-
 ## Check connection and access
 
 On this plugin’s `loomascale-gbp` connection, call `loomascale_list_data_sources` with `{}`, then `loomascale_get_user` with `{}`, even when the provider is disconnected. Use the Google Business Profile row with `tools_in_current_plugin: true`. A focused plugin normally returns `all_sources: false`. Keep reporting and in-chat tasks scoped to this source. Save the full catalog for the dashboard links below.
@@ -15,7 +13,7 @@ Proceed with an active trial, the Free plan, a paid plan or legacy access. The F
 
 For `not_connected`, offer **📍 Connect Google Business Profile** to see how customers find and contact the business on Google Search and Maps. Use the 📍 glyph on the button. Use its returned `connect_url` verbatim, falling back to `connections_url` or the [Google Business Profile connection in the LoomaScale dashboard](https://loomascale.com/dashboard/connections?source=business_profile). Use **Reconnect** for `needs_attention` and **Recheck** for an unknown or unavailable status. Let the user open the link, then offer **Recheck setup** to refresh both checks.
 
-If the catalog has no Google Business Profile row, or marks it unavailable for this user, say that the early access has not reached this account yet. Do not present that as a disconnected source or as zero activity.
+If the catalog has no Google Business Profile row, or marks it unavailable for this user, say that Google Business Profile is not available on this account. Do not present that as a disconnected source or as zero activity.
 
 ## How visible is my business on Google?
 
@@ -91,4 +89,4 @@ Use the returned `data_sources` for availability and status. Label a new source 
 | [Could my tracking miss or double-count conversions?](https://loomascale.com/dashboard/connections?source=tag_manager) | 🏷️ Google Tag Manager |
 | [Which searches show my site but earn few clicks?](https://loomascale.com/dashboard/connections?source=search_console) | 🔎 Google Search Console |
 | [What keeps my products from appearing in Shopping?](https://loomascale.com/dashboard/connections?source=merchant_center) | 🛍️ Google Merchant Center |
-| [How do local customers find and contact my business?](https://loomascale.com/dashboard/connections?source=business_profile) | 📍 Google Business Profile (early access) |
+| [How do local customers find and contact my business?](https://loomascale.com/dashboard/connections?source=business_profile) | 📍 Google Business Profile |

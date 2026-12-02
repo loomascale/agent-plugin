@@ -7,8 +7,8 @@ Google, Facebook and Instagram ads.
 
 The same connection also covers LinkedIn Ads, Google Analytics 4, Google Tag Manager,
 Google Search Console and Google Merchant Center for marketing analysis and supported
-account changes. Google Business Profile is in early access (preview): local visibility,
-Google reviews and approved listing updates, where the connection is offered to your account.
+account changes. Google Business Profile adds local visibility,
+Google reviews and approved listing updates.
 
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp` and
 ships skills that tell the model how to use its tools safely.
@@ -27,7 +27,7 @@ ships skills that tell the model how to use its tools safely.
 - Google Search Console (GSC) search analytics, URL indexing inspection, and sitemap and property management on request
 - Google Merchant Center (GMC) product issues and performance reporting
 - Google Tag Manager (GTM) tracking audits
-- Google Business Profile (early access): local visibility, Google reviews and approved listing updates
+- Google Business Profile: local visibility, Google reviews and approved listing updates
 - Cross-source performance analysis, attribution diagnostics and budget recommendations
 
 ## What can I do with the TikTok Ads MCP plugin?
@@ -151,8 +151,8 @@ For Claude Code, Codex, Grok Build and Hermes Agent, complete browser sign-in wh
 |---|---|
 | [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a weekly snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
 | [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
-| `cross-source-insights` | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP, early access) evidence. |
-| `loomascale` | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP, early access). |
+| `cross-source-insights` | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP) evidence. |
+| `loomascale` | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP). |
 | [`gbp-profile-audit`](skills/gbp-profile-audit/SKILL.md) | Audit a Google Business Profile location for missing or outdated details and rank what to complete first. Read-only until you approve a change. |
 | [`gbp-review-management`](skills/gbp-review-management/SKILL.md) | Analyze Google reviews, draft a personal reply to each and publish a reply only after you approve its exact text. |
 | [`gbp-local-seo-report`](skills/gbp-local-seo-report/SKILL.md) | Compare Google Search and Maps impressions, calls, direction requests and website clicks period over period, with the search keywords that showed your profile. |
@@ -167,7 +167,7 @@ Google Ads and Meta Ads campaigns start paused.
 
 ### Should I install this or a single-integration plugin?
 
-Install `loomascale` if you work across ads and analytics: it covers every integration on one connection. The single-integration plugins ([Meta Ads](../loomascale-meta), [Meta Pixel](../loomascale-metapixel), [TikTok Ads](../loomascale-tiktok), [TikTok Pixel](../loomascale-tiktokpixel), [LinkedIn Ads](../loomascale-linkedin), [Google Ads Keyword Planner](../loomascale-keywords), [Google and Meta Ad Library](../loomascale-adlibrary), [YouTube Ads](../loomascale-youtube), [Google Analytics 4](../loomascale-ga4), [Google Tag Manager](../loomascale-gtm), [Google Search Console](../loomascale-gsc), [SEO](../loomascale-seo), [Google Merchant Center](../loomascale-gmc), [Google Business Profile](../loomascale-gbp)) expose only that product's tools, which keeps the model focused when you need nothing else.
+Install `loomascale` if you work across ads and analytics: it covers every integration on one connection. The single-integration plugins ([Meta Ads](../loomascale-meta), [Meta Pixel](../loomascale-metapixel), [TikTok Ads](../loomascale-tiktok), [TikTok Pixel](../loomascale-tiktokpixel), [LinkedIn Ads](../loomascale-linkedin), [Reddit Ads](../loomascale-reddit), [Google Ads Keyword Planner](../loomascale-keywords), [Google and Meta Ad Library](../loomascale-adlibrary), [YouTube Ads](../loomascale-youtube), [Google Analytics 4](../loomascale-ga4), [Google Tag Manager](../loomascale-gtm), [Google Search Console](../loomascale-gsc), [SEO](../loomascale-seo), [Google Merchant Center](../loomascale-gmc), [Google Business Profile](../loomascale-gbp)) expose only that product's tools, which keeps the model focused when you need nothing else.
 
 ## How does authentication work?
 
@@ -182,7 +182,7 @@ Network endpoints:
 - `https://api.loomascale.com/.well-known/oauth-authorization-server` and `/.well-known/oauth-protected-resource`: discovery metadata
 - `https://loomascale.com/oauth-consent`: sign-in and consent screen
 
-Your Google, Meta, TikTok and LinkedIn connections live in the LoomaScale dashboard, not in
+Your Google, Meta, TikTok, LinkedIn and Reddit connections live in the LoomaScale dashboard, not in
 this plugin. Changes run only after you approve them.
 
 ## Files

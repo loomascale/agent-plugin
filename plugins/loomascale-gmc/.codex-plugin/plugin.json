@@ -2,7 +2,7 @@
   "author": {
     "name": "LoomaScale"
   },
-  "description": "Diagnose Google Merchant Center (GMC) product disapprovals and feed errors in ChatGPT. Review Google Shopping and free listings performance, then update eligible product data and feed settings on request. Also includes Google Ads, Meta, TikTok and LinkedIn Ads tools.",
+  "description": "Diagnose Google Merchant Center (GMC) product disapprovals and feed errors in ChatGPT. Review Google Shopping and free listings performance, then update eligible product data and feed settings on request. Also includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
   "keywords": [
     "google merchant center",
     "merchant center",
@@ -62,7 +62,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-gmc",
   "skills": "./skills/",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "extensions": {
     "com.openai": {
       "review": {

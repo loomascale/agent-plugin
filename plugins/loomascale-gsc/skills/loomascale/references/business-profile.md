@@ -2,8 +2,6 @@
 
 Shared between the Google Business Profile plugin and the all-in-one LoomaScale plugin; keep both copies in step.
 
-Google Business Profile is in early access (preview) on LoomaScale. The connection may not
-be offered to every account yet, and the write tools sit behind a separate write preview.
 Use the tools the session exposes; do not infer access from another Google connection.
 
 ## Business Profile: resolve the location first

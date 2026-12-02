@@ -1,8 +1,8 @@
 {
   "name": "loomascale-ga4",
   "displayName": "Google Analytics 4 (GA4) MCP by LoomaScale",
-  "version": "1.0.8",
-  "description": "Google Analytics 4 MCP for Cursor: analyze traffic, conversions, revenue and funnels. Change key events and stream settings after a dry run and approval. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools.",
+  "version": "1.0.9",
+  "description": "Google Analytics 4 MCP for Cursor: analyze traffic, conversions, revenue and funnels. Change key events and stream settings after a dry run and approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
   "author": {
     "name": "LoomaScale"
   },

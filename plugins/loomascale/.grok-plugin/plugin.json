@@ -1,7 +1,7 @@
 {
   "name": "loomascale",
-  "version": "1.2.3",
-  "description": "Audit Google Ads, Meta Ads and TikTok Ads with LoomaScale. Compare video performance, preview budget changes and research competitors' Google and Meta ads.",
+  "version": "1.2.4",
+  "description": "Audit Google Ads, Meta Ads, TikTok Ads and Reddit Ads with LoomaScale. Compare video performance, preview budget changes and research competitors' Google and Meta ads.",
   "author": {
     "name": "LoomaScale",
     "url": "https://loomascale.com"
@@ -32,6 +32,8 @@
     "tiktok ads reporting",
     "tiktok ads manager",
     "tiktok creative analytics",
+    "reddit ads",
+    "reddit ads mcp",
     "linkedin ads",
     "linkedin advertising",
     "google analytics",

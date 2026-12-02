@@ -1,14 +1,13 @@
 ---
 name: gbp-review-management
-description: Analyze Google reviews on a connected Google Business Profile (GBP) with LoomaScale, draft a personalized owner reply to each one and publish a reply only after the user approves its exact text. Use for unanswered reviews, low-rated reviews, review sentiment and themes, reputation management and replying to Google reviews. There is no automatic reply. Early access (preview).
+description: Analyze Google reviews on a connected Google Business Profile (GBP) with LoomaScale, draft a personalized owner reply to each one and publish a reply only after the user approves its exact text. Use for unanswered reviews, low-rated reviews, review sentiment and themes, reputation management and replying to Google reviews. There is no automatic reply.
 ---
 
 # Google review management
 
 Read the reviews of one or more Business Profile locations, show what customers
-say, draft replies and publish only what the user approves. Google Business
-Profile is in early access (preview) on LoomaScale and may not be offered to every
-account yet; if the `gbp_*` tools are absent, say so and stop.
+say, draft replies and publish only what the user approves. If the `gbp_*`
+tools are absent, say so and stop.
 
 Read [Business Profile tools](../loomascale/references/business-profile.md) for
 arguments, paging and the change rules.

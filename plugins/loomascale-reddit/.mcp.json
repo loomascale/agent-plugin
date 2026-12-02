@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "loomascale-reddit": {
+      "type": "http",
+      "url": "https://api.loomascale.com/mcp/reddit"
+    }
+  }
+}

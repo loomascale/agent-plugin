@@ -1,14 +1,13 @@
 ---
 name: gbp-local-seo-report
-description: Report local SEO performance for a connected Google Business Profile (GBP) with LoomaScale. Compare Google Search and Maps impressions, calls, direction requests, website clicks and other customer actions period over period, and list the search keywords that showed the profile. Use for local visibility reports, monthly local SEO reports, multi-location comparisons and questions about why calls or direction requests changed. Read-only. Early access (preview).
+description: Report local SEO performance for a connected Google Business Profile (GBP) with LoomaScale. Compare Google Search and Maps impressions, calls, direction requests, website clicks and other customer actions period over period, and list the search keywords that showed the profile. Use for local visibility reports, monthly local SEO reports, multi-location comparisons and questions about why calls or direction requests changed. Read-only.
 ---
 
 # Local SEO report
 
 Show how visible a business is on Google Search and Maps, what customers did, and
-how both changed against an earlier period. The report is read-only. Google
-Business Profile is in early access (preview) on LoomaScale and may not be offered
-to every account yet; if the `gbp_*` tools are absent, say so and stop.
+how both changed against an earlier period. The report is read-only. If the
+`gbp_*` tools are absent, say so and stop.
 
 Read [Business Profile tools](../loomascale/references/business-profile.md) for
 metrics, keyword thresholds and paging.

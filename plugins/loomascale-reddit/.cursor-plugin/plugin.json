@@ -1,0 +1,23 @@
+{
+  "name": "loomascale-reddit",
+  "displayName": "Reddit Ads MCP by LoomaScale",
+  "version": "1.0.1",
+  "description": "Reddit Ads MCP for Cursor: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Read-only.",
+  "author": {
+    "name": "LoomaScale"
+  },
+  "homepage": "https://loomascale.com",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "reddit ads",
+    "reddit ads mcp",
+    "cursor",
+    "mcp",
+    "reddit ads audit",
+    "subreddit targeting",
+    "reddit pixel",
+    "ad rejections"
+  ],
+  "logo": "assets/web-app-manifest-385x385.png"
+}

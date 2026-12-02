@@ -1,7 +1,7 @@
 # LoomaScale advertising workflows
 
-Use this guide for Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads and
-LinkedIn Ads.
+Use this guide for Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads,
+LinkedIn Ads and Reddit Ads.
 For connected-account work, resolve the advertiser with its discovery tool and
 pass the explicit account ID. For public competitor ads, follow
 [competitor ad research](../../competitor-ad-research/SKILL.md): it uses public
@@ -12,9 +12,9 @@ Use the current tool schema for parameters, supported campaign types and limits.
 
 | User task | Smallest useful sequence |
 |---|---|
-| Find paid-spend waste | Google: `gads_audit_portfolio` scoped to requested accounts, then relevant search terms/ads; Meta: `meta_get_insights` with campaign/ad detail; TikTok: `tiktok_get_performance` at ADGROUP and AD level, then `tiktok_get_creative_performance` and `tiktok_get_adgroup_diagnostics` for the spenders without conversions; LinkedIn: `linkedin_audit_wasted_spend`. Check each audit's actual reporting window. |
+| Find paid-spend waste | Google: `gads_audit_portfolio` scoped to requested accounts, then relevant search terms/ads; Meta: `meta_get_insights` with campaign/ad detail; TikTok: `tiktok_get_performance` at ADGROUP and AD level, then `tiktok_get_creative_performance` and `tiktok_get_adgroup_diagnostics` for the spenders without conversions; LinkedIn: `linkedin_audit_wasted_spend`; Reddit: `reddit_get_performance` at AD_GROUP and AD level, then a COMMUNITY, KEYWORD or INTEREST breakdown for the spenders without conversions. Check each audit's actual reporting window. |
 | Explain a CPA/ROAS change | Relevant platform insights for totals and comparison, then the largest changing campaigns/segments; use the [cross-source skill](../../cross-source-insights/SKILL.md) for GA4 outcomes and attribution. |
-| Diagnose no delivery | Google: `gads_check_pacing`, `gads_check_billing`, campaign/ad status; Meta: `meta_get_delivery_issues`, `meta_check_pacing`, then affected objects; TikTok: `deliveryStatus` from `tiktok_get_campaigns` / `tiktok_get_adgroups` / `tiktok_get_ads`, then `tiktok_get_adgroup_diagnostics`; for a rejected or in-review ad, `tiktok_get_ad_review` returns TikTok's reasons; for missing conversions, `tiktok_get_pixel_events` shows whether the pixel received events. Check parent status and eligibility. |
+| Diagnose no delivery | Google: `gads_check_pacing`, `gads_check_billing`, campaign/ad status; Meta: `meta_get_delivery_issues`, `meta_check_pacing`, then affected objects; TikTok: `deliveryStatus` from `tiktok_get_campaigns` / `tiktok_get_adgroups` / `tiktok_get_ads`, then `tiktok_get_adgroup_diagnostics`; for a rejected or in-review ad, `tiktok_get_ad_review` returns TikTok's reasons; for missing conversions, `tiktok_get_pixel_events` shows whether the pixel received events; Reddit: status in `reddit_list_campaigns` / `reddit_list_ad_groups`, rejection reasons in `reddit_list_ads`, pixel arrivals in `reddit_get_pixel_activity`. Check parent status and eligibility. |
 | Research Google Ads keywords | Follow the [keyword planning workflow](#how-do-i-research-and-forecast-google-ads-keywords): `gads_keyword_ideas` to discover, `gads_keyword_historical_metrics` for a known list, `gads_keyword_forecast_metrics` to estimate a campaign, `gads_keyword_ad_group_themes` to place keywords. |
 | Review creative fatigue | Meta ad-level insights and `meta_list_ads`, then `meta_list_creatives`/`meta_get_ad_preview` for identified objects. Frequency and declining results suggest a test, not proof of fatigue. |
 | Compare TikTok Ads video creatives or audiences | Use the [TikTok Ads reporting workflow](#how-do-i-audit-tiktok-ads-performance) to compare video view rates, cost per conversion or audience segments. |
@@ -79,6 +79,29 @@ them creates a keyword plan, a campaign or a keyword.
 
 For installation and sign-in, see the [LoomaScale MCP plugin setup](../../../README.md#install).
 
+
+## How do I audit Reddit Ads performance?
+
+Reddit Ads is read-only in LoomaScale: give every change as a recommendation the
+user makes in Reddit Ads Manager.
+
+1. Find the ad account with `reddit_list_ad_accounts` and pass it as
+   `ad_account_id`. Call `reddit_get_performance` with `start_date` and `end_date`
+   (YYYY-MM-DD, inclusive, in the account's time zone) and `level` CAMPAIGN,
+   AD_GROUP or AD. Rows carry ids only: join names from `reddit_list_campaigns`,
+   `reddit_list_ad_groups` or `reddit_list_ads`.
+2. Add `breakdowns`: COMMUNITY (subreddit), KEYWORD or INTEREST for targeting;
+   COUNTRY, REGION or DMA; PLACEMENT, OS_TYPE, GENDER, LANGUAGE; DATE or HOUR.
+   Reddit allows at most 3 dimensions including the level, HOUR over at most 7
+   days, and one of KEYWORD, COMMUNITY, INTEREST or LANGUAGE per report, never
+   with COUNTRY, REGION, DMA or OS_TYPE.
+3. Metrics ending `_CLICKS` are click-through and `_VIEWS` view-through
+   conversions, counted with the account's attribution windows (`include_details`
+   on `reddit_list_ad_accounts`); do not add them without saying so. Do not sum
+   rates, REACH or FREQUENCY across rows.
+4. Review copy and Reddit's rejection reasons with `reddit_list_ads`. Check
+   tracking with `reddit_list_pixels` and `reddit_get_pixel_activity`, which
+   reports when each event last arrived, not counts.
 ## Which reporting details change the interpretation?
 
 - Google Ads standard insights use `since`/`until` and uppercase presets; some
@@ -238,5 +261,5 @@ goes into the TikTok creative library first. TikTok refuses creation on ad accou
 it has not enabled for Upgraded Smart+. For app, catalog, TikTok Shop, search or
 instant-form campaigns, recommend TikTok Ads Manager.
 
-LinkedIn Ads has no campaign-management tools in LoomaScale. Return a concrete
+LinkedIn Ads and Reddit Ads have no campaign-management tools in LoomaScale. Return a concrete
 recommended change with the affected account/campaign; do not claim execution.

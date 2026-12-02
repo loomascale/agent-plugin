@@ -1,13 +1,12 @@
 ---
 name: gbp-profile-audit
-description: Audit a connected Google Business Profile (GBP) location with LoomaScale for incomplete or outdated details and rank the optimization opportunities. Use when asked to audit a business listing, check whether a profile is complete, review categories, attributes, hours, description, phone or website link, or find what to fix first for local SEO. Read-only until the user approves a specific change. Early access (preview).
+description: Audit a connected Google Business Profile (GBP) location with LoomaScale for incomplete or outdated details and rank the optimization opportunities. Use when asked to audit a business listing, check whether a profile is complete, review categories, attributes, hours, description, phone or website link, or find what to fix first for local SEO. Read-only until the user approves a specific change.
 ---
 
 # Google Business Profile audit
 
 Find what is missing or outdated in one Business Profile location and rank the
-fixes. The audit is read-only. Google Business Profile is in early access (preview)
-on LoomaScale and may not be offered to every account yet; if the `gbp_*` tools are
+fixes. The audit is read-only. If the `gbp_*` tools are
 absent, say so and stop.
 
 Read [Business Profile tools](../loomascale/references/business-profile.md) for

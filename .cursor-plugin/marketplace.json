@@ -4,7 +4,7 @@
     "name": "LoomaScale"
   },
   "metadata": {
-    "description": "LoomaScale MCP for Cursor: Google Ads, Meta, TikTok and LinkedIn Ads, GA4, GTM, Search Console, Merchant Center and Business Profile, plus competitor ads.",
+    "description": "LoomaScale MCP for Cursor: Google Ads, Meta, TikTok, LinkedIn and Reddit Ads, GA4, GTM, Search Console, Merchant Center and Business Profile, plus competitor ads.",
     "version": "1.0.0"
   },
   "plugins": [
@@ -34,6 +34,11 @@
       "description": "TikTok Pixel MCP for Cursor: pixel and Events API event counts, attributed events, pixel-to-ad-group mapping and TikTok's tracking diagnostics. Read-only."
     },
     {
+      "name": "loomascale-reddit",
+      "source": "./plugins/loomascale-reddit",
+      "description": "Reddit Ads MCP for Cursor: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Read-only."
+    },
+    {
       "name": "loomascale-linkedin",
       "source": "./plugins/loomascale-linkedin",
       "description": "LinkedIn Ads MCP for Cursor: campaign reports, leads by job title and seniority, wasted spend, and previewed budget or bid changes."
@@ -56,17 +61,17 @@
     {
       "name": "loomascale-ga4",
       "source": "./plugins/loomascale-ga4",
-      "description": "Google Analytics 4 MCP for Cursor: analyze traffic, conversions, revenue and funnels. Change key events and stream settings after a dry run and approval. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools."
+      "description": "Google Analytics 4 MCP for Cursor: analyze traffic, conversions, revenue and funnels. Change key events and stream settings after a dry run and approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-gtm",
       "source": "./plugins/loomascale-gtm",
-      "description": "Google Tag Manager (GTM) MCP for Cursor: audit conversion tracking, draft workspace fixes and publish only the container version you confirm. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools."
+      "description": "Google Tag Manager (GTM) MCP for Cursor: audit conversion tracking, draft workspace fixes and publish only the container version you confirm. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-gsc",
       "source": "./plugins/loomascale-gsc",
-      "description": "Google Search Console MCP for Cursor: analyze SEO traffic, keywords and CTR, inspect URL indexing and submit sitemaps on request. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools."
+      "description": "Google Search Console MCP for Cursor: analyze SEO traffic, keywords and CTR, inspect URL indexing and submit sitemaps on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-seo",
@@ -76,12 +81,12 @@
     {
       "name": "loomascale-gmc",
       "source": "./plugins/loomascale-gmc",
-      "description": "Google Merchant Center MCP for Cursor: diagnose disapprovals and feed errors, review Shopping performance and update eligible product data on request. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools."
+      "description": "Google Merchant Center MCP for Cursor: diagnose disapprovals and feed errors, review Shopping performance and update eligible product data on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-gbp",
       "source": "./plugins/loomascale-gbp",
-      "description": "Google Business Profile MCP for Cursor: analyze local SEO performance, reply to Google reviews and update business listings on approval. Early access."
+      "description": "Google Business Profile MCP for Cursor: analyze local SEO performance, reply to Google reviews and update business listings on approval."
     }
   ]
 }

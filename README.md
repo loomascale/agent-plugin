@@ -3,11 +3,10 @@
 LoomaScale's Model Context Protocol (MCP) plugins connect Cursor, Claude Code, Codex,
 Gemini CLI, Google Antigravity and Grok Build to advertising and marketing data. Use the main
 plugin for Google Ads and Meta Ads audits, approved campaign changes and public competitor ad research,
-or choose a focused plugin for Meta Ads, TikTok Ads or YouTube ads alone, analytics, tracking, organic search, product feeds or local business listings.
+or choose a focused plugin for Meta Ads, TikTok Ads, Reddit Ads or YouTube ads alone, analytics, tracking, organic search, product feeds or local business listings.
 
 The hosted service supports Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads,
-Google Analytics 4, Google Tag Manager, Google Search Console and Google Merchant Center.
-Google Business Profile is in early access (preview), so the connection may not be offered to every account yet.
+Reddit Ads, Google Analytics 4, Google Tag Manager, Google Search Console, Google Merchant Center and Google Business Profile.
 Competitor research uses Google Ads Transparency Center and Meta Ad Library. Every
 change is shown to you first and runs only after you approve it. Ad budgets are also
 checked against a daily spend cap you set.
@@ -15,27 +14,28 @@ checked against a daily spend cap you set.
 ## Which LoomaScale MCP plugin should I install?
 
 Install `loomascale` for Google Ads, Meta Ads and the other supported integrations
-through one MCP connection. Choose a focused plugin when you only need Meta Ads, Meta Pixel and Conversions API checks, TikTok Ads, TikTok Pixel and Events API checks, LinkedIn Ads, YouTube ads, Google Ads
+through one MCP connection. Choose a focused plugin when you only need Meta Ads, Meta Pixel and Conversions API checks, TikTok Ads, TikTok Pixel and Events API checks, LinkedIn Ads, Reddit Ads, YouTube ads, Google Ads
 keyword research, competitor ad research, Google Analytics 4, Google Tag Manager, Google Search Console, SEO across Search Console and GA4, Google Merchant Center, or Google Business Profile.
 The table links to each plugin's setup and examples.
 
 | Plugin | MCP endpoint | Use it for |
 |---|---|---|
-| [Google Ads and Meta Ads MCP (`loomascale`)](plugins/loomascale) | `https://api.loomascale.com/mcp` | Google Ads and Meta Ads audits, campaign management and public competitor ad analysis; TikTok Ads reporting and budget changes; LinkedIn Ads, GA4, GTM, GSC, GMC and Google Business Profile analysis |
+| [Google Ads and Meta Ads MCP (`loomascale`)](plugins/loomascale) | `https://api.loomascale.com/mcp` | Google Ads and Meta Ads audits, campaign management and public competitor ad analysis; TikTok Ads reporting and budget changes; LinkedIn Ads, Reddit Ads, GA4, GTM, GSC, GMC and Google Business Profile analysis |
 | [Meta Ads MCP (`loomascale-meta`)](plugins/loomascale-meta) | `https://api.loomascale.com/mcp/meta` | Facebook and Instagram ad audits, delivery and Meta Pixel diagnosis, Meta Ad Library research, approved campaign changes |
 | [Meta Pixel MCP (`loomascale-metapixel`)](plugins/loomascale-metapixel) | `https://api.loomascale.com/mcp/metapixel` | Read-only Meta Pixel and Conversions API checks: event counts by browser and server, Event Match Quality and Meta's suggested fixes |
 | [TikTok Ads MCP (`loomascale-tiktok`)](plugins/loomascale-tiktok) | `https://api.loomascale.com/mcp/tiktok` | TikTok Ads audits, video creative and audience analysis, delivery and ad review diagnosis, previewed changes and paused Smart+ campaigns |
 | [TikTok Pixel MCP (`loomascale-tiktokpixel`)](plugins/loomascale-tiktokpixel) | `https://api.loomascale.com/mcp/tiktokpixel` | Read-only TikTok Pixel and Events API checks: event counts by browser and server, attributed events and TikTok's tracking diagnostics |
+| [Reddit Ads MCP (`loomascale-reddit`)](plugins/loomascale-reddit) | `https://api.loomascale.com/mcp/reddit` | Read-only Reddit Ads reports by campaign, subreddit and keyword, ad rejections and Reddit Pixel event checks |
 | [LinkedIn Ads MCP (`loomascale-linkedin`)](plugins/loomascale-linkedin) | `https://api.loomascale.com/mcp/linkedin` | LinkedIn Ads reports, leads by job title, seniority and industry, waste audits and previewed campaign changes |
 | [Google Ads Keyword Planner MCP (`loomascale-keywords`)](plugins/loomascale-keywords) | `https://api.loomascale.com/mcp/keywords` | Read-only Google Ads keyword research: keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit |
 | [Google and Meta Ad Library MCP (`loomascale-adlibrary`)](plugins/loomascale-adlibrary) | `https://api.loomascale.com/mcp/adlibrary` | Read-only competitor ad research in the Google Ads Transparency Center and Meta Ad Library; no ad account needed |
 | [YouTube Ads MCP (`loomascale-youtube`)](plugins/loomascale-youtube) | `https://api.loomascale.com/mcp/youtube` | YouTube ad reports by in-stream, in-feed and Shorts, video watch rates, wasted spend, paused Demand Gen launches and approved changes |
-| [Google Analytics 4 MCP (`loomascale-ga4`)](plugins/loomascale-ga4) | `https://api.loomascale.com/mcp/ga4` | Google Analytics 4 traffic, conversion and funnel reports first, plus Google Ads, Meta, TikTok and LinkedIn Ads tools |
-| [Google Tag Manager MCP (`loomascale-gtm`)](plugins/loomascale-gtm) | `https://api.loomascale.com/mcp/gtm` | Google Tag Manager tracking audits and confirmed publishes first, plus Google Ads, Meta, TikTok and LinkedIn Ads tools |
-| [Google Search Console MCP (`loomascale-gsc`)](plugins/loomascale-gsc) | `https://api.loomascale.com/mcp/gsc` | Google Search Console clicks, keyword opportunities, indexing and sitemaps first, plus Google Ads, Meta, TikTok and LinkedIn Ads tools |
+| [Google Analytics 4 MCP (`loomascale-ga4`)](plugins/loomascale-ga4) | `https://api.loomascale.com/mcp/ga4` | Google Analytics 4 traffic, conversion and funnel reports first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
+| [Google Tag Manager MCP (`loomascale-gtm`)](plugins/loomascale-gtm) | `https://api.loomascale.com/mcp/gtm` | Google Tag Manager tracking audits and confirmed publishes first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
+| [Google Search Console MCP (`loomascale-gsc`)](plugins/loomascale-gsc) | `https://api.loomascale.com/mcp/gsc` | Google Search Console clicks, keyword opportunities, indexing and sitemaps first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
 | [SEO MCP (`loomascale-seo`)](plugins/loomascale-seo) | `https://api.loomascale.com/mcp/seo` | SEO from your own Search Console and GA4 data: queries near page one, traffic drops, indexing and organic conversions |
-| [Google Merchant Center MCP (`loomascale-gmc`)](plugins/loomascale-gmc) | `https://api.loomascale.com/mcp/gmc` | Google Merchant Center disapprovals, feed errors and product updates first, plus Google Ads, Meta, TikTok and LinkedIn Ads tools |
-| [Google Business Profile MCP (`loomascale-gbp`)](plugins/loomascale-gbp) | `https://api.loomascale.com/mcp/gbp` | Early access: Google Business Profile local SEO performance, Google reviews with approved replies, and business listing updates |
+| [Google Merchant Center MCP (`loomascale-gmc`)](plugins/loomascale-gmc) | `https://api.loomascale.com/mcp/gmc` | Google Merchant Center disapprovals, feed errors and product updates first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
+| [Google Business Profile MCP (`loomascale-gbp`)](plugins/loomascale-gbp) | `https://api.loomascale.com/mcp/gbp` | Google Business Profile local SEO performance, Google reviews with approved replies, and business listing updates |
 
 
 ## How do I get started with LoomaScale?
@@ -53,7 +53,7 @@ started with LoomaScale for my business." See the
 for what to expect.
 
 Each focused plugin’s first suggested prompt opens its own getting-started skill.
-Meta Ads and TikTok Ads show weekly spend and results. Google Analytics 4 and
+Meta Ads, TikTok Ads and Reddit Ads show weekly spend and results. Google Analytics 4 and
 Search Console compare traffic across two weeks. Merchant Center shows current
 product eligibility, and Tag Manager shows the published tracking setup. Business
 Profile compares local visibility and customer actions and lists reviews without a reply.
@@ -169,7 +169,7 @@ Use the published LoomaScale app instead:
 The plugins hold no credentials. The server uses OAuth 2.1 with PKCE and dynamic client
 registration. Your client finds the authorization server from the first `401`, registers
 itself, opens the browser for consent and stores the token. You don't paste an API key
-anywhere. Google, Meta, TikTok and LinkedIn are connected in the LoomaScale dashboard.
+anywhere. Google, Meta, TikTok, LinkedIn and Reddit are connected in the LoomaScale dashboard.
 
 ## Repository layout
 

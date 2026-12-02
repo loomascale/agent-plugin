@@ -1,6 +1,6 @@
 ---
 name: loomascale-gbp
-description: Analyze and manage the user's connected Google Business Profile (GBP, formerly Google My Business) with LoomaScale. Use for local SEO performance on Google Search and Maps, calls, direction requests and website clicks, the search keywords that showed the profile, Google reviews and reply drafts, profile audits, and requested changes to description, website, phones, hours, categories or attributes after a dry run and approval. Early access (preview). Do not invoke for general local SEO definitions, deleting reviews, automatic replies or ad campaigns.
+description: Analyze and manage the user's connected Google Business Profile (GBP, formerly Google My Business) with LoomaScale. Use for local SEO performance on Google Search and Maps, calls, direction requests and website clicks, the search keywords that showed the profile, Google reviews and reply drafts, profile audits, and requested changes to description, website, phones, hours, categories or attributes after a dry run and approval. Do not invoke for general local SEO definitions, deleting reviews, automatic replies or ad campaigns.
 ---
 
 # Google Business Profile with LoomaScale
@@ -10,9 +10,7 @@ the user's connected Google Business Profile (GBP). This package connects to
 `https://api.loomascale.com/mcp/gbp`. Inspect available tool descriptions and
 input schemas; a client may add a namespace to the tool names used here.
 
-Google Business Profile is in early access (preview) on LoomaScale. The connection
-may not be offered to every account yet, and write tools sit behind a separate
-write preview. Work with the tools the session exposes.
+Work with the tools the session exposes.
 
 ## Resolve the location
 
@@ -63,8 +61,6 @@ refused on suspended or disabled locations; report the refusal as returned.
 
 - If authorization is missing, expired or lacks a permission, use the link the
   tool returns or the [Google Business Profile connection in the LoomaScale dashboard](https://loomascale.com/dashboard/connections?source=business_profile).
-  If the dashboard does not offer Google Business Profile, the preview has not
-  reached this account yet; say so plainly.
 - For a plan or trial refusal, call `loomascale_get_user` once and explain the
   plan, trial, task or account allowance it reports. That allowance is not an ad budget.
 - On the Free plan (`readOnly: true` in `loomascale_get_user`) only reads work.

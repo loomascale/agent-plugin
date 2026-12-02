@@ -2,7 +2,7 @@
   "author": {
     "name": "LoomaScale"
   },
-  "description": "Audit Google Tag Manager (GTM) conversion tracking in ChatGPT. Review GA4 and Google Ads tags, missing triggers and possible duplicates; draft workspace fixes and publish only a version you confirm. Also includes Google Ads, Meta, TikTok and LinkedIn Ads tools.",
+  "description": "Audit Google Tag Manager (GTM) conversion tracking in ChatGPT. Review GA4 and Google Ads tags, missing triggers and possible duplicates; draft workspace fixes and publish only a version you confirm. Also includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
   "keywords": [
     "google tag manager",
     "gtm",
@@ -62,7 +62,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-gtm",
   "skills": "./skills/",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "extensions": {
     "com.openai": {
       "review": {

@@ -1,0 +1,15 @@
+interface:
+  display_name: "Reddit Ads | LoomaScale"
+  short_description: "Review your Reddit ads"
+  default_prompt: "Use $loomascale-reddit to find wasted spend and the subreddits and keywords that convert in my connected Reddit Ads account."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-reddit"
+      description: "LoomaScale Reddit Ads reporting and pixel checks"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/reddit"
+
+policy:
+  allow_implicit_invocation: true

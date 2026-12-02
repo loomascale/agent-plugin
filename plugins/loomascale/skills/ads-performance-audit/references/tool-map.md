@@ -7,7 +7,7 @@ Verified against the LoomaScale MCP tool catalog on 2026-11-24. Treat these as *
 | Question | Available tools |
 | --- | --- |
 | Which integrations are connected? | `loomascale_list_data_sources` |
-| Which ad accounts can be read? | `gads_list_ad_accounts`, `meta_list_ad_accounts`, `tiktok_list_ad_accounts`, `linkedin_list_ad_accounts` |
+| Which ad accounts can be read? | `gads_list_ad_accounts`, `meta_list_ad_accounts`, `tiktok_list_ad_accounts`, `linkedin_list_ad_accounts`, `reddit_list_ad_accounts` |
 | Which GA4, GTM, GSC, GMC resources exist? | `ga4_get_account_summaries`, `gtm_list_containers`, `gsc_list_sites`, `gmc_list_accounts` |
 | Which Meta datasets exist? | `meta_list_datasets` |
 
@@ -21,6 +21,7 @@ Pass explicit account/property IDs on data reads. Avoid `*_select_account` when 
 | Meta Ads | `meta_get_insights`, `meta_compare_accounts`, `meta_list_campaigns` | Account/campaign/ad set/ad; placement/device/age/gender/country; daily time increment |
 | TikTok Ads | `tiktok_get_performance`, `tiktok_get_campaigns` | Account/campaign/ad group/ad; daily/weekly/monthly trends, pagination |
 | LinkedIn Ads | `linkedin_get_insights`, `linkedin_list_campaigns` | Account/group/campaign/creative; previous-period comparison and daily trend |
+| Reddit Ads | `reddit_get_performance`, `reddit_list_campaigns`, `reddit_list_ad_groups` | Campaign/ad group/ad; community, keyword, interest, geography, placement and day/hour breakdowns; cursor pages |
 | GA4 | `ga4_run_report`, `ga4_run_conversions_report`, `ga4_run_funnel_report` | Date-range comparisons, traffic/event/funnel breakdowns |
 
 For Google Ads custom reporting, use `gads_query` (GAQL); inspect fields with `gads_get_resource_metadata` when uncertain. Prefer typed tools. `gads_compare_accounts` and `meta_compare_accounts` cover **up to 25 accounts per call** and flag truncation/skips; they do not prove that all reachable accounts were read.
@@ -38,6 +39,7 @@ For Google Ads custom reporting, use `gads_query` (GAQL); inspect fields with `g
 | GTM tags / audit | `gtm_audit_tracking`, `gtm_list_tags`, `gtm_list_triggers_variables`, `gtm_list_versions` |
 | Meta Pixel / CAPI | `meta_list_datasets`, `meta_get_dataset_quality` |
 | TikTok Pixel | `tiktok_get_pixel_events` |
+| Reddit Pixel | `reddit_list_pixels`, `reddit_get_pixel_activity` (last arrival per event, not counts) |
 | Organic landing-page context, if relevant | `gsc_compare_periods`, `gsc_query_search_analytics`, `gsc_find_page_opportunities` |
 | Merchant feed issues, if relevant | `gmc_get_account_health`, `gmc_query` |
 
@@ -46,7 +48,7 @@ The existing `gads_audit_portfolio`, `linkedin_audit_wasted_spend`, and `gtm_aud
 ## Output and API traps
 
 - **Pagination/truncation:** `gads_get_insights` and `gads_list_search_terms` cap rows; `gads_query` defaults to `LIMIT 100` and caps at 1,000; `ga4_run_report` pages by `offset`; TikTok reports `hasMore` and `page`; portfolio tools may report `truncated` / `skipped`. Check all flags before declaring rankings exhaustive.
-- **Money:** typed Google Ads/Meta/TikTok/LinkedIn metrics generally return account-currency major units. `gads_query` returns `metrics.cost_micros` (divide by 1,000,000). Google/Meta portfolio comparators return `*MinorUnits` and `*UsdCents`: preserve their units and convert by the currency's ISO exponent; do not casually divide every minor-unit field by 100.
+- **Money:** typed Google Ads/Meta/TikTok/LinkedIn/Reddit metrics generally return account-currency major units. `gads_query` returns `metrics.cost_micros` (divide by 1,000,000). Google/Meta portfolio comparators return `*MinorUnits` and `*UsdCents`: preserve their units and convert by the currency's ISO exponent; do not casually divide every minor-unit field by 100.
 - **Percentages:** Google Ads typed CTR is a 0–1 ratio; Meta CTR and TikTok CTR are typically percentages. Normalize before charting or comparing.
 - **Conversion semantics:** Meta breakdowns can omit conversion metrics (see `conversionMetricsUnavailable`); LinkedIn can flag unavailable conversion metrics; TikTok can return null metrics. Omitted does not mean zero. Conversion attribution across ad platforms and GA4 differs.
 - **Time and freshness:** TikTok day-level data is limited to 30 days; Meta event counts in `meta_list_datasets` cover up to 7 days; TikTok pixel event window is up to 30 days. Ad account, GA4, GSC and LinkedIn reporting time zones may differ.

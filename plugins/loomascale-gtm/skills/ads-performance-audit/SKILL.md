@@ -1,6 +1,6 @@
 ---
 name: ads-performance-audit
-description: Run a deep, read-only audit of connected advertising accounts using LoomaScale MCP tools. Use when asked to audit ad performance, find wasted spend, compare reporting periods, diagnose weak campaigns or creatives, investigate conversion tracking discrepancies, or recommend prioritized improvements. Cover Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and relevant GA4, Tag Manager, Search Console or Merchant Center data when accessible. Execute six evidence-led stages and create a clear report with dashboard-style visualizations when the host assistant supports them.
+description: Run a deep, read-only audit of connected advertising accounts using LoomaScale MCP tools. Use when asked to audit ad performance, find wasted spend, compare reporting periods, diagnose weak campaigns or creatives, investigate conversion tracking discrepancies, or recommend prioritized improvements. Cover Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads and relevant GA4, Tag Manager, Search Console or Merchant Center data when accessible. Execute six evidence-led stages and create a clear report with dashboard-style visualizations when the host assistant supports them.
 ---
 
 # Ads Performance Audit
@@ -20,7 +20,7 @@ Deliver a real, evidence-backed investigation, not a superficial metrics summary
 
 ### 1. Discover sources and scope
 
-1. Check available LoomaScale integrations and their connection status; list accessible ad accounts and relevant GA4 properties, GTM containers, Meta datasets, TikTok pixels, Search Console properties, and Merchant Center accounts as applicable; render connect button with a link to connect unconnected integrations if such link returned by loomascale.
+1. Check available LoomaScale integrations and their connection status; list accessible ad accounts and relevant GA4 properties, GTM containers, Meta datasets, TikTok and Reddit pixels, Search Console properties, and Merchant Center accounts as applicable; render connect button with a link to connect unconnected integrations if such link returned by loomascale.
 2. Identify the business outcome (purchase, lead, booked call, etc.), primary conversion actions, active accounts, currencies, reporting time zones, and likely website/property mappings. Do not infer a mapping solely from similar names.
 3. Record which integrations are connected, inaccessible, or absent. Ask for clarification only when an ambiguous account, conversion goal, or mapping would materially change the audit; otherwise proceed with clearly stated assumptions.
 
@@ -34,12 +34,12 @@ Deliver a real, evidence-backed investigation, not a superficial metrics summary
 
 1. Start with available scoped waste-audit helpers, then **verify and deepen** their findings with campaign/ad group/ad-level reports. Do not stop at the helper's top findings.
 2. Examine the highest-exposure anomalies first: spend with no attributed results, deterioration versus the prior period, costly search terms, inefficient ads/creatives, weak placements or audiences, pacing, delivery blocks, disapprovals, and budget/rank constraints.
-3. Branch by platform using [investigation-guide.md](references/investigation-guide.md). Drill into search terms for Google Ads; ad sets, creatives, frequency and placement for Meta; ad groups, creative fatigue and delivery diagnostics for TikTok; campaigns, creatives and demographic breakdowns for LinkedIn.
+3. Branch by platform using [investigation-guide.md](references/investigation-guide.md). Drill into search terms for Google Ads; ad sets, creatives, frequency and placement for Meta; ad groups, creative fatigue and delivery diagnostics for TikTok; campaigns, creatives and demographic breakdowns for LinkedIn; ad groups and subreddit, keyword or interest breakdowns for Reddit.
 4. Separate observed facts from suspected causes. Treat "spend with zero reported conversions" as **potential waste / spend at risk**, not proof of preventable loss. Consider sample size, business goals, conversion lag and tracking before proposing action.
 
 ### 4. Validate measurement and cross-source differences
 
-1. Inspect conversion action/goals in ad platforms and their available tracking evidence: GA4 event counts/configuration, GTM **published** tags and triggers, Meta dataset/Pixel and CAPI quality, and TikTok pixel events as applicable.
+1. Inspect conversion action/goals in ad platforms and their available tracking evidence: GA4 event counts/configuration, GTM **published** tags and triggers, Meta dataset/Pixel and CAPI quality, TikTok pixel events and Reddit pixel activity as applicable.
 2. Create a source-to-event mapping for each important outcome; compare counts only where the event, attribution model/window, date range and reporting time zone are sufficiently aligned. Explain plausible causes of disagreement before labeling tracking broken.
 3. Where the tools support it, run tracking diagnostics and confirm notable flags against source-level data. GTM configuration alone does not prove a tag actually fired or that a form submission succeeded. Classify issues as confirmed, likely, unresolved, or unavailable.
 4. If GA4, GTM or pixel data is unconnected, **still complete this stage** with the available platform-side checks and document the missing validation.
