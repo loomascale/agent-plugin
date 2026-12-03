@@ -27,7 +27,7 @@
     "google tag manager"
   ],
   "interface": {
-    "displayName": "Search Console GSC | LoomaS",
+    "displayName": "Google Search Console | LoomaS",
     "shortDescription": "SEO reports and indexing",
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
@@ -49,7 +49,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started to check my Search Console connection and compare two weeks of organic clicks and impressions.",
+      "Use $getting-started to check my LoomaScale connections, show my first weekly snapshot and suggest what I can investigate next.",
       "Find non-brand keywords with high impressions and low CTR in my Search Console data.",
       "Is my homepage indexed in Google? Check its canonical URL and my sitemap errors in Search Console."
     ],
@@ -62,7 +62,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-gsc",
   "skills": "./skills/",
-  "version": "1.0.8",
+  "version": "1.0.10",
   "extensions": {
     "com.openai": {
       "review": {

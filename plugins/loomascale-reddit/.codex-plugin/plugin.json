@@ -45,29 +45,35 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-reddit",
   "skills": "./skills/",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "extensions": {
     "com.openai": {
       "review": {
         "test_cases": {
           "positive": [
             {
-              "description": "List the connected Reddit ad accounts and their campaigns.",
-              "prompt": "Show me my connected Reddit ad accounts, then list the campaigns and their statuses in the first one.",
-              "tools_triggered": "reddit_list_ad_accounts, reddit_list_campaigns",
-              "expected_behavior": "Returns each connected Reddit ad account with its name, currency and time zone, then the campaigns in the first one with objective, status and budget. Nothing is changed."
+              "description": "First visit: check the connection and compare this week with last week.",
+              "prompt": "Use $getting-started-reddit to check my Reddit Ads connection and show what changed in spend and conversions this week.",
+              "tools_triggered": "loomascale_list_data_sources, loomascale_get_user, reddit_list_ad_accounts, reddit_get_performance",
+              "expected_behavior": "Reports the Reddit Ads connection and plan status, then a table for the ad account with spend, clicks, key conversions and cost per key conversion for the last 7 complete days and the 7 days before, in the account currency and time zone, followed by suggested next questions. Nothing is changed."
             },
             {
-              "description": "Compare campaign performance over a date range.",
-              "prompt": "Compare my Reddit campaigns over the last 30 days by spend, impressions, clicks, conversions and cost per conversion.",
+              "description": "Compare campaign performance and conversions over a date range.",
+              "prompt": "Compare my Reddit campaigns over the last 30 days by spend, clicks, conversions, cost per conversion and purchase ROAS, with click-through and view-through conversions shown separately.",
               "tools_triggered": "reddit_get_performance, reddit_list_campaigns",
-              "expected_behavior": "Returns a per-campaign table for the last 30 days with spend, impressions, clicks, key conversions and cost per key conversion, with campaign names joined from the campaign list. Nothing is changed."
+              "expected_behavior": "Returns a per-campaign table for the last 30 days with spend, clicks, key conversions, cost per key conversion and purchase ROAS, with click-through and view-through purchase conversions as separate columns counted with the account attribution windows, and campaign names joined from the campaign list. Nothing is changed."
             },
             {
               "description": "Break results down by subreddit.",
               "prompt": "Which subreddits targeted by my Reddit ad groups cost the most per conversion over the last 30 days?",
               "tools_triggered": "reddit_get_performance",
               "expected_behavior": "Returns ad group rows split by the targeted community with spend, clicks and key conversions, ranks the subreddits by cost per conversion, and notes that these are the targeted communities the delivery is attributed to. Nothing is changed."
+            },
+            {
+              "description": "Review ad copy and rejection reasons.",
+              "prompt": "List my Reddit ads with their headline, call to action and destination URL, and tell me which ones Reddit rejected and why.",
+              "tools_triggered": "reddit_list_ad_accounts, reddit_list_ads",
+              "expected_behavior": "Returns each ad with its status, headline, body, call to action and destination URL, and for each rejected ad the rejection reason Reddit gave; if no ad is rejected, it says so. Nothing is changed."
             },
             {
               "description": "Check the pixel.",

@@ -1,7 +1,7 @@
 {
   "name": "loomascale-linkedin",
   "displayName": "LinkedIn Ads MCP by LoomaScale",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "LinkedIn Ads MCP for Cursor: campaign reports, leads by job title and seniority, wasted spend, and previewed budget or bid changes.",
   "author": {
     "name": "LoomaScale"

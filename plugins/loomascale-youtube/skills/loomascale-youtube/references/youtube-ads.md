@@ -49,9 +49,9 @@ campaigns. Uploading or editing videos is done in YouTube Studio.
   campaign budget against the spend cap.
 - `gads_update_budget`: change a campaign's daily budget, within the spend cap.
 - `gads_update_campaign_bidding`: switch bidding strategy or set a target.
-- `gads_update_demand_gen_ad_group_targeting`: Demand Gen locations, languages, audience
+- `gads_update_demand_gen_targeting`: Demand Gen locations, languages, audience
   and optimized targeting live on each ad group, not on the campaign.
-- `gads_update_demand_gen_ad_group_channels`: choose YouTube, Discover, Gmail and Display
+- `gads_update_demand_gen_channels`: choose YouTube, Discover, Gmail and Display
   channels per ad group.
 
 To change an existing Demand Gen ad, create a paused replacement and switch the two with

@@ -1,6 +1,6 @@
 {
   "name": "loomascale-gmc",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Fix Google Merchant Center product disapprovals and feed errors, review Shopping performance, and update product data on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
   "author": {
     "name": "LoomaScale",

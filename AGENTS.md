@@ -20,7 +20,7 @@ Check every plugin before building:
 
 ```bash
 for f in plugins/*/.codex-plugin/plugin.json; do
-  node -e 'const f=process.argv[1],m=require("./"+f);for(const c of m.interface.capabilities||[])if(c.length>120)console.log(f,"capability",c.length,c);const l=(m.interface.longDescription||"").length;if(l>4000)console.log(f,"longDescription",l);(m.interface.defaultPrompt||[]).forEach((p,i)=>{if(p.length>128)console.log(f,"defaultPrompt",i+1,p.length,p)})' "$f"
+  node -e 'const f=process.argv[1],m=require("./"+f);for(const c of m.interface.capabilities||[])if(c.length>120)console.log(f,"capability",c.length,c);const l=(m.interface.longDescription||"").length;if(l>4000)console.log(f,"longDescription",l);(m.interface.defaultPrompt||[]).forEach((p,i)=>{if(p.length>128)console.log(f,"defaultPrompt",i+1,p.length,p)});const n=m.extensions?.["com.openai"]?.review?.test_cases?.positive?.length;if(n!==undefined&&n!==5)console.log(f,"positive test cases",n)' "$f"
 done
 ```
 
@@ -32,6 +32,24 @@ done
   agent-plugins.org manifest). It declares no MCP, and the portal rejects the upload with
   "This package omits the plugin's existing MCP". `scripts/build-openai-zip.sh` strips it; keep
   it that way.
+
+## Review test cases
+
+"Add review information -> Test cases" requires **exactly 5 test cases** per plugin: "Please
+provide exactly 5 test cases that we can use to test your MCP server's functionality. Ensure
+you have coverage over all the major use cases that you intend to support and include all
+information required to successfully run the test case."
+
+- They live in `.codex-plugin/plugin.json` under `extensions.com.openai.review.test_cases`.
+  **`positive` must have exactly 5 entries**, each with `description`, `prompt`,
+  `tools_triggered` and `expected_behavior`. `negative` lists prompts the plugin must not act
+  on (`description`, `prompt`, `expected_behavior`). The check script above flags a wrong count.
+- Cover the major use cases the listing claims: the `getting-started-*` skill plus one case
+  per capability group. A capability with no test case is a claim the reviewer cannot check.
+- Write each case against the live tool schemas and descriptions: expect only what a tool
+  returns, and use only argument combinations it accepts.
+- For a plugin with write tools, include one write case that runs as a dry run and is applied
+  only after approval.
 
 Capabilities, keywords and descriptions are public copy: finish changes with the
 `SEO-GEO-AEO-Skill` audit (see the global instructions).
