@@ -1,0 +1,15 @@
+interface:
+  display_name: "Conversion tracking audit"
+  short_description: "Check that ad clicks, sessions and conversions add up"
+  default_prompt: "Use $conversion-tracking-audit to check whether my ad clicks and conversions match Google Analytics 4 and list what to fix. Read-only."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-ga4"
+      description: "LoomaScale advertising, analytics, search and tracking tools"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/ga4"
+
+policy:
+  allow_implicit_invocation: true

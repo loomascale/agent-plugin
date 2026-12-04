@@ -1,0 +1,15 @@
+interface:
+  display_name: "Scheduled ad account checks"
+  short_description: "A recurring check that reports only when something is wrong"
+  default_prompt: "Use $scheduled-checks to check my ad accounts for spend spikes, stalled delivery and stopped conversions. Report only real problems."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-gsc"
+      description: "LoomaScale advertising, analytics, search and tracking tools"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/gsc"
+
+policy:
+  allow_implicit_invocation: true

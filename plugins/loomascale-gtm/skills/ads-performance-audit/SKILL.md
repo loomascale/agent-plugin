@@ -1,6 +1,6 @@
 ---
 name: ads-performance-audit
-description: Run a deep, read-only audit of connected advertising accounts using LoomaScale MCP tools. Use when asked to audit ad performance, find wasted spend, compare reporting periods, diagnose weak campaigns or creatives, investigate conversion tracking discrepancies, or recommend prioritized improvements. Cover Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads and relevant GA4, Tag Manager, Search Console or Merchant Center data when accessible. Execute six evidence-led stages and create a clear report with dashboard-style visualizations when the host assistant supports them.
+description: Run a deep, read-only audit of connected advertising accounts using LoomaScale MCP tools. Use when asked to audit ad performance, find wasted spend, compare reporting periods, diagnose weak campaigns or creatives, investigate conversion tracking discrepancies, or recommend prioritized improvements. Cover Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads and relevant GA4, Tag Manager, Search Console or Merchant Center data when accessible. Execute six evidence-led stages and create a clear report with dashboard-style visualizations when the host assistant supports them. For one focused job use waste-audit, performance-review, budget-pacing, creative-performance or conversion-tracking-audit instead.
 ---
 
 # Ads Performance Audit

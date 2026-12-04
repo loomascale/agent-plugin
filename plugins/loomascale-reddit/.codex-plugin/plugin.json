@@ -17,7 +17,7 @@
   ],
   "interface": {
     "displayName": "Reddit Ads | LoomaScale",
-    "shortDescription": "Review your Reddit ads",
+    "shortDescription": "Manage Reddit ads & pixel",
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
     "logo": "./assets/web-app-manifest-385x385.png",
@@ -45,7 +45,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-reddit",
   "skills": "./skills/",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "extensions": {
     "com.openai": {
       "review": {

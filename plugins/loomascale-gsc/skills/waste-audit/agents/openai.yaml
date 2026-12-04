@@ -1,0 +1,15 @@
+interface:
+  display_name: "Wasted ad spend audit"
+  short_description: "Find spend that buys no results and what to block or pause"
+  default_prompt: "Use $waste-audit to find wasted spend in my ad accounts over the last 30 days and rank it by money at risk. Do not change anything."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-gsc"
+      description: "LoomaScale advertising, analytics, search and tracking tools"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/gsc"
+
+policy:
+  allow_implicit_invocation: true

@@ -38,6 +38,16 @@ For first-use orientation or “what can LoomaScale do for my business?”, use
 snapshot and offer daily marketing tasks for the user's sources.
 Keep already defined reports and changes in their task-specific workflow.
 
+For one defined job, use its task skill:
+[waste-audit](../waste-audit/SKILL.md) for spend to cut and negative keywords,
+[performance-review](../performance-review/SKILL.md) for what changed and why,
+[budget-pacing](../budget-pacing/SKILL.md) for pacing and budget shifts,
+[creative-performance](../creative-performance/SKILL.md) for ad fatigue and creative tests,
+[conversion-tracking-audit](../conversion-tracking-audit/SKILL.md) for tracking and landing pages,
+[seo-content-audit](../seo-content-audit/SKILL.md) for organic pages,
+[scheduled-checks](../scheduled-checks/SKILL.md) for recurring monitoring and
+[ads-performance-audit](../ads-performance-audit/SKILL.md) for a full staged audit.
+
 Identify the intended result: a report, diagnosis, recommendation, campaign draft
 or authorized change. Reuse the conversation's accounts, dates and business goal.
 Discover only the resources needed; do not run an account-wide audit for a narrow

@@ -1,0 +1,15 @@
+interface:
+  display_name: "SEO and content audit"
+  short_description: "Which pages are growing, decaying or stuck on page two"
+  default_prompt: "Use $seo-content-audit to find which pages lost organic traffic, which are stuck on page two and what to update first."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-gmc"
+      description: "LoomaScale advertising, analytics, search and tracking tools"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/gmc"
+
+policy:
+  allow_implicit_invocation: true

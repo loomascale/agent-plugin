@@ -45,7 +45,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-metapixel",
   "skills": "./skills/",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "extensions": {
     "com.openai": {
       "review": {

@@ -15,7 +15,7 @@ ships skills that tell the model how to use its tools safely.
 
 ## What can I do with LoomaScale in Cursor?
 
-- Audit Google Ads campaigns, search terms and conversion tracking; find wasted spend and negative keywords
+- Audit Google Ads campaigns, search terms and conversion tracking; find wasted spend and negative keywords with [waste-audit](skills/waste-audit/SKILL.md)
 - Manage Google Ads Search, Shopping and Performance Max campaigns, ads, keywords, bids and budgets after approval
 - Research Google Ads keyword ideas, search volume, competition and bid estimates
 - Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers and disclosed landing pages with [competitor-ad-research](skills/competitor-ad-research/SKILL.md)
@@ -29,6 +29,7 @@ ships skills that tell the model how to use its tools safely.
 - Google Tag Manager (GTM) tracking audits
 - Google Business Profile: local visibility, Google reviews and approved listing updates
 - Cross-source performance analysis, attribution diagnostics and budget recommendations
+- Weekly [performance reviews](skills/performance-review/SKILL.md), [budget pacing](skills/budget-pacing/SKILL.md) forecasts, [ad fatigue checks](skills/creative-performance/SKILL.md), [conversion tracking audits](skills/conversion-tracking-audit/SKILL.md), [SEO content audits](skills/seo-content-audit/SKILL.md) and [scheduled checks](skills/scheduled-checks/SKILL.md)
 
 ## What can I do with the TikTok Ads MCP plugin?
 
@@ -67,6 +68,8 @@ the first button takes you to source setup.
 
 - "Use $getting-started to check my LoomaScale connections, show my first weekly snapshot and suggest what I can investigate next."
 - "Find negative keyword opportunities in my Google Ads search terms. Explain each recommendation. Keep it read-only."
+- "Compare my last 7 days of ad performance with the 7 days before. What changed, why, and what should I do this week?"
+- "Are we on track to spend this month's ad budget? Forecast month-end spend per channel and flag anything off pace."
 - "Draft a Google Ads Search campaign with keyword ideas and ad copy. Show the plan for approval before creating anything."
 - "Research example.com's Google ads in the US and compare its messaging with the Meta ads from the competitor's official Page. Cite examples and explain any coverage limits."
 - "Analyze this competitor's active Facebook and Instagram ads in the UK. Compare offers and calls to action, with source links."
@@ -153,6 +156,14 @@ For Claude Code, Codex, Grok Build and Hermes Agent, complete browser sign-in wh
 | [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
 | `cross-source-insights` | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP) evidence. |
 | `loomascale` | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP). |
+| [`ads-performance-audit`](skills/ads-performance-audit/SKILL.md) | Run a six-stage, read-only audit of connected ad accounts and tracking, with ranked findings and a prioritized action plan. Use it for a full review; the skills below each do one job. |
+| [`waste-audit`](skills/waste-audit/SKILL.md) | Find wasted ad spend in Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads, ranked by money at risk, with a negative keyword list and match types for Google Ads. |
+| [`performance-review`](skills/performance-review/SKILL.md) | Compare this week with last week, run a morning check of yesterday against the seven-day average, and compare ad platform conversions with Google Analytics 4. |
+| [`budget-pacing`](skills/budget-pacing/SKILL.md) | Check month-to-date spend against your monthly budget, forecast month-end spend and model a budget shift between channels. |
+| [`creative-performance`](skills/creative-performance/SKILL.md) | Detect ad fatigue, rank creative tests and formats by cost per acquisition (CPA) or return on ad spend (ROAS), and draft new ad variations from the winners. |
+| [`conversion-tracking-audit`](skills/conversion-tracking-audit/SKILL.md) | Reconcile ad clicks and conversions with Google Analytics 4 (GA4) sessions and key events, check Google Tag Manager tags and Meta, TikTok and Reddit pixels, and find landing pages that fail to convert. |
+| [`seo-content-audit`](skills/seo-content-audit/SKILL.md) | Classify pages with Google Search Console and GA4 data as growing, decaying or stuck on page two, and rank what to update first. |
+| [`scheduled-checks`](skills/scheduled-checks/SKILL.md) | Run a recurring check for spend spikes, stalled delivery and stopped conversions, and report only when something is wrong. |
 | [`gbp-profile-audit`](skills/gbp-profile-audit/SKILL.md) | Audit a Google Business Profile location for missing or outdated details and rank what to complete first. Read-only until you approve a change. |
 | [`gbp-review-management`](skills/gbp-review-management/SKILL.md) | Analyze Google reviews, draft a personal reply to each and publish a reply only after you approve its exact text. |
 | [`gbp-local-seo-report`](skills/gbp-local-seo-report/SKILL.md) | Compare Google Search and Maps impressions, calls, direction requests and website clicks period over period, with the search keywords that showed your profile. |
@@ -202,4 +213,4 @@ assets/                      logo
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok or
 LinkedIn. [Privacy](https://loomascale.com/privacy), [terms](https://loomascale.com/terms),
-[contact](https://loomascale.com/contact). MIT licensed.
+[contact](https://loomascale.com/contact). MIT licensed; see [third-party notices](../../THIRD_PARTY_NOTICES.md).

@@ -243,4 +243,4 @@ The open-source Google Ads and Meta Ads tools run against your own accounts:
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Some skills adapt MIT-licensed work; see [third-party notices](THIRD_PARTY_NOTICES.md).

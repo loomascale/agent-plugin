@@ -1,0 +1,15 @@
+interface:
+  display_name: "Budget pacing and allocation"
+  short_description: "Are you on track to spend the monthly ad budget, and where to shift it"
+  default_prompt: "Use $budget-pacing to check month-to-date ad spend against my budget, forecast month end and flag channels that are off pace."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-gsc"
+      description: "LoomaScale advertising, analytics, search and tracking tools"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/gsc"
+
+policy:
+  allow_implicit_invocation: true

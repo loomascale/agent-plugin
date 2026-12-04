@@ -1,0 +1,15 @@
+interface:
+  display_name: "Campaign performance review"
+  short_description: "What changed in your ads, why, and what to do this week"
+  default_prompt: "Use $performance-review to compare my last 7 days of ad performance with the 7 days before, explain what changed and list actions."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-gmc"
+      description: "LoomaScale advertising, analytics, search and tracking tools"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/gmc"
+
+policy:
+  allow_implicit_invocation: true

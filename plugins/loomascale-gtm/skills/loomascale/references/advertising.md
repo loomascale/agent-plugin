@@ -200,6 +200,10 @@ does not prove impressions have begun. New ads can await platform review.
 
 ### Change budgets or targeting
 
+Before any budget write, state the amount, the currency and whether the budget is
+daily or lifetime, next to the current value, and get the user's approval of that
+exact figure.
+
 Google campaign daily budget: `gads_update_budget`; first establish whether it is
 shared or a total budget. Shared budgets use `gads_update_shared_budget`: read all
 affected campaigns before editing the shared amount or membership. The invoiced
