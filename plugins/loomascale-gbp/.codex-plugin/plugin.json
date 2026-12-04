@@ -17,7 +17,7 @@
     "business listing"
   ],
   "interface": {
-    "displayName": "Google Business Profile Looma",
+    "displayName": "Google Business Profile | LS",
     "shortDescription": "Local SEO and Google reviews",
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
@@ -49,7 +49,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-gbp",
   "skills": "./skills/",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "extensions": {
     "com.openai": {
       "review": {

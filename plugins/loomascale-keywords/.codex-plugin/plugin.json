@@ -17,7 +17,7 @@
     "google ads mcp"
   ],
   "interface": {
-    "displayName": "Keyword Planner | LoomaScale",
+    "displayName": "Google Keyword Planner | Looma",
     "shortDescription": "Google Ads keyword research",
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
