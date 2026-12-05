@@ -52,8 +52,8 @@ Invoke `$getting-started` in Codex or choose the full plugin’s first suggested
 prompt. In Claude Code, Cursor or Grok Build, ask “Help me get started with
 LoomaScale.” The [getting-started skill](skills/getting-started/SKILL.md) checks
 your connections and plan access, then looks for one finding you can act on.
-For ads, it compares the last seven complete days with the preceding seven and
-shows up to three accounts with verified weekly spend in their own currencies.
+For ads, it compares the last 30 complete days with the 30 days before and
+shows up to three accounts with verified 30-day spend in their own currencies.
 If ad reports are empty, it tries Google Analytics 4, Search Console, Merchant
 Center, Tag Manager and Google Business Profile in order, using the connected sources it can read.
 
@@ -66,7 +66,7 @@ the first button takes you to source setup.
 
 ## Example prompts
 
-- "Use $getting-started to check my LoomaScale connections, show my first weekly snapshot and suggest what I can investigate next."
+- "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next."
 - "Find negative keyword opportunities in my Google Ads search terms. Explain each recommendation. Keep it read-only."
 - "Compare my last 7 days of ad performance with the 7 days before. What changed, why, and what should I do this week?"
 - "Are we on track to spend this month's ad budget? Forecast month-end spend per channel and flag anything off pace."
@@ -152,7 +152,7 @@ For Claude Code, Codex, Grok Build and Hermes Agent, complete browser sign-in wh
 
 | Skill | What it covers |
 |---|---|
-| [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a weekly snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
+| [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a 30-day snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
 | [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
 | `cross-source-insights` | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP) evidence. |
 | `loomascale` | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP). |

@@ -3,12 +3,14 @@
 `loomascale-reddit` is a Reddit Ads MCP plugin for Cursor, Claude Code, Codex and Grok
 Build. It connects to your Reddit ad accounts through LoomaScale to find wasted spend,
 see which subreddits and keywords bring conversions, review ad copy and rejections, and
-check that your Reddit Pixel receives events. It is read-only.
+check that your Reddit Pixel receives events. Reddit Ads access is read-only.
+It also includes the Google Ads, Meta Ads, TikTok Ads and LinkedIn Ads tools and the
+Google sources, with Reddit Ads offered first when you connect.
 
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/reddit` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin’s first suggested prompt or use `$getting-started-reddit` to compare two weeks of Reddit ad spend and conversions. See the [Reddit Ads getting-started skill](skills/getting-started-reddit/SKILL.md).
+Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
 ## What can the Reddit Ads MCP plugin do?
 
@@ -17,7 +19,8 @@ Choose the plugin’s first suggested prompt or use `$getting-started-reddit` to
 - Click-through and view-through conversions, purchase value and ROAS, counted with your account's attribution windows
 - Ad review: headlines, body copy, calls to action, destination URLs and Reddit's rejection reasons
 - Reddit Pixel checks: when each standard and custom event last arrived, and the events never received
-- Read-only: it changes nothing in your Reddit ad accounts
+- Read-only on Reddit: it changes nothing in your Reddit ad accounts
+- Google Ads, Meta Ads, TikTok Ads and LinkedIn Ads audits, GA4 and the other Google sources in the same plugin, with campaign changes applied only after your approval
 
 ## Example prompts
 
@@ -68,16 +71,23 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 
 ## Skills
 
+These are the all-in plugin's skills, shared as is.
+
 | Skill | What it covers |
 |---|---|
-| `loomascale-reddit` | Review the user's connected Reddit Ads accounts with LoomaScale. |
-| `getting-started-reddit` | Check the connection and compare two weeks of spend and conversions. |
+| [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a 30-day snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
+| [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
+| [`cross-source-insights`](skills/cross-source-insights/SKILL.md) | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP) evidence. |
+| [`loomascale`](skills/loomascale/SKILL.md) | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP). |
+| [`gbp-profile-audit`](skills/gbp-profile-audit/SKILL.md) | Audit a Google Business Profile location for missing or outdated details and rank what to complete first. Read-only until you approve a change. |
+| [`gbp-review-management`](skills/gbp-review-management/SKILL.md) | Analyze Google reviews, draft a personal reply to each and publish a reply only after you approve its exact text. |
+| [`gbp-local-seo-report`](skills/gbp-local-seo-report/SKILL.md) | Compare Google Search and Maps impressions, calls, direction requests and website clicks period over period, with the search keywords that showed your profile. |
 
 ## Questions
 
 ### Can it change my Reddit campaigns?
 
-No. Every tool reads. It recommends changes; you make them in Reddit Ads Manager.
+No. Every Reddit Ads tool reads. It recommends changes; you make them in Reddit Ads Manager. On the other ad platforms, changes are previewed and run only after you approve them.
 
 ### Does it show which subreddits my ads appeared in?
 
@@ -86,7 +96,7 @@ Reddit attributes delivery to them. It does not list every community an ad was s
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. The [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale) includes the Reddit Ads tools plus Google Ads, Meta Ads and the other integrations. Use `loomascale-reddit` when Reddit Ads is the only platform you work with.
+No. `loomascale-reddit` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Reddit Ads plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, GA4 and the other Google sources. The difference is setup: Reddit Ads is the first source it offers to connect. Install one or the other, not both.
 
 ## How does authentication work?
 
@@ -102,7 +112,7 @@ Network endpoints:
 - `https://loomascale.com/oauth-consent`: sign-in and consent screen
 
 Your Reddit, Google, Meta and other connections live in the LoomaScale dashboard, not in
-this plugin.
+this plugin. Changes run only after you approve them.
 
 ## Files
 

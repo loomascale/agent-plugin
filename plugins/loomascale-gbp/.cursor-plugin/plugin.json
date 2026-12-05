@@ -1,8 +1,8 @@
 {
   "name": "loomascale-gbp",
   "displayName": "Google Business Profile | LoomaScale",
-  "version": "1.0.6",
-  "description": "Google Business Profile MCP for Cursor: analyze local SEO performance, reply to Google reviews and update business listings on approval.",
+  "version": "1.0.7",
+  "description": "Google Business Profile MCP for Cursor: analyze local SEO performance, reply to Google reviews and update business listings on approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
   "author": {
     "name": "LoomaScale"
   },
@@ -19,7 +19,11 @@
     "local seo",
     "google reviews",
     "review management",
-    "business listing"
+    "business listing",
+    "google ads",
+    "meta ads",
+    "tiktok ads",
+    "linkedin ads"
   ],
   "logo": "assets/web-app-manifest-385x385.png"
 }

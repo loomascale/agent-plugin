@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The full-toolset plugins listed under one integration (loomascale-ga4, -gtm, -gsc, -gmc)
+// The full-toolset plugins listed under one integration (loomascale-ga4, -gtm, -gsc, -gmc, -gbp, -reddit)
 // serve every LoomaScale tool, so they ship the all-in plugin's skills instead of their own.
 //
 // plugins/loomascale/skills/ stays the one source of truth, and stays where every host reads
@@ -20,7 +20,14 @@ import { fileURLToPath } from "node:url";
 const scriptPath = fileURLToPath(import.meta.url);
 export const repoRoot = path.resolve(path.dirname(scriptPath), "..");
 export const SOURCE_PLUGIN = "loomascale";
-export const SHARED_SKILL_PLUGINS = ["loomascale-ga4", "loomascale-gtm", "loomascale-gsc", "loomascale-gmc"];
+export const SHARED_SKILL_PLUGINS = [
+  "loomascale-ga4",
+  "loomascale-gtm",
+  "loomascale-gsc",
+  "loomascale-gmc",
+  "loomascale-gbp",
+  "loomascale-reddit",
+];
 
 const IGNORED = new Set([".DS_Store"]);
 

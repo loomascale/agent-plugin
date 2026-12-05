@@ -158,8 +158,8 @@
     {
       "name": "loomascale-reddit",
       "source": "./plugins/loomascale-reddit",
-      "description": "Review Reddit Ads spend and conversions by campaign, ad group, ad, subreddit and keyword, and check that your Reddit Pixel receives events. Read-only.",
-      "version": "1.0.5",
+      "description": "Review Reddit Ads spend and conversions by campaign, ad group, ad, subreddit and keyword, and check that your Reddit Pixel receives events. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools.",
+      "version": "1.0.6",
       "category": "productivity",
       "keywords": [
         "reddit ads",
@@ -328,8 +328,8 @@
     {
       "name": "loomascale-gbp",
       "source": "./plugins/loomascale-gbp",
-      "description": "Manage Google Business Profile: analyze local SEO performance, reply to Google reviews and update business listings after your approval.",
-      "version": "1.0.6",
+      "description": "Manage Google Business Profile: analyze local SEO performance, reply to Google reviews and update business listings after your approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
+      "version": "1.0.7",
       "category": "productivity",
       "keywords": [
         "google business profile",

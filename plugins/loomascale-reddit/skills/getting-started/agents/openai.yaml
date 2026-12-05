@@ -1,0 +1,15 @@
+interface:
+  display_name: "Getting started with LoomaScale"
+  short_description: "See your last 30 days and what to check next"
+  default_prompt: "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-reddit"
+      description: "Full LoomaScale plugin for connected advertising and marketing data"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/reddit"
+
+policy:
+  allow_implicit_invocation: true

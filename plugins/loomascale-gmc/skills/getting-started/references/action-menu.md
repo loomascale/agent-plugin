@@ -46,7 +46,7 @@ Give each choice a business-question title with the provider names and icons ben
 | Required sources | Button label | Question to run on selection |
 | --- | --- | --- |
 | Ads + GA4 | Which paid visits lead to key events? | Compare paid traffic with GA4 sessions and key events for the same business and identify where the trends diverge. |
-| Two ad platforms | Where could my ad budget work harder? | Compare week-over-week spend and cost per named outcome by channel and flag one budget decision worth investigating. |
+| Two ad platforms | Where could my ad budget work harder? | Compare spend and cost per named outcome over the last 30 days by channel and flag one budget decision worth investigating. |
 | Search Console + GA4 | Which search pages bring valuable visits? | Match organic landing pages across Search Console and GA4 and identify one page gaining search clicks but recording few key events. |
 | Google Ads + Merchant Center | Could product issues explain lost clicks? | Compare Shopping delivery with eligibility issues for matching products and list the items worth fixing first. |
 | Business Profile + Google Ads | Which local searches should I also bid on? | Compare the search terms that showed my Business Profile with my Google Ads search terms and list the ones I do not cover. |

@@ -56,7 +56,7 @@ Capabilities, keywords and descriptions are public copy: finish changes with the
 
 # Shared skills
 
-`loomascale-ga4`, `-gtm`, `-gsc` and `-gmc` serve every LoomaScale tool, so they ship the
+`loomascale-ga4`, `-gtm`, `-gsc`, `-gmc`, `-gbp` and `-reddit` serve every LoomaScale tool, so they ship the
 all-in plugin's skills. `plugins/loomascale/skills/` is the only place to edit them, and it
 must stay a real directory there: Codex reads it through `skills: ./skills/`, Grok Build and
 Antigravity from the plugin's own `skills/`, Gemini CLI through the root `skills` symlink.

@@ -1,8 +1,8 @@
 {
   "name": "loomascale-reddit",
   "displayName": "Reddit Ads MCP by LoomaScale",
-  "version": "1.0.5",
-  "description": "Reddit Ads MCP for Cursor: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Read-only.",
+  "version": "1.0.6",
+  "description": "Reddit Ads MCP for Cursor: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools.",
   "author": {
     "name": "LoomaScale"
   },
@@ -17,7 +17,11 @@
     "reddit ads audit",
     "subreddit targeting",
     "reddit pixel",
-    "ad rejections"
+    "ad rejections",
+    "google ads",
+    "meta ads",
+    "tiktok ads",
+    "linkedin ads"
   ],
   "logo": "assets/web-app-manifest-385x385.png"
 }

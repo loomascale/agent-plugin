@@ -1,7 +1,7 @@
 {
   "name": "loomascale-reddit",
-  "version": "1.0.5",
-  "description": "Review Reddit Ads spend and conversions by campaign, ad group, ad, subreddit and keyword, and check that your Reddit Pixel receives events. Read-only.",
+  "version": "1.0.6",
+  "description": "Review Reddit Ads spend and conversions by campaign, ad group, ad, subreddit and keyword, and check that your Reddit Pixel receives events. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools.",
   "author": {
     "name": "LoomaScale",
     "url": "https://loomascale.com"
@@ -19,7 +19,11 @@
     "reddit pixel",
     "conversions api",
     "cost per conversion",
-    "ad rejections"
+    "ad rejections",
+    "google ads",
+    "meta ads",
+    "tiktok ads",
+    "linkedin ads"
   ],
   "logo": "assets/web-app-manifest-385x385.png"
 }

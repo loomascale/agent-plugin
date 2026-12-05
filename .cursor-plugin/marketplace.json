@@ -36,7 +36,7 @@
     {
       "name": "loomascale-reddit",
       "source": "./plugins/loomascale-reddit",
-      "description": "Reddit Ads MCP for Cursor: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Read-only."
+      "description": "Reddit Ads MCP for Cursor: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools."
     },
     {
       "name": "loomascale-linkedin",
@@ -86,7 +86,7 @@
     {
       "name": "loomascale-gbp",
       "source": "./plugins/loomascale-gbp",
-      "description": "Google Business Profile MCP for Cursor: analyze local SEO performance, reply to Google reviews and update business listings on approval."
+      "description": "Google Business Profile MCP for Cursor: analyze local SEO performance, reply to Google reviews and update business listings on approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools."
     }
   ]
 }

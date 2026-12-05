@@ -49,7 +49,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started to check my LoomaScale connections, show my first weekly snapshot and suggest what I can investigate next.",
+      "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next.",
       "Audit my Merchant Center product feeds for processing errors and failed fetches. Don't change anything.",
       "Which products get the most clicks from Google Shopping ads and free listings in my Merchant Center account?"
     ],

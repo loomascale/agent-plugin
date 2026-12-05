@@ -34,7 +34,7 @@ and never deletes a review or a location.
 ## Start with the user's task
 
 For first-use orientation or “what can LoomaScale do for my business?”, use
-[getting-started](../getting-started/SKILL.md) to check access, show one weekly
+[getting-started](../getting-started/SKILL.md) to check access, show one 30-day
 snapshot and offer daily marketing tasks for the user's sources.
 Keep already defined reports and changes in their task-specific workflow.
 

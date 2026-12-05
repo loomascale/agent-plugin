@@ -1,7 +1,7 @@
 {
   "name": "loomascale-gbp",
-  "version": "1.0.6",
-  "description": "Manage Google Business Profile: analyze local SEO performance, reply to Google reviews and update business listings after your approval.",
+  "version": "1.0.7",
+  "description": "Manage Google Business Profile: analyze local SEO performance, reply to Google reviews and update business listings after your approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
   "author": {
     "name": "LoomaScale",
     "url": "https://loomascale.com"
@@ -20,6 +20,10 @@
     "google reviews",
     "review management",
     "reputation management",
-    "business listing"
+    "business listing",
+    "google ads",
+    "meta ads",
+    "tiktok ads",
+    "linkedin ads"
   ]
 }

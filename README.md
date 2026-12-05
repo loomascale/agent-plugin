@@ -25,7 +25,7 @@ The table links to each plugin's setup and examples.
 | [Meta Pixel MCP (`loomascale-metapixel`)](plugins/loomascale-metapixel) | `https://api.loomascale.com/mcp/metapixel` | Read-only Meta Pixel and Conversions API checks: event counts by browser and server, Event Match Quality and Meta's suggested fixes |
 | [TikTok Ads MCP (`loomascale-tiktok`)](plugins/loomascale-tiktok) | `https://api.loomascale.com/mcp/tiktok` | TikTok Ads audits, video creative and audience analysis, delivery and ad review diagnosis, previewed changes and paused Smart+ campaigns |
 | [TikTok Pixel MCP (`loomascale-tiktokpixel`)](plugins/loomascale-tiktokpixel) | `https://api.loomascale.com/mcp/tiktokpixel` | Read-only TikTok Pixel and Events API checks: event counts by browser and server, attributed events and TikTok's tracking diagnostics |
-| [Reddit Ads MCP (`loomascale-reddit`)](plugins/loomascale-reddit) | `https://api.loomascale.com/mcp/reddit` | Read-only Reddit Ads reports by campaign, subreddit and keyword, ad rejections and Reddit Pixel event checks |
+| [Reddit Ads MCP (`loomascale-reddit`)](plugins/loomascale-reddit) | `https://api.loomascale.com/mcp/reddit` | Read-only Reddit Ads reports by campaign, subreddit and keyword, ad rejections and Reddit Pixel event checks first, plus Google Ads, Meta, TikTok and LinkedIn Ads tools |
 | [LinkedIn Ads MCP (`loomascale-linkedin`)](plugins/loomascale-linkedin) | `https://api.loomascale.com/mcp/linkedin` | LinkedIn Ads reports, leads by job title, seniority and industry, waste audits and previewed campaign changes |
 | [Google Ads Keyword Planner MCP (`loomascale-keywords`)](plugins/loomascale-keywords) | `https://api.loomascale.com/mcp/keywords` | Read-only Google Ads keyword research: keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit |
 | [Google and Meta Ad Library MCP (`loomascale-adlibrary`)](plugins/loomascale-adlibrary) | `https://api.loomascale.com/mcp/adlibrary` | Read-only competitor ad research in the Google Ads Transparency Center and Meta Ad Library; no ad account needed |
@@ -35,14 +35,14 @@ The table links to each plugin's setup and examples.
 | [Google Search Console MCP (`loomascale-gsc`)](plugins/loomascale-gsc) | `https://api.loomascale.com/mcp/gsc` | Google Search Console clicks, keyword opportunities, indexing and sitemaps first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
 | [SEO MCP (`loomascale-seo`)](plugins/loomascale-seo) | `https://api.loomascale.com/mcp/seo` | SEO from your own Search Console and GA4 data: queries near page one, traffic drops, indexing and organic conversions |
 | [Google Merchant Center MCP (`loomascale-gmc`)](plugins/loomascale-gmc) | `https://api.loomascale.com/mcp/gmc` | Google Merchant Center disapprovals, feed errors and product updates first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
-| [Google Business Profile MCP (`loomascale-gbp`)](plugins/loomascale-gbp) | `https://api.loomascale.com/mcp/gbp` | Google Business Profile local SEO performance, Google reviews with approved replies, and business listing updates |
+| [Google Business Profile MCP (`loomascale-gbp`)](plugins/loomascale-gbp) | `https://api.loomascale.com/mcp/gbp` | Google Business Profile local SEO performance, Google reviews with approved replies and business listing updates first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
 
 
 ## How do I get started with LoomaScale?
 
 Start with the full plugin’s [getting-started skill](plugins/loomascale/skills/getting-started/SKILL.md).
 It checks your connections and plan access, then shows one connected account’s
-last seven days beside the previous seven when weekly data is available. Choose
+last 30 days beside the 30 days before. Choose
 a follow-up such as finding costly search terms, comparing ads with website
 conversions, or researching competitors’ ads. If you’re new, connect a source
 directly from the menu.
@@ -52,11 +52,12 @@ started with LoomaScale for my business." See the
 [getting-started guide](plugins/loomascale/README.md#how-do-i-get-started-with-loomascale)
 for what to expect.
 
-Each focused plugin’s first suggested prompt opens its own getting-started skill.
-Meta Ads, TikTok Ads and Reddit Ads show weekly spend and results. Google Analytics 4 and
-Search Console compare traffic across two weeks. Merchant Center shows current
-product eligibility, and Tag Manager shows the published tracking setup. Business
-Profile compares local visibility and customer actions and lists reviews without a reply.
+The GA4, Tag Manager, Search Console, Merchant Center, Business Profile and Reddit Ads
+plugins open the same getting-started skill, with their own source checked first. The other
+focused plugins open their own getting-started skill: Meta Ads, TikTok Ads, LinkedIn Ads and
+YouTube Ads compare two weeks of spend and results, the pixel plugins check that events
+arrive, SEO shows the queries closest to page one, and Keyword Planner and Ad Library run one
+sample search.
 
 ## How can I analyze competitors' ads?
 

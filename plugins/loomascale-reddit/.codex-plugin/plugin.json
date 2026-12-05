@@ -2,7 +2,7 @@
   "author": {
     "name": "LoomaScale"
   },
-  "description": "Review Reddit Ads in ChatGPT: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Read-only.",
+  "description": "Review Reddit Ads in ChatGPT: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Also includes Google Ads, Meta, TikTok and LinkedIn Ads tools.",
   "keywords": [
     "reddit ads",
     "reddit ads mcp",
@@ -13,7 +13,12 @@
     "reddit pixel",
     "conversions api",
     "cost per conversion",
-    "ad rejections"
+    "ad rejections",
+    "google ads",
+    "meta ads",
+    "tiktok ads",
+    "linkedin ads",
+    "google analytics 4"
   ],
   "interface": {
     "displayName": "Reddit Ads | LoomaScale",
@@ -28,15 +33,18 @@
       "Click-through and view-through conversions, purchase value and ROAS, counted with your account's attribution windows",
       "Ad review: headlines, body copy, calls to action, destination URLs and Reddit's rejection reasons",
       "Reddit Pixel checks: when each standard and custom event last arrived, and the events never received",
-      "Read-only: it changes nothing in your Reddit ad accounts"
+      "Read-only on Reddit: it changes nothing in your Reddit ad accounts",
+      "Google Ads, Meta Ads, TikTok Ads and LinkedIn Ads audits, with campaign changes applied only after your approval",
+      "Competitor ad research in Google Ads Transparency Center and Meta Ad Library",
+      "GA4, Google Tag Manager, Search Console, Merchant Center and Business Profile tools in the same plugin"
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started-reddit to check my Reddit Ads connection and show what changed in spend and conversions this week.",
+      "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next.",
       "Which subreddits and keywords in my Reddit campaigns cost the most per conversion over the last 30 days?",
       "Is my Reddit Pixel receiving Purchase and Lead events?"
     ],
-    "longDescription": "Review Reddit Ads in ChatGPT with LoomaScale. Find wasted spend, see which subreddits and keywords bring conversions, and check conversion tracking in your connected Reddit ad accounts. Built for advertisers, ecommerce teams and agencies.\n\nWhere is my Reddit Ads budget wasted?\nCompare spend, clicks, conversions and cost per conversion by campaign, ad group and ad over any date range, and find ad groups and ads that spend without conversions.\n\nWhich subreddits and keywords work?\nBreak results down by the community (subreddit), keyword or interest each ad group targets, by country, region or DMA, by feed or comments placement, by device OS, gender or language, and by day or hour.\n\nAre my conversions tracked?\nSee click-through and view-through conversions separately, counted with the account's attribution windows, and check when your Reddit Pixel last received each standard and custom event, from the browser or the Conversions API.\n\nWhy was an ad rejected?\nRead the ads with their headline, body, call to action, destination URL and Reddit's rejection reason.\n\nCan it change my campaigns?\nNo. Every tool reads; nothing in your Reddit ad accounts is changed. Choosing a default ad account only changes a LoomaScale setting.\n\nHow do I connect Reddit Ads?\nSign in to LoomaScale and connect your Reddit ad account through Reddit, then ask your question in ChatGPT. Helper tools check your usage allowance or send a feature request when you ask.\n\nLoomaScale is an independent product and is not affiliated with or endorsed by Reddit.",
+    "longDescription": "Review Reddit Ads in ChatGPT with LoomaScale. Find wasted spend, see which subreddits and keywords bring conversions, and check conversion tracking in your connected Reddit ad accounts. Built for advertisers, ecommerce teams and agencies.\n\nWhere is my Reddit Ads budget wasted?\nCompare spend, clicks, conversions and cost per conversion by campaign, ad group and ad over any date range, and find ad groups and ads that spend without conversions.\n\nWhich subreddits and keywords work?\nBreak results down by the community (subreddit), keyword or interest each ad group targets, by country, region or DMA, by feed or comments placement, by device OS, gender or language, and by day or hour.\n\nAre my conversions tracked?\nSee click-through and view-through conversions separately, counted with the account's attribution windows, and check when your Reddit Pixel last received each standard and custom event, from the browser or the Conversions API.\n\nWhy was an ad rejected?\nRead the ads with their headline, body, call to action, destination URL and Reddit's rejection reason.\n\nCan it change my Reddit campaigns?\nNo. Every Reddit Ads tool reads; nothing in your Reddit ad accounts is changed. Choosing a default ad account only changes a LoomaScale setting.\n\nWhat else does this plugin include?\nLoomaScale's other ad platform and Google data tools, with Reddit Ads first in setup. Audit Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads and LinkedIn Ads for wasted spend and tracking gaps; on those platforms campaign changes are previewed and applied only after your approval, and new campaigns start paused. Research competitors' public ads in Google Ads Transparency Center and Meta Ad Library. Work with Google Analytics 4, Google Tag Manager, Google Search Console, Google Merchant Center and Google Business Profile from the same chat. Each source is connected separately in LoomaScale.\n\nHow do I connect Reddit Ads?\nSign in to LoomaScale and connect your Reddit ad account through Reddit, then ask your question in ChatGPT. Helper tools check your usage allowance or send a feature request when you ask.\n\nLoomaScale is an independent product and is not affiliated with or endorsed by Reddit, Google, Meta, TikTok or LinkedIn.",
     "privacyPolicyURL": "https://loomascale.com/privacy",
     "supportURL": "https://loomascale.com/contact",
     "termsOfServiceURL": "https://loomascale.com/terms",
@@ -45,7 +53,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-reddit",
   "skills": "./skills/",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "extensions": {
     "com.openai": {
       "review": {
@@ -53,7 +61,7 @@
           "positive": [
             {
               "description": "First visit: check the connection and compare this week with last week.",
-              "prompt": "Use $getting-started-reddit to check my Reddit Ads connection and show what changed in spend and conversions this week.",
+              "prompt": "Check my Reddit Ads connection and show what changed in spend and conversions this week.",
               "tools_triggered": "loomascale_list_data_sources, loomascale_get_user, reddit_list_ad_accounts, reddit_get_performance",
               "expected_behavior": "Reports the Reddit Ads connection and plan status, then a table for the ad account with spend, clicks, key conversions and cost per key conversion for the last 7 complete days and the 7 days before, in the account currency and time zone, followed by suggested next questions. Nothing is changed."
             },
@@ -86,12 +94,12 @@
             {
               "description": "Organic Reddit posting is outside the Reddit Ads integration.",
               "prompt": "Write a post for r/marketing about my product launch.",
-              "expected_behavior": "The app should not be invoked; this integration reads Reddit ad accounts, not organic posts or comments."
+              "expected_behavior": "The app should not be invoked; LoomaScale reads ad accounts and Google data sources, not organic Reddit posts or comments."
             },
             {
-              "description": "Changes to campaigns are not supported.",
+              "description": "Changes to Reddit campaigns are not supported.",
               "prompt": "Pause my Reddit campaign with the highest cost per conversion.",
-              "expected_behavior": "The app may read performance to identify the campaign, but must not claim to pause it: explain that this plugin is read-only and the change is made in Reddit Ads Manager."
+              "expected_behavior": "The app may read performance to identify the campaign, but must not claim to pause it: explain that Reddit Ads access is read-only and the change is made in Reddit Ads Manager."
             },
             {
               "description": "Do not trigger for money movement or payment operations.",

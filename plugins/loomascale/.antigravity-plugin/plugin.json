@@ -6,7 +6,7 @@
   "description": "Audit ad spend and edit campaigns in Google Ads, Meta Ads, LinkedIn Ads and TikTok Ads. Analyze GA4, Tag Manager, Search Console and competitors' ads.",
   "logo": "assets/web-app-manifest-385x385.png",
   "suggestedPrompts": [
-    "Get started with LoomaScale: check my connections and show my first weekly snapshot",
+    "Get started with LoomaScale: check my connections and show a snapshot of my last 30 days",
     "Audit my Google Ads account for wasted spend in the last 30 days",
     "Show the public Google and Meta ads my top competitor is running"
   ],

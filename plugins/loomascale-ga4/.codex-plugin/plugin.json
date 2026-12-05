@@ -53,7 +53,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started to check my LoomaScale connections, show my first weekly snapshot and suggest what I can investigate next.",
+      "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next.",
       "Compare my GA4 traffic sources, key events and revenue for the last 30 complete days with the previous 30.",
       "Preview marking generate_lead as a GA4 key event counted once per session. Show a dry run for approval; do not apply it."
     ],
