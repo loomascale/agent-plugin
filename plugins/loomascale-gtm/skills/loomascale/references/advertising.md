@@ -258,9 +258,10 @@ TikTok creation covers Upgraded Smart+ campaigns that send people to a website:
 makes the campaign hold it), `tiktok_create_adgroup` (`CONVERT` with a `pixel_id`
 and `optimization_event` from `tiktok_get_pixel_events`, or `CLICK`; locations are
 required; a budget only when the campaign holds none) and `tiktok_create_ad`
-(videos and cover images from `tiktok_list_creative_assets`, an identity from
-`tiktok_list_identities`, 1-5 ad texts, one call to action, one https landing
-page). Everything is created paused and no argument changes that; enable with
+(videos from `tiktok_list_creative_assets`, each with its cover image; a linked
+TikTok account identity from `tiktok_list_identities`, as custom identities are
+refused; 1-5 ad texts; one call to action, or a dynamic `call_to_action_id` for
+Sales ads; one https landing page). Everything is created paused and no argument changes that; enable with
 `tiktok_set_status` only after approval. Nothing is uploaded, so a missing video
 goes into the TikTok creative library first. TikTok refuses creation on ad accounts
 it has not enabled for Upgraded Smart+. For app, catalog, TikTok Shop, search or
