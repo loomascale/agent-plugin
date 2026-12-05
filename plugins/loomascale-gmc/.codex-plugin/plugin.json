@@ -62,7 +62,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-gmc",
   "skills": "./skills/",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "extensions": {
     "com.openai": {
       "review": {

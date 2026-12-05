@@ -1,6 +1,6 @@
 {
   "name": "loomascale-ga4",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Analyze Google Analytics 4 traffic, conversions, revenue and funnels. Change key events and stream settings after a dry run and your approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
   "author": {
     "name": "LoomaScale",

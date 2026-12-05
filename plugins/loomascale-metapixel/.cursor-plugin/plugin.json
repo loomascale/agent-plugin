@@ -1,7 +1,7 @@
 {
   "name": "loomascale-metapixel",
   "displayName": "Meta Pixel MCP by LoomaScale",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Meta Pixel MCP for Cursor: pixel and Conversions API event counts, Event Match Quality, CAPI coverage and Meta's suggested fixes. Read-only.",
   "author": {
     "name": "LoomaScale"
