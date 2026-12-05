@@ -38,6 +38,10 @@ observation, such as which terms combine high volume with lower bids.
 
 ## Help the user choose a next step
 
+Open with one quiet line for connection and plan status. Include the email returned by
+`loomascale_get_user` on that line, stated as the LoomaScale account the user is signed in
+under.
+
 Keep the reply within one to two desktop chat screens. Place one recommended button
 beneath the table, then three to five short suggestions under **What else can I help
 you with?**:

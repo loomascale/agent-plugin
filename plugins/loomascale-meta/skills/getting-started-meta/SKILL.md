@@ -25,7 +25,7 @@ If scoped accounts lack reportable activity, one `meta_get_delivery_issues` summ
 
 ## Help the user choose a next step
 
-Keep the reply within one to two desktop chat screens. Open with one sentence about Meta Ads and one quiet line for connection and plan status. Mention a limit only if it affects the next step. Give roughly a quarter of the reply to the snapshot. Use a compact table and one plain-language observation grounded in the figures. Preserve the distinction between a verified zero and missing data. If discovery finds no reachable target or no usable data, give the specific limitation and a recovery action in place of the table.
+Keep the reply within one to two desktop chat screens. Open with one sentence about Meta Ads and one quiet line for connection and plan status. Include the email returned by `loomascale_get_user` on that line, stated as the LoomaScale account the user is signed in under. Mention a limit only if it affects the next step. Give roughly a quarter of the reply to the snapshot. Use a compact table and one plain-language observation grounded in the figures. Preserve the distinction between a verified zero and missing data. If discovery finds no reachable target or no usable data, give the specific limitation and a recovery action in place of the table.
 
 Place one recommended button directly beneath the finding. If cost per purchase rose, offer **Find what drove up purchase costs**. If purchases fell, offer **Investigate the purchase decline**. With spend and no stronger signal, offer **Find ads spending without results**. A returned delivery issue points to **Check the delivery restriction**. When setup or access blocks the report, make the remedy primary.
 

@@ -40,6 +40,10 @@ too little data, say so and fall back to `gsc_compare_periods` totals.
 
 ## Help the user choose a next step
 
+Open with one quiet line for connection and plan status. Include the email returned by
+`loomascale_get_user` on that line, stated as the LoomaScale account the user is signed in
+under.
+
 Keep the reply within one to two desktop chat screens. Place one recommended button
 beneath the snapshot: **Improve these pages** when opportunities exist, otherwise
 **Why is my traffic flat?**. Then three to five short suggestions under **What else can I

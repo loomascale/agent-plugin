@@ -36,6 +36,10 @@ plain-language observation, such as purchases arriving only from the browser.
 
 ## Help the user choose a next step
 
+Open with one quiet line for connection and plan status. Include the email returned by
+`loomascale_get_user` on that line, stated as the LoomaScale account the user is signed in
+under.
+
 Keep the reply within one to two desktop chat screens. Place one recommended button
 beneath the snapshot: **Check Event Match Quality** when server events arrive, otherwise
 **Why is there no server data?**. Then three to five short suggestions under **What else
