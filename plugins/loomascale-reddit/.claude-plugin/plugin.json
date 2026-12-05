@@ -1,6 +1,6 @@
 {
   "name": "loomascale-reddit",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Review Reddit Ads spend and conversions by campaign, ad group, ad, subreddit and keyword, and check that your Reddit Pixel receives events. Read-only.",
   "author": {
     "name": "LoomaScale",

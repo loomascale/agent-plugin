@@ -46,7 +46,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-seo",
   "skills": "./skills/",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "extensions": {
     "com.openai": {
       "review": {

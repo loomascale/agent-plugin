@@ -70,7 +70,8 @@ them creates a keyword plan, a campaign or a keyword.
 4. For an Upgraded Smart+ ad, set `group_by` to `MATERIAL` in
    `tiktok_get_creative_performance` to compare the creatives inside it; narrow by
    one kind of ID at a time. `tiktok_get_creative_fatigue` returns TikTok's own
-   daily fatigue flag and index for one ad over the past 60 days; TikTok enables it
+   daily fatigue flag for each creative of one Upgraded Smart+ ad over the past
+   14 days (manual-campaign ads have none); TikTok enables it
    per ad account, so a refusal means the account does not have it.
 5. Check tracking with `tiktok_get_pixel_events`: event counts per pixel, split
    into browser and server events, for up to 30 days (UTC). It returns counts

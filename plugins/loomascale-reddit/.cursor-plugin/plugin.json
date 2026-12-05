@@ -1,7 +1,7 @@
 {
   "name": "loomascale-reddit",
   "displayName": "Reddit Ads MCP by LoomaScale",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Reddit Ads MCP for Cursor: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Read-only.",
   "author": {
     "name": "LoomaScale"
