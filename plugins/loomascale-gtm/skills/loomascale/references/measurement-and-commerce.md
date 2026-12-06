@@ -3,7 +3,8 @@
 Use this reference for Google Analytics 4 (GA4), Google Search Console, Google Merchant Center,
 and Google Tag Manager. Search Console also submits or removes sitemaps and adds or removes
 properties on request; GA4 also changes key events, event rules, enhanced
-measurement, data redaction and web streams after the user approves a dry run; Merchant Center also
+measurement, data redaction, web streams, custom dimensions and metrics, audiences, Google Ads
+links and attribution settings after the user approves a dry run; Merchant Center also
 changes settings, feeds and product attributes on request; Tag Manager also edits a draft
 workspace the user names, saves versions and publishes a version the user confirms. Use
 tools available in the session; do not infer access from another Google connection.
@@ -24,11 +25,16 @@ Google Ads customer IDs, GA4 property IDs, and Merchant Center account IDs are d
 ## GA4: traffic, attribution, funnels, or now
 
 Call `ga4_get_property_details` with `property_id` for the property's time zone and currency;
-report dates use that zone. Read `ga4_list_property_annotations` before explaining a change.
+report dates use that zone. Pass `sections` to the same tool for attribution, data retention,
+reporting identity, Google signals and user-provided data settings; each section returns its own
+status. Read `ga4_list_property_annotations` before explaining a change, and
+`ga4_get_change_history` to see who changed which setting and when.
 
 | User intent | Tool and scope |
 | --- | --- |
-| Traffic, engagement, landing pages, key events, revenue | `ga4_run_report`: `property_id`, `date_ranges`, `metrics`; optional `dimensions`, filters, and ordering |
+| Traffic, engagement, landing pages, key events, revenue | `ga4_run_report`: `property_id`, `date_ranges`, `metrics`; optional `dimensions`, filters, ordering, `comparisons`, `metric_aggregations` (totals, maximums, minimums) and `keep_empty_rows` |
+| Retention by acquisition cohort | `ga4_run_report` with `cohort_spec` in place of `date_ranges` |
+| Which dimensions and metrics exist, or fit together | `ga4_get_report_metadata` for the property's field list; `ga4_check_report_compatibility` before a report that mixes unusual fields |
 | Ad cost, attributed conversions, ROAS | `ga4_run_conversions_report`: additionally requires `conversion_spec`; use its restricted dimension/metric vocabulary |
 | Ordered steps and drop-off | `ga4_run_funnel_report`: `funnel_steps` of `{name,event}` or `{name,filterExpression}`; provide `date_ranges` and an optional `funnel_breakdown` |
 | Activity in the last 30 minutes | `ga4_run_realtime_report`: `property_id`, realtime `metrics`, optional realtime `dimensions`; no date range or custom metrics |
@@ -57,7 +63,8 @@ General and conversions reports return one page: `limit` defaults to 100, caps a
 and `offset` starts at zero. Compare `returnedRows` with `rowCount` before claiming complete
 coverage. Preserve `metadata` sampling and data-loss warnings. Omit dimensions for a totals
 row; avoid summing users or rates across rows.
-Use `ga4_get_custom_dimensions_and_metrics` for this property's custom API names. Before
+Use `ga4_get_custom_dimensions_and_metrics` for this property's custom API names, parameter
+names, scopes, units and calculated metrics, and `ga4_list_audiences` for its audiences. Before
 matching Google Ads campaigns, inspect `ga4_list_google_ads_links` and use customer/campaign
 IDs, such as `sessionGoogleAdsCustomerId` and `sessionGoogleAdsCampaignId`. GA4 uses different
 conversion attribution from Google Ads and Meta; keep each source's results labeled.
@@ -82,14 +89,31 @@ inspect one web stream fully; preserve section errors and incomplete coverage.
 | Change enhanced measurement | `ga4_update_enhanced_measurement` |
 | Change email or URL query-parameter redaction | `ga4_update_data_redaction` |
 | Create or update a web data stream | `ga4_create_web_stream`, `ga4_update_web_stream` |
+| Register, update or archive a custom dimension | `ga4_create_custom_dimension`, `ga4_update_custom_dimension`, `ga4_archive_custom_dimension` |
+| Register, update or archive a custom metric | `ga4_create_custom_metric`, `ga4_update_custom_metric`, `ga4_archive_custom_metric` |
+| Create, update or archive an audience | `ga4_create_audience`, `ga4_update_audience`, `ga4_archive_audience` |
+| Link a Google Ads account, change ads personalization, or remove the link | `ga4_create_google_ads_link`, `ga4_update_google_ads_link`, `ga4_delete_google_ads_link` |
+| Change the attribution model or lookback windows | `ga4_update_attribution_settings` |
 
 For every write, first call the tool with `dry_run:true`, show the exact property,
 stream or rule and proposed field changes, and obtain the user's approval. Then
-apply only the approved change and report the returned verification result.
+apply only the approved change and report the returned verification result and any
+`warnings`. A dry run validates the request; Google can still refuse the real write.
 Reporting and investigations never authorize a settings change by themselves.
 Event rules affect future incoming events; they do not emit events immediately or
-rewrite historical data. A new web stream does not install a tag. These tools
-cannot delete properties or streams, install website tracking or publish GTM changes.
+rewrite historical data. A new web stream does not install a tag.
+
+A custom dimension's or metric's parameter name and scope are fixed at creation, and
+an audience's membership conditions cannot be edited later: only its name, description
+and event trigger can. Never archive and recreate an audience to change its conditions
+unless the user asks for exactly that, because the new audience starts empty and
+linked ad platforms lose the old one. Archiving a custom definition or an audience
+cannot be undone with these tools. Ask the user whether ads personalization should be
+on before creating a Google Ads link, and pass `ads_personalization_enabled`
+explicitly. Linking does not import key events into Google Ads as conversions; that is
+a separate Google Ads change. An attribution change affects reports and the
+conversions GA4 exports to linked Google Ads accounts. These tools cannot delete
+properties or streams, install website tracking or publish GTM changes.
 
 ## Search Console: finalized organic search evidence
 

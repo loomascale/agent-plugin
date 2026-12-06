@@ -32,6 +32,25 @@ done
   agent-plugins.org manifest). It declares no MCP, and the portal rejects the upload with
   "This package omits the plugin's existing MCP". `scripts/build-openai-zip.sh` strips it; keep
   it that way.
+- **Each server in `plugins/<name>/mcp.json` must declare `extensions.com.openai.auth.type`.**
+  Without it, the portal rejects the upload with "Declare extensions.com.openai.auth.type for
+  the MCP server." The portal reads auth from `mcp.json`. LoomaScale servers use OAuth with
+  dynamic client registration. OAuth also needs explicit `authorizationUrl` and `tokenUrl`
+  (else "Declare both authorizationUrl and tokenUrl for OAuth."); the values come from
+  `https://api.loomascale.com/.well-known/oauth-authorization-server`:
+
+  ```json
+  "extensions": {"com.openai": {"auth": {
+    "type": "oauth",
+    "authorizationUrl": "https://api.loomascale.com/oauth/authorize",
+    "tokenUrl": "https://api.loomascale.com/oauth/token",
+    "registrationUrl": "https://api.loomascale.com/oauth/register",
+    "client": {"mode": "dcr"}
+  }}}
+  ```
+
+  Do not add it to `.mcp.json`: Codex rejects an `extensions` field there and drops the
+  server (openai/codex#53658).
 
 ## Review test cases
 

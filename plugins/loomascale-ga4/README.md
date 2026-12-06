@@ -21,8 +21,9 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - Ordered event funnels, completion rates and drop-offs by device
 - Realtime activity and event reports for the last 30 minutes
 - Conversion attribution, ad cost and ROAS reporting where available in GA4
-- Property time zone, currency, custom dimensions, custom metrics, annotations and Google Ads link inspection
+- Property settings, attribution, custom dimensions, custom metrics, audiences, annotations and change history
 - Key event, event rule, enhanced measurement, data redaction and web stream changes, each approved after a dry run
+- Custom dimension, custom metric, audience, Google Ads link and attribution changes, each approved after a dry run
 
 ## Example prompts
 
@@ -89,7 +90,7 @@ These are the all-in plugin's skills, shared as is.
 
 ### Can it change my GA4 settings without asking?
 
-No. Reports never change settings. Key event, event rule, enhanced measurement, data redaction and web stream changes start with a dry run that shows the exact change, and apply only after you approve it. It cannot install tags or delete properties.
+No. Reports never change settings. Key event, event rule, enhanced measurement, data redaction, web stream, custom dimension, custom metric, audience, Google Ads link and attribution changes start with a dry run that shows the exact change, and apply only after you approve it. It can archive a custom dimension, custom metric or audience and remove a Google Ads link when you ask; it cannot install tags or delete properties, data streams or collected data.
 
 ### Do I need this if I already use the `loomascale` plugin?
 

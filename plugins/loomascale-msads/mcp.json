@@ -2,7 +2,20 @@
   "mcpServers": {
     "loomascale-msads": {
       "type": "streamable-http",
-      "url": "https://api.loomascale.com/mcp/msads"
+      "url": "https://api.loomascale.com/mcp/msads",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.loomascale.com/oauth/authorize",
+            "tokenUrl": "https://api.loomascale.com/oauth/token",
+            "registrationUrl": "https://api.loomascale.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }
