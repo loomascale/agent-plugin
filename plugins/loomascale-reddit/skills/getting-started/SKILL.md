@@ -1,11 +1,11 @@
 ---
 name: getting-started
-description: Get started with the full LoomaScale plugin. On a first visit or setup recheck, show one verified marketing insight and an action the user can take next.
+description: Get started with the full LoomaScale plugin. On a first visit or setup recheck, show a verified 30-day snapshot of each connected source and an action the user can take next.
 ---
 
 # Getting started with LoomaScale
 
-Give a first-time user one answer about their business and a choice of what to investigate next. Onboarding reads summaries only. Investigations, edits and recurring checks start with a separate user request.
+Give a first-time user a 30-day view of each connected source and a choice of what to investigate next. Onboarding reads summaries only. Investigations, edits and recurring checks start with a separate user request.
 
 ## What can this user access?
 
@@ -15,14 +15,14 @@ Give a first-time user one answer about their business and a choice of what to i
 
 ## What did the connected data show?
 
-Follow the [snapshot and fallback rules](references/snapshot.md) before composing the menu. In the intended business scope, try recent ad activity, then Google Analytics 4, Search Console, Merchant Center, Tag Manager and Google Business Profile. Empty ad results trigger the next connected source in the same turn. Stop once a small report supports one specific observation. An unchanged baseline, a gain or a verified eligibility issue can be useful. Skip tables made up of missing values.
+Follow the [snapshot and fallback rules](references/snapshot.md) before composing the menu. In the intended business scope, try recent ad activity, then Google Analytics 4, Search Console, Merchant Center, Tag Manager and Google Business Profile. Read each connected source in that order until three have a usable 30-day row; empty or failed results move on to the next connected source in the same turn. An unchanged baseline, a gain or a verified eligibility issue can be a usable row. Skip tables made up of missing values.
 
 ## What should the user see?
 
-Fit the complete response into one to two desktop chat screens (usually 250–350 visible words). Keep prompts behind their buttons. Use the [action menu](references/action-menu.md) for the labels, follow-up prompts, permissions and controls.
+Fit the complete response into one to two desktop chat screens (usually 300–400 visible words). Keep prompts behind their buttons. Use the [action menu](references/action-menu.md) for the labels, follow-up prompts, permissions and controls.
 
 1. **Welcome to LoomaScale.** Give one sentence about what the user can learn. Keep plan and connection status on one unboxed, secondary line. Include the email returned by `loomascale_get_user` on that line, stated as the LoomaScale account the user is signed in under. Include allowance or billing details only when they affect the next action.
-2. **Your business in the last 30 days.** Give roughly a quarter of the space to the source, target, exact dates, compact figures and one sentence interpreting them. Use an as-of heading for current product or tracking status. Show at most three distinct ad accounts across the whole response, each with verified 30-day spend and currency. With no usable figures, give the specific limitation in one line. With no connections, explain what connecting a source will reveal.
+2. **Your business in the last 30 days.** Give roughly a third of the space to one compact table with a row per source (source, target, exact dates, headline metric, previous and last 30 days, change) and one sentence interpreting them. Name connected sources that were not read or returned no usable data on one line beneath it, with an offer to snapshot each. Use an as-of heading for current product or tracking status. Show at most three distinct ad accounts across the whole response, each with verified 30-day spend and currency. With no usable figures, give the specific limitation in one line. With no connections, explain what connecting a source will reveal.
 3. **Recommended next step.** Put one prominent button immediately below the finding. Use the [recommendation rules](references/action-menu.md#which-action-follows-from-the-finding) to bind it to a supported task for the observed metric and target. An account-wide access block takes priority and uses the returned recovery action. Otherwise, with no connections, use the first available source’s connection button.
 4. **What can I learn across sources?** Feature up to three questions that need two sources for the same business in one lightly tinted lavender panel. A ready pair submits a comparison request. For a pair missing one connection, show the question with that provider’s setup link. Rank pairs by the snapshot and the user’s stated goal.
 5. **What else can I improve?** Select three to five distinct suggestions across performance, acquisition, measurement, management and recurring work, fewer if eligibility is limited. Use the observed data, type of resource, permissions and available tools. Show a short benefit on each row, count the recommendation once and put remaining choices under **More tasks**. Include public competitor research when available, even without an ad account.
