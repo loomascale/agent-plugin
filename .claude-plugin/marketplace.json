@@ -172,6 +172,23 @@
       ]
     },
     {
+      "name": "loomascale-msads",
+      "source": "./plugins/loomascale-msads",
+      "description": "Read-only Microsoft Ads (Bing Ads) analysis: campaign and keyword reports, search terms, placements, UET and conversion goal checks, and keyword research. Early access.",
+      "version": "1.0.6",
+      "category": "productivity",
+      "keywords": [
+        "microsoft ads",
+        "microsoft ads mcp",
+        "bing ads",
+        "bing ads mcp",
+        "microsoft ads audit",
+        "search terms",
+        "uet tag",
+        "keyword research"
+      ]
+    },
+    {
       "name": "loomascale-linkedin",
       "source": "./plugins/loomascale-linkedin",
       "description": "Audit and manage LinkedIn Ads: campaign and creative reports, leads by job title, seniority and industry, wasted spend, and previewed changes you approve.",

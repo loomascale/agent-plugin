@@ -39,6 +39,11 @@
       "description": "Reddit Ads MCP for Cursor: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools."
     },
     {
+      "name": "loomascale-msads",
+      "source": "./plugins/loomascale-msads",
+      "description": "Microsoft Ads (Bing Ads) MCP for Cursor: campaign and keyword reports, search terms, placements, UET checks and keyword research. Read-only, early access."
+    },
+    {
       "name": "loomascale-linkedin",
       "source": "./plugins/loomascale-linkedin",
       "description": "LinkedIn Ads MCP for Cursor: campaign reports, leads by job title and seniority, wasted spend, and previewed budget or bid changes."

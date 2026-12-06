@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "loomascale-msads": {
+      "type": "streamable-http",
+      "url": "https://api.loomascale.com/mcp/msads"
+    }
+  }
+}

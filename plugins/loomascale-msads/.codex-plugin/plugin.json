@@ -1,0 +1,111 @@
+{
+  "author": {
+    "name": "LoomaScale"
+  },
+  "description": "Analyze Microsoft Ads (Bing Ads) in ChatGPT: campaign and keyword reports, search terms, placements, UET and conversion goal checks, and keyword research. Read-only, early access.",
+  "keywords": [
+    "microsoft ads",
+    "microsoft ads mcp",
+    "bing ads",
+    "bing ads mcp",
+    "microsoft advertising",
+    "microsoft ads audit",
+    "search terms",
+    "negative keywords",
+    "uet tag",
+    "conversion goals",
+    "impression share",
+    "quality score",
+    "keyword research",
+    "wasted ad spend"
+  ],
+  "interface": {
+    "displayName": "Bing Ads (Microsoft Ads)  | LS",
+    "shortDescription": "Analyze Microsoft (Bing) ads",
+    "developerName": "LoomaScale",
+    "composerIcon": "./assets/web-app-manifest-385x385.png",
+    "logo": "./assets/web-app-manifest-385x385.png",
+    "brandColor": "#155DFC",
+    "capabilities": [
+      "Microsoft Ads (Bing Ads) reports: clicks, spend, conversions, CPA and ROAS by campaign, ad group, ad or keyword",
+      "Breakdowns by day, week or month, device, network, match type and position, with impression share and quality score",
+      "Search terms report to find wasted ad spend and negative keywords, plus results by location and publisher website",
+      "Campaign structure: campaigns, ad groups, ads, keywords, negative keywords, targeting and editorial rejections",
+      "Conversion tracking checks: UET tag status, conversion goals and conversions recorded per goal",
+      "Keyword research on the Microsoft search network: keyword ideas, search volume history and click and cost forecasts",
+      "Read-only and in early access: it changes nothing in your Microsoft Advertising accounts"
+    ],
+    "category": "Business & Operations",
+    "defaultPrompt": [
+      "Use $getting-started-msads to check my Microsoft Ads connection and show what changed in spend and conversions this week.",
+      "Which search terms in my Microsoft Ads account spent money without conversions in the last 30 days?",
+      "Are my UET tag and conversion goals in Microsoft Ads recording conversions?"
+    ],
+    "longDescription": "Analyze Microsoft Ads (Bing Ads) in ChatGPT with LoomaScale. Find wasted spend, see which keywords and search terms bring conversions, and check conversion tracking in your connected Microsoft Advertising accounts. Built for advertisers, ecommerce teams and agencies. This plugin is in early access: Microsoft Ads is offered to invited LoomaScale accounts first.\n\nHow are my Microsoft Ads campaigns doing?\nReport impressions, clicks, spend, conversions, conversion value, CTR, CPC, CPA and ROAS by account, campaign, ad group, ad, keyword or Performance Max asset group, by day, week or month. Split results by device, network, Search versus Audience, position on the page or match type, and add impression share or quality score.\n\nWhere is my budget wasted?\nRead the search terms that triggered your ads with the keyword and match type behind each one, and find terms that cost money without converting. Compare results by country, state, metro area, city or postal code, and by the publisher websites your ads ran on.\n\nHow is my account set up?\nList campaigns, ad groups, ads, keywords and negative keywords with their status, budget and bidding. Read location, device, schedule, age and gender targeting, and see which ads and keywords Microsoft's editorial review rejected and why.\n\nAre my conversions tracked?\nCheck whether each UET tag is receiving events, list every conversion goal with its tracking status, and see how many conversions each goal recorded.\n\nWhich keywords should I add?\nGet keyword ideas from seed keywords or a page URL, search volume history by month, week or day, and weekly impression, click and cost forecasts at a bid you choose. Volumes are Microsoft's and are not comparable with Google's.\n\nCan it change my Microsoft Ads campaigns?\nNo. Every Microsoft Ads tool reads; nothing in your Microsoft Advertising accounts is changed. Choosing a default ad account only changes a LoomaScale setting. The assistant recommends changes and you make them in Microsoft Advertising.\n\nHow do I connect Microsoft Ads?\nSign in to LoomaScale and connect your Microsoft Advertising account through Microsoft, then ask your question in ChatGPT. Helper tools check your usage allowance, list the data sources you can connect, or send a feature request when you ask.\n\nLoomaScale is an independent product and is not affiliated with or endorsed by Microsoft.",
+    "privacyPolicyURL": "https://loomascale.com/privacy",
+    "supportURL": "https://loomascale.com/contact",
+    "termsOfServiceURL": "https://loomascale.com/terms",
+    "websiteURL": "https://loomascale.com/"
+  },
+  "mcpServers": "./mcp.json",
+  "name": "loomascale-msads",
+  "skills": "./skills/",
+  "version": "1.0.6",
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "First visit: check the connection and compare this week with last week.",
+              "prompt": "Check my Microsoft Ads connection and show what changed in spend and conversions this week.",
+              "tools_triggered": "loomascale_list_data_sources, loomascale_get_user, msads_list_ad_accounts, msads_get_insights",
+              "expected_behavior": "Reports the Microsoft Ads connection and plan status, then spend, clicks, conversions and cost per conversion for the last 7 complete days and the 7 days before, in the account currency and time zone, followed by suggested next questions. Nothing is changed."
+            },
+            {
+              "description": "Compare campaign performance over a date range.",
+              "prompt": "Compare my Microsoft Ads campaigns over the last 30 days by spend, clicks, conversions, cost per conversion and ROAS, with impression share.",
+              "tools_triggered": "msads_list_ad_accounts, msads_get_insights",
+              "expected_behavior": "Returns one row per campaign for the last 30 days with impressions, clicks, spend, conversions, CTR, CPC, CPA and ROAS, plus impression share and the share lost to budget and to rank, ordered by spend, with account totals. Nothing is changed."
+            },
+            {
+              "description": "Find wasted spend in the search terms report.",
+              "prompt": "Which search terms in my Microsoft Ads account spent money without conversions in the last 30 days?",
+              "tools_triggered": "msads_list_search_terms",
+              "expected_behavior": "Lists search terms ordered by spend with the matched keyword, match type, campaign and ad group, points out the terms with cost and no conversions as negative keyword candidates, and notes that Microsoft leaves out rare queries. Nothing is changed."
+            },
+            {
+              "description": "Check conversion tracking.",
+              "prompt": "Are my UET tag and conversion goals in Microsoft Ads recording conversions?",
+              "tools_triggered": "msads_list_uet_tags, msads_list_conversion_goals, msads_get_conversion_insights",
+              "expected_behavior": "Names each UET tag with its tracking status, lists the conversion goals with their tracking status and the tag each uses, and shows the conversions each goal recorded in the last 30 days. It states that this is what Microsoft received and that the website itself was not inspected. Nothing is changed."
+            },
+            {
+              "description": "Keyword research with search volume.",
+              "prompt": "Find Microsoft Ads keyword ideas for \"running shoes\" in the United States with monthly search volume.",
+              "tools_triggered": "msads_list_ad_accounts, msads_find_locations, msads_keyword_ideas",
+              "expected_behavior": "Looks up the United States location id, then returns keyword ideas with average monthly searches, competition and suggested bid, ordered by search volume, and says the volumes are Microsoft's own. Nothing is changed."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Changes to Microsoft Ads campaigns are not supported.",
+              "prompt": "Pause my Microsoft Ads campaign with the highest cost per conversion.",
+              "expected_behavior": "The app may read performance to identify the campaign, but must not claim to pause it: explain that Microsoft Ads access is read-only and the change is made in Microsoft Advertising."
+            },
+            {
+              "description": "Organic Bing SEO is outside the Microsoft Ads integration.",
+              "prompt": "Submit my sitemap to Bing Webmaster Tools.",
+              "expected_behavior": "The app should not be invoked; this plugin reads Microsoft Advertising accounts and does not work with Bing Webmaster Tools."
+            },
+            {
+              "description": "Other ad platforms are out of scope.",
+              "prompt": "Show me my Google Ads campaigns.",
+              "expected_behavior": "The app should not be invoked; this plugin covers Microsoft Ads only, and Google Ads is available in the full LoomaScale plugin."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

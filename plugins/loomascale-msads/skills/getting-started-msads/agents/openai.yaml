@@ -1,0 +1,15 @@
+interface:
+  display_name: "Getting started with Microsoft Ads"
+  short_description: "Weekly Microsoft Ads spend and conversions"
+  default_prompt: "Use $getting-started-msads to check my Microsoft Ads connection and show what changed in spend and conversions this week."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-msads"
+      description: "LoomaScale Microsoft Ads connection and reporting tools"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/msads"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,28 @@
+{
+  "name": "loomascale-msads",
+  "version": "1.0.6",
+  "description": "Read-only Microsoft Ads (Bing Ads) analysis: campaign and keyword reports, search terms, placements, UET and conversion goal checks, and keyword research. Early access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "microsoft ads",
+    "microsoft ads mcp",
+    "bing ads",
+    "bing ads mcp",
+    "microsoft advertising",
+    "microsoft ads audit",
+    "search terms",
+    "negative keywords",
+    "uet tag",
+    "conversion goals",
+    "impression share",
+    "quality score",
+    "keyword research",
+    "wasted ad spend"
+  ]
+}

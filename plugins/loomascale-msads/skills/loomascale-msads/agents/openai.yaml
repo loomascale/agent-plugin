@@ -1,0 +1,15 @@
+interface:
+  display_name: "Microsoft Ads | LoomaScale"
+  short_description: "Analyze Microsoft (Bing) ads"
+  default_prompt: "Use $loomascale-msads to find the search terms and keywords in my Microsoft Ads account that spend without conversions."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-msads"
+      description: "LoomaScale Microsoft Ads reporting, structure, tracking and keyword research tools"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/msads"
+
+policy:
+  allow_implicit_invocation: true
