@@ -4,7 +4,8 @@ Use this reference for Google Analytics 4 (GA4), Google Search Console, Google M
 and Google Tag Manager. Search Console also submits or removes sitemaps and adds or removes
 properties on request; GA4 also changes key events, event rules, enhanced
 measurement, data redaction, web streams, custom dimensions and metrics, audiences, Google Ads
-links and attribution settings after the user approves a dry run; Merchant Center also
+links, attribution, channel groups, annotations, calculated metrics, data retention, reporting
+identity and Google signals after the user approves a dry run; Merchant Center also
 changes settings, feeds and product attributes on request; Tag Manager also edits a draft
 workspace the user names, saves versions and publishes a version the user confirms. Use
 tools available in the session; do not infer access from another Google connection.
@@ -64,7 +65,8 @@ and `offset` starts at zero. Compare `returnedRows` with `rowCount` before claim
 coverage. Preserve `metadata` sampling and data-loss warnings. Omit dimensions for a totals
 row; avoid summing users or rates across rows.
 Use `ga4_get_custom_dimensions_and_metrics` for this property's custom API names, parameter
-names, scopes, units and calculated metrics, and `ga4_list_audiences` for its audiences. Before
+names, scopes, units and calculated metrics, `ga4_list_audiences` for its audiences and
+`ga4_list_channel_groups` for how traffic is classified into channels. Before
 matching Google Ads campaigns, inspect `ga4_list_google_ads_links` and use customer/campaign
 IDs, such as `sessionGoogleAdsCustomerId` and `sessionGoogleAdsCampaignId`. GA4 uses different
 conversion attribution from Google Ads and Meta; keep each source's results labeled.
@@ -94,6 +96,12 @@ inspect one web stream fully; preserve section errors and incomplete coverage.
 | Create, update or archive an audience | `ga4_create_audience`, `ga4_update_audience`, `ga4_archive_audience` |
 | Link a Google Ads account, change ads personalization, or remove the link | `ga4_create_google_ads_link`, `ga4_update_google_ads_link`, `ga4_delete_google_ads_link` |
 | Change the attribution model or lookback windows | `ga4_update_attribution_settings` |
+| Create, update or delete a custom channel group | `ga4_create_channel_group`, `ga4_update_channel_group`, `ga4_delete_channel_group` |
+| Add, change or delete a dated annotation | `ga4_create_property_annotation`, `ga4_update_property_annotation`, `ga4_delete_property_annotation` |
+| Create, update or delete a calculated metric | `ga4_create_calculated_metric`, `ga4_update_calculated_metric`, `ga4_delete_calculated_metric` |
+| Change data retention | `ga4_update_data_retention` |
+| Change the reporting identity | `ga4_update_reporting_identity` |
+| Turn Google signals on or off | `ga4_update_google_signals` |
 
 For every write, first call the tool with `dry_run:true`, show the exact property,
 stream or rule and proposed field changes, and obtain the user's approval. Then
@@ -112,8 +120,18 @@ cannot be undone with these tools. Ask the user whether ads personalization shou
 on before creating a Google Ads link, and pass `ads_personalization_enabled`
 explicitly. Linking does not import key events into Google Ads as conversions; that is
 a separate Google Ads change. An attribution change affects reports and the
-conversions GA4 exports to linked Google Ads accounts. These tools cannot delete
-properties or streams, install website tracking or publish GTM changes.
+conversions GA4 exports to linked Google Ads accounts.
+
+For a new channel group, read `ga4_list_channel_groups` first and copy field names
+from the default group's rules; `grouping_rules` on an update replaces the whole
+list, and making a group primary takes that role from the current primary group.
+A shorter data retention period makes Google permanently delete older user-level
+and event-level data: say so before the user approves. Reporting identity changes
+user counts for past dates too. Turning Google signals on is a privacy decision
+that the site's privacy policy and consent notice must cover; confirm the user
+wants it rather than proposing it as a fix. Google's Default Channel Group and
+system-generated annotations cannot be changed or deleted. These tools cannot
+delete properties or streams, install website tracking or publish GTM changes.
 
 ## Search Console: finalized organic search evidence
 
