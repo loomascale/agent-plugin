@@ -76,6 +76,13 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 | `loomascale-adlibrary` | Research competitors' public Google and Meta ads and compare their messaging, offers and formats. |
 | `getting-started-adlibrary` | Check access and look up one competitor's Google and Meta ads. |
 
+## What can the LoomaScale MCP server change in my accounts?
+
+Every account tool is read-only. In plain words, this plugin's MCP server:
+
+- **Sends:** only a feature request you ask for, to the LoomaScale team as a text message.
+- **Does not** publish, delete, spend money, pay or change access in any account.
+
 ## Questions
 
 ### Do I need a Google Ads or Meta Ads account?

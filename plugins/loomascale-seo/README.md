@@ -76,6 +76,16 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 | `loomascale-seo` | SEO answers from the user's Search Console and GA4 data with LoomaScale. |
 | `getting-started-seo` | Check the connections and show the queries closest to page one. |
 
+## What can the LoomaScale MCP server change in my accounts?
+
+Most tools only read. The tools below change something in your accounts or send data out of LoomaScale. Each one runs only after you approve it in chat, and many show a dry run or preview first. In plain words, this plugin's MCP server can:
+
+- **Send data:** submit a sitemap to Google Search Console; send a feature request you ask for to the LoomaScale team as a text message.
+- **Publish:** nothing beyond the sitemap submission above. GA4 tools here only read.
+- **Delete:** delete a sitemap from Search Console.
+- **Spend money:** nothing. No tool spends, adds a payment method or pays anything.
+- **Change access:** add or remove a property in your Google login's Search Console list. It does not verify ownership, invite users or change user roles.
+
 ## Questions
 
 ### What is a striking-distance keyword?

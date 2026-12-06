@@ -80,6 +80,13 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 | `loomascale-msads` | Analyze the user's connected Microsoft Ads accounts with LoomaScale: reports, search terms, structure, tracking and keyword research. |
 | `getting-started-msads` | Check the Microsoft Ads connection and compare two weeks of spend and conversions. |
 
+## What can the LoomaScale MCP server change in my accounts?
+
+Every account tool is read-only. In plain words, this plugin's MCP server:
+
+- **Sends:** only a feature request you ask for, to the LoomaScale team as a text message.
+- **Does not** publish, delete, spend money, pay or change access in any account.
+
 ## Questions
 
 ### Is Microsoft Ads the same as Bing Ads?

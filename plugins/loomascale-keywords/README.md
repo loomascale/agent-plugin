@@ -75,6 +75,13 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 | `loomascale-keywords` | Research Google Ads keywords with Keyword Planner data. |
 | `getting-started-keywords` | Check the Google Ads connection and run a first keyword idea search. |
 
+## What can the LoomaScale MCP server change in my accounts?
+
+Every account tool is read-only. In plain words, this plugin's MCP server:
+
+- **Sends:** only a feature request you ask for, to the LoomaScale team as a text message.
+- **Does not** publish, delete, spend money, pay or change access in any account.
+
 ## Questions
 
 ### Does it need its own Google Ads API access?

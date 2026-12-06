@@ -83,6 +83,16 @@ These are the all-in plugin's skills, shared as is.
 | [`gbp-review-management`](skills/gbp-review-management/SKILL.md) | Analyze Google reviews, draft a personal reply to each and publish a reply only after you approve its exact text. |
 | [`gbp-local-seo-report`](skills/gbp-local-seo-report/SKILL.md) | Compare Google Search and Maps impressions, calls, direction requests and website clicks period over period, with the search keywords that showed your profile. |
 
+## What can the LoomaScale MCP server change in my accounts?
+
+Depending on the connected platform and granted permissions, these tools can:
+
+- Create, update, activate, pause, and delete advertising campaigns and related resources.
+- Change advertising budgets and bidding strategies, which may affect actual advertising spend.
+- Create, modify, and publish tracking configurations.
+- Create, update, and delete supported analytics and marketing resources.
+- Publish business profile updates and replies to customer reviews.
+
 ## Questions
 
 ### Can it change my Reddit campaigns?

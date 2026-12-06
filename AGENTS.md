@@ -73,6 +73,18 @@ information required to successfully run the test case."
 Capabilities, keywords and descriptions are public copy: finish changes with the
 `SEO-GEO-AEO-Skill` audit (see the global instructions).
 
+# Claude plugin directory: disclose write tools
+
+Claude's review refuses a plugin whose server has tools that send, publish, delete, pay or
+change access when the README, manifest and component descriptions do not say so. Every
+plugin README has a `## What can the LoomaScale MCP server change in my accounts?` section
+listing, in plain words, what that endpoint's tools can send, publish, delete, spend and
+change access to, and the `.claude-plugin` / `.grok-plugin` descriptions and
+`.claude-plugin/marketplace.json` end with an "After your approval its tools can ..." clause.
+Derive the lists from the endpoint's slice in the backend's `McpEndpoint.java`: ga4, gtm, gsc,
+gmc, gbp and reddit carry the full toolset, not just their product. When a write tool is added
+to an endpoint, update that plugin's section and description in the same change.
+
 # Shared skills
 
 `loomascale-ga4`, `-gtm`, `-gsc`, `-gmc`, `-gbp` and `-reddit` serve every LoomaScale tool, so they ship the

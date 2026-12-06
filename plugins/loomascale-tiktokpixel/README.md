@@ -74,6 +74,13 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 | `loomascale-tiktokpixel` | Check the TikTok Pixel and Events API of the user's TikTok ad accounts with LoomaScale. |
 | `getting-started-tiktokpixel` | Check the TikTok Ads connection and whether the pixel and Events API receive events. |
 
+## What can the LoomaScale MCP server change in my accounts?
+
+Every account tool is read-only. In plain words, this plugin's MCP server:
+
+- **Sends:** only a feature request you ask for, to the LoomaScale team as a text message.
+- **Does not** publish, delete, spend money, pay or change access in any account.
+
 ## Questions
 
 ### What is the difference between the TikTok Pixel and the Events API?

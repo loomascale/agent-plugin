@@ -68,7 +68,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-ga4",
   "skills": "./skills/",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "extensions": {
     "com.openai": {
       "review": {

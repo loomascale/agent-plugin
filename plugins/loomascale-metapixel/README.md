@@ -74,6 +74,13 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 | `loomascale-metapixel` | Check the Meta Pixel and Conversions API of the user's Meta ad accounts with LoomaScale. |
 | `getting-started-metapixel` | Check the Meta Ads connection and whether the pixel and Conversions API receive events. |
 
+## What can the LoomaScale MCP server change in my accounts?
+
+Every account tool is read-only. In plain words, this plugin's MCP server:
+
+- **Sends:** only a feature request you ask for, to the LoomaScale team as a text message.
+- **Does not** publish, delete, spend money, pay or change access in any account.
+
 ## Questions
 
 ### What is the difference between the Meta Pixel and the Conversions API?

@@ -74,6 +74,16 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 | `loomascale-linkedin` | Audit and manage the user's connected LinkedIn Ads accounts with LoomaScale. |
 | `getting-started-linkedin` | Check the LinkedIn Ads connection and compare two weeks of spend and leads. |
 
+## What can the LoomaScale MCP server change in my accounts?
+
+Most tools only read. The tools below change something in your accounts or send data out of LoomaScale. Each one runs only after you approve it in chat, and many show a dry run or preview first. In plain words, this plugin's MCP server can:
+
+- **Send data:** only a feature request you ask for, to the LoomaScale team as a text message.
+- **Publish:** turn on campaigns and creatives so they start serving.
+- **Delete:** nothing. Campaigns, campaign groups and creatives can be paused, not deleted.
+- **Spend money:** raise budgets and bids and change campaign schedules and targeting. No tool adds a payment method, pays an invoice or buys anything.
+- **Change access:** nothing. No tool invites users, changes user roles or shares an ad account.
+
 ## Questions
 
 ### How accurate are the job title and industry breakdowns?

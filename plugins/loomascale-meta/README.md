@@ -75,6 +75,16 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 |---|---|
 | `loomascale-meta` | Audit and manage the user's connected Meta Ads (Facebook Ads and Instagram Ads) accounts with LoomaScale. |
 
+## What can the LoomaScale MCP server change in my accounts?
+
+Most tools only read. The tools below change something in your accounts or send data out of LoomaScale. Each one runs only after you approve it in chat, and many show a dry run or preview first. In plain words, this plugin's MCP server can:
+
+- **Send data:** add or remove customer email addresses, phone numbers or mobile advertiser IDs, hashed with SHA-256 first, in Meta customer-list audiences; send a feature request you ask for to the LoomaScale team as a text message.
+- **Publish:** turn on campaigns, ad sets and ads so they start serving, and boost Instagram posts.
+- **Delete:** delete Meta campaigns, ad sets, ads and audiences, and cancel an A/B test or lift study, which deletes its results.
+- **Spend money:** create campaigns, boosts, A/B tests and lift studies, turn them on, and raise budgets and bids. New campaigns and boosted posts start paused. No tool adds a payment method, pays an invoice or buys anything.
+- **Change access:** nothing. No tool invites users, changes user roles or shares an ad account.
+
 ## Questions
 
 ### Can it change my campaigns without asking?

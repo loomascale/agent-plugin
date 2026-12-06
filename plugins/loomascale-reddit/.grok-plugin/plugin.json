@@ -1,7 +1,7 @@
 {
   "name": "loomascale-reddit",
-  "version": "1.0.6",
-  "description": "Review Reddit Ads spend and conversions by campaign, ad group, ad, subreddit and keyword, and check that your Reddit Pixel receives events. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools.",
+  "version": "1.0.7",
+  "description": "Review Reddit Ads spend and conversions by campaign, ad group, ad, subreddit and keyword, and check that your Reddit Pixel receives events. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",
     "url": "https://loomascale.com"

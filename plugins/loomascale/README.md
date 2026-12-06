@@ -168,6 +168,16 @@ For Claude Code, Codex, Grok Build and Hermes Agent, complete browser sign-in wh
 | [`gbp-review-management`](skills/gbp-review-management/SKILL.md) | Analyze Google reviews, draft a personal reply to each and publish a reply only after you approve its exact text. |
 | [`gbp-local-seo-report`](skills/gbp-local-seo-report/SKILL.md) | Compare Google Search and Maps impressions, calls, direction requests and website clicks period over period, with the search keywords that showed your profile. |
 
+## What can the LoomaScale MCP server change in my accounts?
+
+Depending on the connected platform and granted permissions, these tools can:
+
+- Create, update, activate, pause, and delete advertising campaigns and related resources.
+- Change advertising budgets and bidding strategies, which may affect actual advertising spend.
+- Create, modify, and publish tracking configurations.
+- Create, update, and delete supported analytics and marketing resources.
+- Publish business profile updates and replies to customer reviews.
+
 ## Questions
 
 ### Can the model spend money without asking?
@@ -178,7 +188,7 @@ Google Ads and Meta Ads campaigns start paused.
 
 ### Should I install this or a single-integration plugin?
 
-Install `loomascale` if you work across ads and analytics: it covers every integration on one connection. The single-integration plugins ([Meta Ads](../loomascale-meta), [Meta Pixel](../loomascale-metapixel), [TikTok Ads](../loomascale-tiktok), [TikTok Pixel](../loomascale-tiktokpixel), [LinkedIn Ads](../loomascale-linkedin), [Reddit Ads](../loomascale-reddit), [Google Ads Keyword Planner](../loomascale-keywords), [Google and Meta Ad Library](../loomascale-adlibrary), [YouTube Ads](../loomascale-youtube), [Google Analytics 4](../loomascale-ga4), [Google Tag Manager](../loomascale-gtm), [Google Search Console](../loomascale-gsc), [SEO](../loomascale-seo), [Google Merchant Center](../loomascale-gmc), [Google Business Profile](../loomascale-gbp)) expose only that product's tools, which keeps the model focused when you need nothing else.
+Install `loomascale` if you work across ads and analytics: it covers every integration on one connection. The single-integration plugins ([Meta Ads](../loomascale-meta), [Meta Pixel](../loomascale-metapixel), [TikTok Ads](../loomascale-tiktok), [TikTok Pixel](../loomascale-tiktokpixel), [LinkedIn Ads](../loomascale-linkedin), [Reddit Ads](../loomascale-reddit), [Google Ads Keyword Planner](../loomascale-keywords), [Google and Meta Ad Library](../loomascale-adlibrary), [YouTube Ads](../loomascale-youtube), [Google Analytics 4](../loomascale-ga4), [Google Tag Manager](../loomascale-gtm), [Google Search Console](../loomascale-gsc), [SEO](../loomascale-seo), [Google Merchant Center](../loomascale-gmc), [Google Business Profile](../loomascale-gbp), [Microsoft Ads](../loomascale-msads)) are listed under one product. Meta Ads, Meta Pixel, TikTok Ads, TikTok Pixel, LinkedIn Ads, Google Ads Keyword Planner, Ad Library, YouTube Ads, SEO and Microsoft Ads expose only that product's tools, which keeps the model focused. Google Analytics 4, Google Tag Manager, Google Search Console, Google Merchant Center, Google Business Profile and Reddit Ads carry the full LoomaScale toolset, including the write tools listed above.
 
 ## How does authentication work?
 

@@ -1,7 +1,7 @@
 {
   "name": "loomascale-tiktok",
-  "version": "1.0.8",
-  "description": "Audit TikTok Ads spend, video creatives and audiences, diagnose delivery and ad review, and preview budget or bid changes for your approval.",
+  "version": "1.0.9",
+  "description": "Audit TikTok Ads spend, video creatives and audiences, diagnose delivery and ad review, and preview budget or bid changes for your approval. After your approval its tools can turn ads on and change ad spend; they cannot delete.",
   "author": {
     "name": "LoomaScale",
     "url": "https://loomascale.com"

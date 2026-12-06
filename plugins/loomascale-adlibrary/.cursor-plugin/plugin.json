@@ -1,7 +1,7 @@
 {
   "name": "loomascale-adlibrary",
   "displayName": "Google and Meta Ad Library MCP by LoomaScale",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Ad Library MCP for Cursor: research competitors' public Google, Facebook and Instagram ads. No ad account needed. Read-only.",
   "author": {
     "name": "LoomaScale"

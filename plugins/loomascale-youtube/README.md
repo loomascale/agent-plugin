@@ -76,6 +76,16 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 | `loomascale-youtube` | Report and manage YouTube ads in the user's Google Ads accounts with LoomaScale. |
 | `getting-started-youtube` | Check the Google Ads connection and compare two weeks of YouTube ad results. |
 
+## What can the LoomaScale MCP server change in my accounts?
+
+Most tools only read. The tools below change something in your accounts or send data out of LoomaScale. Each one runs only after you approve it in chat, and many show a dry run or preview first. In plain words, this plugin's MCP server can:
+
+- **Send data:** only a feature request you ask for, to the LoomaScale team as a text message.
+- **Publish:** turn on Demand Gen campaigns, ad groups and ads so they start serving on YouTube.
+- **Delete:** nothing. Campaigns can be paused, not deleted.
+- **Spend money:** create Demand Gen campaigns, turn them on, and raise budgets and bids. New campaigns start paused. No tool adds a payment method, pays an invoice or buys anything.
+- **Change access:** nothing. No tool invites users, changes user roles or shares an account.
+
 ## Questions
 
 ### Which YouTube campaigns does it cover?

@@ -1,7 +1,7 @@
 {
   "name": "loomascale-seo",
-  "version": "1.0.6",
-  "description": "SEO with your own Google Search Console and GA4 data: queries near page one, pages losing clicks, indexing, sitemaps and organic conversions.",
+  "version": "1.0.7",
+  "description": "SEO with your own Google Search Console and GA4 data: queries near page one, pages losing clicks, indexing, sitemaps and organic conversions. After your approval its tools can submit or delete sitemaps and add or remove Search Console properties.",
   "author": {
     "name": "LoomaScale",
     "url": "https://loomascale.com"

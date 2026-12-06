@@ -9,8 +9,8 @@
     {
       "name": "loomascale",
       "source": "./plugins/loomascale",
-      "description": "Audit Google Ads, Meta Ads and TikTok Ads with LoomaScale. Compare TikTok video performance and preview budget or bid changes for approval. Manage Google and Meta campaigns, research Google Ads keywords and compare competitors' public Google, Facebook and Instagram ads by creative, message, offer and disclosed landing page. Review performance and conversion tracking with LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile.",
-      "version": "1.2.9",
+      "description": "Audit Google Ads, Meta Ads and TikTok Ads with LoomaScale. Compare TikTok video performance and preview budget or bid changes for approval. Manage Google and Meta campaigns, research Google Ads keywords and compare competitors' public Google, Facebook and Instagram ads by creative, message, offer and disclosed landing page. Review performance and conversion tracking with LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.2.10",
       "category": "productivity",
       "keywords": [
         "google ads",
@@ -90,8 +90,8 @@
     {
       "name": "loomascale-meta",
       "source": "./plugins/loomascale-meta",
-      "description": "Audit Meta Ads (Facebook and Instagram) spend, delivery and creatives, research the Ad Library, and change campaigns only on request.",
-      "version": "1.0.8",
+      "description": "Audit Meta Ads (Facebook and Instagram) spend, delivery and creatives, research the Ad Library, and change campaigns only on request. After your approval its tools can send customer lists, turn ads on, delete objects and change ad spend.",
+      "version": "1.0.9",
       "category": "productivity",
       "keywords": [
         "meta ads",
@@ -108,7 +108,7 @@
       "name": "loomascale-metapixel",
       "source": "./plugins/loomascale-metapixel",
       "description": "Check Meta Pixel and Conversions API health: which pixels fire, browser vs server event counts, Event Match Quality and Meta's fixes. Read-only.",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "category": "productivity",
       "keywords": [
         "meta pixel",
@@ -125,7 +125,7 @@
       "name": "loomascale-tiktokpixel",
       "source": "./plugins/loomascale-tiktokpixel",
       "description": "Check TikTok Pixel and Events API health: browser vs server event counts, attributed events and TikTok's tracking diagnostics. Read-only.",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "category": "productivity",
       "keywords": [
         "tiktok pixel",
@@ -141,8 +141,8 @@
     {
       "name": "loomascale-tiktok",
       "source": "./plugins/loomascale-tiktok",
-      "description": "Audit TikTok Ads spend, video creatives and audiences, diagnose delivery and ad review, and preview budget or bid changes for your approval.",
-      "version": "1.0.8",
+      "description": "Audit TikTok Ads spend, video creatives and audiences, diagnose delivery and ad review, and preview budget or bid changes for your approval. After your approval its tools can turn ads on and change ad spend; they cannot delete.",
+      "version": "1.0.9",
       "category": "productivity",
       "keywords": [
         "tiktok ads",
@@ -158,8 +158,8 @@
     {
       "name": "loomascale-reddit",
       "source": "./plugins/loomascale-reddit",
-      "description": "Review Reddit Ads spend and conversions by campaign, ad group, ad, subreddit and keyword, and check that your Reddit Pixel receives events. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools.",
-      "version": "1.0.6",
+      "description": "Review Reddit Ads spend and conversions by campaign, ad group, ad, subreddit and keyword, and check that your Reddit Pixel receives events. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.7",
       "category": "productivity",
       "keywords": [
         "reddit ads",
@@ -175,7 +175,7 @@
       "name": "loomascale-msads",
       "source": "./plugins/loomascale-msads",
       "description": "Read-only Microsoft Ads (Bing Ads) analysis: campaign and keyword reports, search terms, placements, UET and conversion goal checks, and keyword research. Early access.",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "category": "productivity",
       "keywords": [
         "microsoft ads",
@@ -191,8 +191,8 @@
     {
       "name": "loomascale-linkedin",
       "source": "./plugins/loomascale-linkedin",
-      "description": "Audit and manage LinkedIn Ads: campaign and creative reports, leads by job title, seniority and industry, wasted spend, and previewed changes you approve.",
-      "version": "1.0.6",
+      "description": "Audit and manage LinkedIn Ads: campaign and creative reports, leads by job title, seniority and industry, wasted spend, and previewed changes you approve. After your approval its tools can turn ads on and change ad spend; they cannot delete.",
+      "version": "1.0.7",
       "category": "productivity",
       "keywords": [
         "linkedin ads",
@@ -209,7 +209,7 @@
       "name": "loomascale-keywords",
       "source": "./plugins/loomascale-keywords",
       "description": "Research Google Ads keywords with Keyword Planner data: new keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit. Read-only.",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "category": "productivity",
       "keywords": [
         "google keyword planner",
@@ -227,7 +227,7 @@
       "name": "loomascale-adlibrary",
       "source": "./plugins/loomascale-adlibrary",
       "description": "Research competitors' public Google, Facebook and Instagram ads in the Google Ads Transparency Center and Meta Ad Library. No ad account needed. Read-only.",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "category": "productivity",
       "keywords": [
         "google ads transparency center",
@@ -243,8 +243,8 @@
     {
       "name": "loomascale-youtube",
       "source": "./plugins/loomascale-youtube",
-      "description": "Report and run YouTube ads through Google Ads: views, view rate, cost per view and conversions by surface, paused Demand Gen launches and approved changes.",
-      "version": "1.0.6",
+      "description": "Report and run YouTube ads through Google Ads: views, view rate, cost per view and conversions by surface, paused Demand Gen launches and approved changes. After your approval its tools can turn ads on and change ad spend; they cannot delete.",
+      "version": "1.0.7",
       "category": "productivity",
       "keywords": [
         "youtube ads",
@@ -260,8 +260,8 @@
     {
       "name": "loomascale-ga4",
       "source": "./plugins/loomascale-ga4",
-      "description": "Analyze Google Analytics 4 traffic, conversions, revenue and funnels. Change key events, custom dimensions, audiences and Google Ads links after a dry run and your approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
-      "version": "1.0.13",
+      "description": "Analyze Google Analytics 4 traffic, conversions, revenue and funnels. Change key events, custom dimensions, audiences and Google Ads links after a dry run and your approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.14",
       "category": "productivity",
       "keywords": [
         "google analytics 4",
@@ -277,8 +277,8 @@
     {
       "name": "loomascale-gtm",
       "source": "./plugins/loomascale-gtm",
-      "description": "Audit Google Tag Manager conversion tracking, draft workspace fixes, and publish only a container version you confirm. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
-      "version": "1.0.9",
+      "description": "Audit Google Tag Manager conversion tracking, draft workspace fixes, and publish only a container version you confirm. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.10",
       "category": "productivity",
       "keywords": [
         "google tag manager",
@@ -294,8 +294,8 @@
     {
       "name": "loomascale-gsc",
       "source": "./plugins/loomascale-gsc",
-      "description": "Google Search Console SEO analysis: compare organic traffic, find keyword opportunities and low-CTR pages, check indexing, and submit sitemaps on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
-      "version": "1.0.9",
+      "description": "Google Search Console SEO analysis: compare organic traffic, find keyword opportunities and low-CTR pages, check indexing, and submit sitemaps on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.10",
       "category": "productivity",
       "keywords": [
         "google search console",
@@ -311,8 +311,8 @@
     {
       "name": "loomascale-seo",
       "source": "./plugins/loomascale-seo",
-      "description": "SEO with your own Google Search Console and GA4 data: queries near page one, pages losing clicks, indexing, sitemaps and organic conversions.",
-      "version": "1.0.6",
+      "description": "SEO with your own Google Search Console and GA4 data: queries near page one, pages losing clicks, indexing, sitemaps and organic conversions. After your approval its tools can submit or delete sitemaps and add or remove Search Console properties.",
+      "version": "1.0.7",
       "category": "productivity",
       "keywords": [
         "seo",
@@ -328,8 +328,8 @@
     {
       "name": "loomascale-gmc",
       "source": "./plugins/loomascale-gmc",
-      "description": "Fix Google Merchant Center product disapprovals and feed errors, review Shopping performance, and update product data on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
-      "version": "1.0.9",
+      "description": "Fix Google Merchant Center product disapprovals and feed errors, review Shopping performance, and update product data on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.10",
       "category": "productivity",
       "keywords": [
         "google merchant center",
@@ -345,8 +345,8 @@
     {
       "name": "loomascale-gbp",
       "source": "./plugins/loomascale-gbp",
-      "description": "Manage Google Business Profile: analyze local SEO performance, reply to Google reviews and update business listings after your approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools.",
-      "version": "1.0.7",
+      "description": "Manage Google Business Profile: analyze local SEO performance, reply to Google reviews and update business listings after your approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.8",
       "category": "productivity",
       "keywords": [
         "google business profile",
