@@ -1,7 +1,7 @@
 {
   "name": "loomascale-keywords",
   "displayName": "Google Ads Keyword Planner MCP by LoomaScale",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Google Ads Keyword Planner MCP for Cursor: keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit. Read-only.",
   "author": {
     "name": "LoomaScale"

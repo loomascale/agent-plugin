@@ -1,6 +1,6 @@
 {
   "name": "loomascale-ga4",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "description": "Analyze Google Analytics 4 traffic, conversions, revenue and funnels. Change key events, custom dimensions, audiences and Google Ads links after a dry run and your approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",

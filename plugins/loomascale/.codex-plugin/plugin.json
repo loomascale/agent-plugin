@@ -56,7 +56,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next.",
+      "Help me get started with LoomaScale: check my connected accounts, show my last 30 days and suggest what to look into next.",
       "Use the Ads Performance Audit skill to audit my ads, uncover wasted spend, and find the biggest performance opportunities.",
       "Plan improvements across my currently connected integrations. Use supported actions only; get approval before applying changes."
     ],
@@ -69,5 +69,5 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale",
   "skills": "./skills/",
-  "version": "1.2.19"
+  "version": "1.2.20"
 }

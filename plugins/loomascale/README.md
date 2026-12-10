@@ -66,7 +66,7 @@ the first button takes you to source setup.
 
 ## Example prompts
 
-- "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next."
+- "Help me get started with LoomaScale: check my connected accounts, show my last 30 days and suggest what to look into next."
 - "Find negative keyword opportunities in my Google Ads search terms. Explain each recommendation. Keep it read-only."
 - "Compare my last 7 days of ad performance with the 7 days before. What changed, why, and what should I do this week?"
 - "Are we on track to spend this month's ad budget? Forecast month-end spend per channel and flag anything off pace."

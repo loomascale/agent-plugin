@@ -1,7 +1,7 @@
 interface:
   display_name: "Getting started with LoomaScale"
   short_description: "See your last 30 days and what to check next"
-  default_prompt: "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next."
+  default_prompt: "Help me get started with LoomaScale: check my connected accounts, show my last 30 days and suggest what to look into next."
 
 dependencies:
   tools:

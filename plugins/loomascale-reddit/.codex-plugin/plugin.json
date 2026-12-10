@@ -40,7 +40,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next.",
+      "Help me get started with LoomaScale: check my connected accounts, show my last 30 days and suggest what to look into next.",
       "Which subreddits and keywords in my Reddit campaigns cost the most per conversion over the last 30 days?",
       "Is my Reddit Pixel receiving Purchase and Lead events?"
     ],
@@ -53,7 +53,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-reddit",
   "skills": "./skills/",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "extensions": {
     "com.openai": {
       "review": {

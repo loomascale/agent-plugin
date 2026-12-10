@@ -1,6 +1,6 @@
 {
   "name": "loomascale-youtube",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Report and run YouTube ads through Google Ads: views, view rate, cost per view and conversions by surface, paused Demand Gen launches and approved changes. After your approval its tools can turn ads on and change ad spend; they cannot delete.",
   "author": {
     "name": "LoomaScale",

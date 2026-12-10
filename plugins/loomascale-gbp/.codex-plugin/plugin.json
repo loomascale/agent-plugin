@@ -45,7 +45,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next.",
+      "Help me get started with LoomaScale: check my connected accounts, show my last 30 days and suggest what to look into next.",
       "Show my recent Google reviews that have no owner reply and draft a reply to each. Don't publish anything until I approve.",
       "Audit my Google Business Profile listing for missing details and tell me what to complete first. Don't change anything."
     ],
@@ -58,7 +58,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-gbp",
   "skills": "./skills/",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "extensions": {
     "com.openai": {
       "review": {

@@ -1,6 +1,6 @@
 {
   "name": "loomascale-gmc",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "description": "Fix Google Merchant Center product disapprovals and feed errors, review Shopping performance, and update product data on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",

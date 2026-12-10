@@ -1,7 +1,7 @@
 {
   "name": "loomascale-youtube",
   "displayName": "YouTube Ads MCP by LoomaScale",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "YouTube Ads MCP for Cursor: report views, view rate and conversions by surface, launch paused Demand Gen campaigns and apply approved changes.",
   "author": {
     "name": "LoomaScale"

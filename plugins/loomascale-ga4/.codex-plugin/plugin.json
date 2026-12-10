@@ -55,7 +55,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next.",
+      "Help me get started with LoomaScale: check my connected accounts, show my last 30 days and suggest what to look into next.",
       "Compare my GA4 traffic sources, key events and revenue for the last 30 complete days with the previous 30.",
       "Preview marking generate_lead as a GA4 key event counted once per session. Show a dry run for approval; do not apply it."
     ],
@@ -68,7 +68,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-ga4",
   "skills": "./skills/",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "extensions": {
     "com.openai": {
       "review": {

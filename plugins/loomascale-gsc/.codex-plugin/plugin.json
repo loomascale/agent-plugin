@@ -49,7 +49,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started to check my LoomaScale connections, show my last 30 days and suggest what I can investigate next.",
+      "Help me get started with LoomaScale: check my connected accounts, show my last 30 days and suggest what to look into next.",
       "Find non-brand keywords with high impressions and low CTR in my Search Console data.",
       "Is my homepage indexed in Google? Check its canonical URL and my sitemap errors in Search Console."
     ],
@@ -62,7 +62,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-gsc",
   "skills": "./skills/",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "extensions": {
     "com.openai": {
       "review": {
