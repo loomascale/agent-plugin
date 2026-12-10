@@ -50,7 +50,7 @@
       "Custom dimension, custom metric, audience, Google Ads link and attribution changes, each approved after a dry run",
       "Channel group, annotation, calculated metric, data retention, identity and Google signals changes after a dry run",
       "Google Ads, Meta Ads, TikTok Ads and LinkedIn Ads audits, with campaign changes applied only after your approval",
-      "Competitor ad research in Google Ads Transparency Center and Meta Ad Library",
+      "Competitor ad research in Google Ads Transparency Center, Meta Ad Library and TikTok ad library",
       "Google Tag Manager, Google Search Console, Merchant Center and Business Profile tools in the same plugin"
     ],
     "category": "Business & Operations",
@@ -68,7 +68,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-ga4",
   "skills": "./skills/",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "extensions": {
     "com.openai": {
       "review": {

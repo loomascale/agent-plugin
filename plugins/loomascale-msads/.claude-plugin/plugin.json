@@ -1,6 +1,6 @@
 {
   "name": "loomascale-msads",
-  "version": "1.0.8",
+  "version": "1.0.10",
   "description": "Read-only Microsoft Ads (Bing Ads) analysis: campaign and keyword reports, search terms, placements, UET and conversion goal checks, and keyword research. Early access.",
   "author": {
     "name": "LoomaScale",

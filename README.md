@@ -7,7 +7,7 @@ or choose a focused plugin for Meta Ads, TikTok Ads, Reddit Ads or YouTube ads a
 
 The hosted service supports Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads,
 Reddit Ads, Google Analytics 4, Google Tag Manager, Google Search Console, Google Merchant Center and Google Business Profile.
-Competitor research uses Google Ads Transparency Center and Meta Ad Library. Every
+Competitor research uses Google Ads Transparency Center, Meta Ad Library and TikTok's ad library (Europe only). Every
 change is shown to you first and runs only after you approve it. Ad budgets are also
 checked against a daily spend cap you set.
 
@@ -29,7 +29,7 @@ The table links to each plugin's setup and examples.
 | [Microsoft Ads MCP (`loomascale-msads`)](plugins/loomascale-msads) | `https://api.loomascale.com/mcp/msads` | Read-only Microsoft Ads (Bing Ads) reports, search terms, placements, UET and conversion goal checks, and keyword research; early access |
 | [LinkedIn Ads MCP (`loomascale-linkedin`)](plugins/loomascale-linkedin) | `https://api.loomascale.com/mcp/linkedin` | LinkedIn Ads reports, leads by job title, seniority and industry, waste audits and previewed campaign changes |
 | [Google Ads Keyword Planner MCP (`loomascale-keywords`)](plugins/loomascale-keywords) | `https://api.loomascale.com/mcp/keywords` | Read-only Google Ads keyword research: keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit |
-| [Google and Meta Ad Library MCP (`loomascale-adlibrary`)](plugins/loomascale-adlibrary) | `https://api.loomascale.com/mcp/adlibrary` | Read-only competitor ad research in the Google Ads Transparency Center and Meta Ad Library; no ad account needed |
+| [Google, Meta and TikTok Ad Library MCP (`loomascale-adlibrary`)](plugins/loomascale-adlibrary) | `https://api.loomascale.com/mcp/adlibrary` | Read-only competitor ad research in the Google Ads Transparency Center, Meta Ad Library and TikTok ad library (Europe only); no ad account needed |
 | [YouTube Ads MCP (`loomascale-youtube`)](plugins/loomascale-youtube) | `https://api.loomascale.com/mcp/youtube` | YouTube ad reports by in-stream, in-feed and Shorts, video watch rates, wasted spend, paused Demand Gen launches and approved changes |
 | [Google Analytics 4 MCP (`loomascale-ga4`)](plugins/loomascale-ga4) | `https://api.loomascale.com/mcp/ga4` | Google Analytics 4 traffic, conversion and funnel reports first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
 | [Google Tag Manager MCP (`loomascale-gtm`)](plugins/loomascale-gtm) | `https://api.loomascale.com/mcp/gtm` | Google Tag Manager tracking audits and confirmed publishes first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
@@ -64,8 +64,8 @@ sample search.
 
 Install `loomascale` and use its
 [competitor-ad-research skill](plugins/loomascale/skills/competitor-ad-research/SKILL.md)
-to compare competitors' Google Ads and Meta Ads creatives, messaging, offers and disclosed
-landing pages. Results include public ad-library links, dates and coverage limits.
+to compare competitors' Google Ads, Meta Ads and TikTok Ads creatives, messaging, offers and disclosed
+landing pages. TikTok's public library covers ads shown in Europe only. Results include public ad-library links, dates and coverage limits.
 LoomaScale sign-in is required; connecting your own ad account is unnecessary.
 Public records do not reveal private budgets, conversions or ROAS.
 

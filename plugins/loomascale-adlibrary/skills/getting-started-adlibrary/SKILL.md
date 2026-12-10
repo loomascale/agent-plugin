@@ -9,7 +9,7 @@ description: Use on a first visit or setup recheck in the LoomaScale Ad Library 
 
 On this plugin's `loomascale-adlibrary` connection, call `loomascale_get_user` with `{}`.
 No ad account connection is needed: every tool here reads the public Google Ads
-Transparency Center and Meta Ad Library. Keep in-chat tasks to competitor ad research.
+Transparency Center, Meta Ad Library or TikTok ad library. Keep in-chat tasks to competitor ad research.
 
 Proceed with an active trial, a paid plan or legacy access. Competitor ad research is
 not part of the Free plan: on the Free plan, say so and show the returned plan link
@@ -45,9 +45,15 @@ you with?**:
 - **Compare two competitors** — Put their offers, calls to action and formats side by side.
 - **Check another country** — Run the same lookup in a second market.
 - **See EU reach** — Read who paid for a Meta ad and how many accounts it reached in the EU.
+- **Check TikTok in Europe** — List the competitor's TikTok ads in a European country.
 - **Find messaging gaps** — List angles none of the inspected ads use.
 
 Use [competitor ad research](../loomascale-adlibrary/SKILL.md) for selected tasks.
+
+TikTok is not part of the first lookup: its library covers ads shown in the European
+Economic Area, Switzerland, Turkey and the United Kingdom only. Offer it when the
+user's market is one of those countries, using `tiktok_search_ad_library_advertisers`
+and then `tiktok_list_ad_library_ads`.
 
 ## What this plugin cannot do
 

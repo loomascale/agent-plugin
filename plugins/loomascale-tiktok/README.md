@@ -17,6 +17,7 @@ Choose the plugin’s first suggested prompt or use `$getting-started-tiktok` to
 - Audience breakdowns by age, gender, country, placement, platform, language, network or interest
 - Delivery diagnosis: TikTok's ad group diagnostics, ad review reasons and creative fatigue (where TikTok enables it)
 - TikTok Pixel event counts, browser and server, for up to 30 days (read-only; the [TikTok Pixel plugin](../loomascale-tiktokpixel) has these checks alone)
+- Competitor research in TikTok's public ad library: find an advertiser and list the ads it showed in a European country (no TikTok connection needed for these lookups)
 - Preview, then apply, status, budget, bid, targeting, schedule and name changes you approve
 - Create paused Upgraded Smart+ website campaigns, ad groups and ads from your creative library
 - Daily budgets above your spend cap are refused; nothing is deleted
@@ -96,6 +97,16 @@ refused, and new Smart+ campaigns are always created paused.
 
 No. It pauses instead of deleting, and it builds ads only from videos already in your
 TikTok creative library. Deletion and uploads happen in TikTok Ads Manager.
+
+### Can it show a competitor's TikTok ads?
+
+Yes, for Europe. Three tools read TikTok's public
+[Commercial Content Library](https://library.tiktok.com/): they find a registered
+advertiser, list the ads it showed in a country, and read who paid for an ad, its landing
+page and the countries, ages and genders it targeted. TikTok publishes this library for
+the European Economic Area, Switzerland, Turkey and the United Kingdom only, so ads shown
+in the United States are not available. Spend, clicks and conversions are never public.
+These lookups need a trial or a paid LoomaScale plan.
 
 ### Do I need this if I already use the `loomascale` plugin?
 

@@ -28,9 +28,18 @@ gives the currency, time zone and account status.
 | Why was an ad rejected? | `tiktok_get_ad_review` |
 | Is a creative tired? | `tiktok_get_creative_fatigue` |
 | Is the pixel receiving events? | `tiktok_get_pixel_events` |
+| What are competitors running on TikTok in Europe? | `tiktok_search_ad_library_advertisers`, then `tiktok_list_ad_library_ads`; `tiktok_get_ad_library_ad` for payer, landing page and targeting |
 
 Read [TikTok Ads tools](references/tiktok-ads.md) for metric definitions,
 reporting windows and the rules for each change.
+
+The three `tiktok_*_ad_library_*` tools read TikTok's public ad library about other
+advertisers. They need no advertiser of the user's and no TikTok connection, take no
+`advertiser_id`, and cover ads shown in the European Economic Area, Switzerland, Turkey
+and the United Kingdom only: a country such as US is refused. An advertiser there is a
+registered legal entity; pass its `advertiserReference` unchanged and cite ads by
+`libraryUrl`. Audience and impression figures are TikTok's published ranges, never
+spend or results. Competitor research needs a trial or a paid plan.
 
 ## Change the account only on the user's word
 

@@ -57,7 +57,7 @@ as which of several client accounts to change.
 For public competitor ads, use
 [competitor-ad-research](../competitor-ad-research/SKILL.md). Its advertiser lookup,
 ad-library tools and date defaults differ from connected-account reporting; it
-does not require the user's Google Ads or Meta Ads connection.
+does not require the user's Google Ads, Meta Ads or TikTok Ads connection.
 
 Inspect the available tool descriptions and input schemas before calling them.
 Names below are the server's tool names; a client may add a namespace prefix.
@@ -70,7 +70,7 @@ invent tools, arguments or access to an integration that the client does not exp
 |---|---|---|
 | Google Ads: paid search, Shopping, Performance Max, keywords, budgets and delivery | `gads_list_ad_accounts` | `gads_get_insights`, `gads_list_campaigns`, `gads_list_search_terms`; `gads_check_pacing` for today's delivery |
 | Meta Ads: Facebook/Instagram campaigns, creatives, audiences and delivery | `meta_list_ad_accounts` | `meta_get_insights`, `meta_list_campaigns`, `meta_list_ads`, `meta_get_delivery_issues` |
-| Public competitor ads: Google Ads, Facebook and Instagram creatives, offers and destinations | Public advertiser or Meta Page lookup; no own-account discovery | [Competitor ad research](../competitor-ad-research/SKILL.md) |
+| Public competitor ads: Google Ads, Facebook, Instagram and TikTok creatives, offers and destinations | Public advertiser or Meta Page lookup; no own-account discovery | [Competitor ad research](../competitor-ad-research/SKILL.md) |
 | Meta Pixel (Facebook Pixel): received events, Event Match Quality and Conversions API health (read-only) | `meta_list_ad_accounts`, then `meta_list_datasets` | `meta_list_datasets` for 1-7 days of event counts; `meta_get_dataset_quality` for match quality and diagnostics |
 | TikTok Ads: campaigns, ad groups, ads, video creative performance, audiences, delivery diagnosis, ad review and pixel activity | `tiktok_list_ad_accounts` | `tiktok_get_performance`, `tiktok_get_campaigns`, `tiktok_get_creative_performance`, `tiktok_get_adgroup_diagnostics`, `tiktok_get_ad_review`, `tiktok_get_creative_fatigue`, `tiktok_get_pixel_events`; changes with `tiktok_set_status`, `tiktok_update_budget`, `tiktok_update_bidding`, `tiktok_update_adgroup_targeting`, `tiktok_update_adgroup_schedule`, `tiktok_set_creative_status`, `tiktok_rename_object`; creation with `tiktok_create_campaign`, `tiktok_create_adgroup`, `tiktok_create_ad` (`dry_run:true` first) |
 | LinkedIn Ads: B2B campaign results, leads and professional demographics | `linkedin_list_ad_accounts` | `linkedin_get_insights`, `linkedin_list_campaigns`, `linkedin_analyze_demographics` |

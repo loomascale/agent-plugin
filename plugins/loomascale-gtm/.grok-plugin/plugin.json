@@ -1,6 +1,6 @@
 {
   "name": "loomascale-gtm",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "Audit Google Tag Manager conversion tracking, draft workspace fixes, and publish only a container version you confirm. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",

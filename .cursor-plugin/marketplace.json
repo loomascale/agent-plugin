@@ -11,7 +11,7 @@
     {
       "name": "loomascale",
       "source": "./plugins/loomascale",
-      "description": "Google Ads, Meta Ads and TikTok Ads MCP for Cursor. Audit spend, compare video ads, approve campaign changes and research competitors' Google and Meta ads."
+      "description": "Google Ads, Meta Ads and TikTok Ads MCP for Cursor. Audit spend, compare video ads, approve campaign changes and research competitors' Google, Meta and TikTok ads."
     },
     {
       "name": "loomascale-meta",
@@ -56,7 +56,7 @@
     {
       "name": "loomascale-adlibrary",
       "source": "./plugins/loomascale-adlibrary",
-      "description": "Ad Library MCP for Cursor: research competitors' public Google, Facebook and Instagram ads. No ad account needed. Read-only."
+      "description": "Ad Library MCP for Cursor: research competitors' public Google, Facebook, Instagram and TikTok ads. No ad account needed. Read-only."
     },
     {
       "name": "loomascale-youtube",

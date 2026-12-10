@@ -2,11 +2,13 @@
   "author": {
     "name": "LoomaScale"
   },
-  "description": "Research competitors' public Google, Facebook and Instagram ads in ChatGPT from the Google Ads Transparency Center and Meta Ad Library. Read-only.",
+  "description": "Research competitors' public Google, Facebook, Instagram and TikTok ads in ChatGPT from the Google Ads Transparency Center, Meta Ad Library and TikTok ad library. Read-only.",
   "keywords": [
     "google ads transparency center",
     "meta ad library",
     "facebook ad library",
+    "tiktok ad library",
+    "tiktok ads",
     "competitor ads",
     "competitor ad research",
     "ad library mcp",
@@ -29,15 +31,17 @@
       "List a competitor's Facebook and Instagram ads with text, headline, call to action, links and media",
       "Read Google ad headlines, descriptions, images and videos for selected creatives",
       "Read the payer, selected audience and reach Meta publishes for ads delivered in the EU and UK",
+      "List a competitor's TikTok ads in a European country from the TikTok ad library, with video, text and dates",
+      "Read who paid for a TikTok ad, its landing page and the countries, ages and genders it targeted",
       "No ad account needed; read-only public data with no budgets, spend or performance"
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
       "Use $getting-started-adlibrary to show the Google and Meta ads my main competitor is running right now.",
       "Show me the Google ads that run for allbirds.com in the United States over the last 30 days.",
-      "What ads is Gymshark running on Facebook and Instagram in the UK right now?"
+      "What ads is Gymshark running on Facebook, Instagram and TikTok in the UK right now?"
     ],
-    "longDescription": "Research competitors' ads in ChatGPT with LoomaScale, using the public Google Ads Transparency Center and Meta Ad Library (formerly the Facebook Ad Library). Built for advertisers, small businesses and agencies who want to see what competitors run before planning their own ads.\n\nWhat ads is my competitor running on Google?\nFind the ads associated with a competitor website, or with a public advertiser you look up by name, in a country and date range. Each creative comes with its format, first and last shown dates and a Transparency Center link. Read a few creatives for their headlines, descriptions, images, videos and the URL shown in the ad.\n\nWhat ads is my competitor running on Facebook and Instagram?\nFind the competitor's Facebook Page in the Meta Ad Library, then list the ads it runs in one country, with text, headline, call to action, links, carousel cards, images, videos, delivery dates and the Meta apps each ad runs on. Search ad text by keyword across all advertisers, too.\n\nWho paid for an ad, and how many people did it reach?\nFor ads delivered in the EU or the UK, read the payer and beneficiary, the locations, ages and gender the advertiser selected, and the number of accounts reached by country, age and gender.\n\nWhat can it not show?\nPublic ad libraries do not reveal budgets, spend, bids, targeting interests, conversions or which ad performs best. An empty result does not prove a competitor is not advertising.\n\nDo I need an ad account?\nNo. Sign in to LoomaScale and allow access; nothing is connected. Helper tools check your usage, list the data sources you can connect, or send a feature request when you ask.\n\nLoomaScale is an independent product and is not affiliated with or endorsed by Google or Meta.",
+    "longDescription": "Research competitors' ads in ChatGPT with LoomaScale, using the public Google Ads Transparency Center, Meta Ad Library (formerly the Facebook Ad Library) and TikTok ad library. Built for advertisers, small businesses and agencies who want to see what competitors run before planning their own ads.\n\nWhat ads is my competitor running on Google?\nFind the ads associated with a competitor website, or with a public advertiser you look up by name, in a country and date range. Each creative comes with its format, first and last shown dates and a Transparency Center link. Read a few creatives for their headlines, descriptions, images, videos and the URL shown in the ad.\n\nWhat ads is my competitor running on Facebook and Instagram?\nFind the competitor's Facebook Page in the Meta Ad Library, then list the ads it runs in one country, with text, headline, call to action, links, carousel cards, images, videos, delivery dates and the Meta apps each ad runs on. Search ad text by keyword across all advertisers, too.\n\nWhat ads is my competitor running on TikTok?\nFind the competitor's registered advertiser in the TikTok ad library (Commercial Content Library), then list its ads in one European country with video or images, the ad's text when shown, first and last shown dates and TikTok's estimate of the audience reached. Read who paid for an ad, its landing page and the countries, ages and genders it targeted. TikTok publishes this library for ads shown in the European Economic Area, Switzerland, Turkey and the United Kingdom only, not the United States.\n\nWho paid for an ad, and how many people did it reach?\nFor ads delivered in the EU or the UK, read the payer and beneficiary, the locations, ages and gender the advertiser selected, and the number of accounts reached by country, age and gender.\n\nWhat can it not show?\nPublic ad libraries do not reveal budgets, spend, bids, targeting interests, conversions or which ad performs best. An empty result does not prove a competitor is not advertising.\n\nDo I need an ad account?\nNo. Sign in to LoomaScale and allow access; nothing is connected. Helper tools check your usage, list the data sources you can connect, or send a feature request when you ask.\n\nLoomaScale is an independent product and is not affiliated with or endorsed by Google, Meta or TikTok.",
     "privacyPolicyURL": "https://loomascale.com/privacy",
     "supportURL": "https://loomascale.com/contact",
     "termsOfServiceURL": "https://loomascale.com/terms",
@@ -46,7 +50,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-adlibrary",
   "skills": "./skills/",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "extensions": {
     "com.openai": {
       "review": {
@@ -77,10 +81,10 @@
               "expected_behavior": "Lists Gymshark's active ads in Germany, then returns the first ad's payer and beneficiary, selected locations, ages and gender, and accounts reached by country, age and gender as Meta publishes them for EU delivery."
             },
             {
-              "description": "Search Meta ads by keyword across advertisers.",
-              "prompt": "Show me Facebook and Instagram ads active in the United States that mention \"meal kit\", and summarize the offers they use.",
-              "tools_triggered": "meta_list_ad_library_ads",
-              "expected_behavior": "Lists active US ads from any advertiser whose text matches \"meal kit\", with Page, text, headline and call to action, then summarizes the offers. No advertiser needs to be named first."
+              "description": "Find a competitor's TikTok ads in a European country.",
+              "prompt": "Which TikTok ads did Gymshark show in Germany over the last year? For the one with the largest audience, tell me who paid for it and which ages it targeted.",
+              "tools_triggered": "tiktok_search_ad_library_advertisers, tiktok_list_ad_library_ads, tiktok_get_ad_library_ad",
+              "expected_behavior": "Finds the registered Gymshark advertiser in the TikTok ad library, lists its ads shown in Germany with format, dates and TikTok's audience estimate sorted by audience, then returns the first ad's sponsor, landing page and the countries, ages and genders targeted. States that the TikTok library covers Europe only. Nothing is changed in any account."
             }
           ],
           "negative": [

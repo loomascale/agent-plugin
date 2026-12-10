@@ -1,8 +1,8 @@
 {
   "name": "loomascale-adlibrary",
-  "displayName": "Google and Meta Ad Library MCP by LoomaScale",
-  "version": "1.0.8",
-  "description": "Ad Library MCP for Cursor: research competitors' public Google, Facebook and Instagram ads. No ad account needed. Read-only.",
+  "displayName": "Google, Meta and TikTok Ad Library MCP by LoomaScale",
+  "version": "1.0.9",
+  "description": "Ad Library MCP for Cursor: research competitors' public Google, Facebook, Instagram and TikTok ads. No ad account needed. Read-only.",
   "author": {
     "name": "LoomaScale"
   },
@@ -17,7 +17,9 @@
     "mcp",
     "competitor ads",
     "competitor ad research",
-    "facebook ad library"
+    "facebook ad library",
+    "tiktok ad library",
+    "tiktok ads"
   ],
   "logo": "assets/web-app-manifest-385x385.png"
 }

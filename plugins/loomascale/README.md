@@ -3,7 +3,7 @@
 LoomaScale is a Google Ads, Meta Ads and TikTok Ads MCP plugin for Cursor, Claude
 Code, Codex, Grok Build and Hermes Agent. Audit your campaigns, compare video ad performance and
 review budget changes before you approve them. Competitor research covers public
-Google, Facebook and Instagram ads.
+Google, Facebook, Instagram and TikTok ads.
 
 The same connection also covers LinkedIn Ads, Google Analytics 4, Google Tag Manager,
 Google Search Console and Google Merchant Center for marketing analysis and supported
@@ -18,7 +18,7 @@ ships skills that tell the model how to use its tools safely.
 - Audit Google Ads campaigns, search terms and conversion tracking; find wasted spend and negative keywords with [waste-audit](skills/waste-audit/SKILL.md)
 - Manage Google Ads Search, Shopping and Performance Max campaigns, ads, keywords, bids and budgets after approval
 - Research Google Ads keyword ideas, search volume, competition and bid estimates
-- Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers and disclosed landing pages with [competitor-ad-research](skills/competitor-ad-research/SKILL.md)
+- Analyze competitors' public Google Ads, Meta Ads and TikTok Ads creatives, messaging, offers and disclosed landing pages with [competitor-ad-research](skills/competitor-ad-research/SKILL.md)
 - Meta Ads audits, creative performance and campaign management for Facebook Ads and Instagram Ads
 - Meta Pixel (Facebook Pixel) event activity, Event Match Quality and Conversions API diagnostics (read-only)
 - Audit TikTok Ads campaigns, compare video creatives and audiences, and preview budget or bid changes
@@ -77,7 +77,8 @@ the first button takes you to source setup.
 ## How can I analyze competitors' ads?
 
 Use [competitor-ad-research](skills/competitor-ad-research/SKILL.md) to find advertisers
-in Google Ads Transparency Center and Meta Ad Library (Facebook and Instagram).
+in Google Ads Transparency Center, Meta Ad Library (Facebook and Instagram) and
+TikTok's ad library, which covers ads shown in Europe only.
 Compare public ad creatives, messaging, offers, calls to action and disclosed landing
 pages. Results include source links, dates and coverage limits. Sign in to LoomaScale;
 you do not need to connect your own ad account.
@@ -85,8 +86,9 @@ you do not need to connect your own ad account.
 Public ad records do not reveal private campaign budgets, conversions or ROAS.
 Available tools and historical coverage depend on the client's current connection
 and the public library. The skill includes separate guides for
-[Google Ads competitor research](skills/competitor-ad-research/references/google-ads.md)
-and [Meta Ads competitor research](skills/competitor-ad-research/references/meta-ads.md).
+[Google Ads competitor research](skills/competitor-ad-research/references/google-ads.md),
+[Meta Ads competitor research](skills/competitor-ad-research/references/meta-ads.md)
+and [TikTok Ads competitor research](skills/competitor-ad-research/references/tiktok-ads.md).
 
 In Codex, invoke `$competitor-ad-research` with the competitor and market, or ask
 the research question directly. The plugin also includes
@@ -153,7 +155,7 @@ For Claude Code, Codex, Grok Build and Hermes Agent, complete browser sign-in wh
 | Skill | What it covers |
 |---|---|
 | [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a 30-day snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
-| [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
+| [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads, Meta Ads and TikTok Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
 | `cross-source-insights` | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP) evidence. |
 | `loomascale` | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP). |
 | [`ads-performance-audit`](skills/ads-performance-audit/SKILL.md) | Run a six-stage, read-only audit of connected ad accounts and tracking, with ranked findings and a prioritized action plan. Use it for a full review; the skills below each do one job. |
