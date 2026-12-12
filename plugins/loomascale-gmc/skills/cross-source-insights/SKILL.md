@@ -10,7 +10,7 @@ business outcomes, organic visibility, local visibility, product eligibility and
 Answer the user's question with evidence, likely drivers and practical next steps.
 The user's instructions take precedence
 over this skill's workflow defaults; live tool schemas and server permissions
-determine supported operations.
+determine supported operations. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
 
 For public competitor creatives, offers and messaging, use
 [competitor-ad-research](../competitor-ad-research/SKILL.md). Keep public observations
@@ -47,48 +47,47 @@ For standalone GA4, Search Console, Merchant Center or Tag Manager procedures,
 read the [measurement and commerce guide](../loomascale/references/measurement-and-commerce.md)
 only for the relevant integration. For Google Business Profile metrics, keyword
 thresholds and reviews, read the [Business Profile tools](../loomascale/references/business-profile.md).
-When the Google Business Profile tools are absent, answer from the other sources and say so.
+If Business Profile is not connected in `looma_get_workspace`, answer from the other sources and say so.
 
 ## Discover accounts and establish comparable data
 
-- Discover only relevant connections with `gads_list_ad_accounts`,
-  `meta_list_ad_accounts`, `tiktok_list_ad_accounts`, `linkedin_list_ad_accounts`,
-  `reddit_list_ad_accounts` and
-  `ga4_get_account_summaries`; use `gsc_list_sites`, `gmc_list_accounts`,
-  `gtm_list_containers` or `gbp_list_locations` when their evidence is relevant and
-  available. Use explicit account/property/site/container/location IDs on subsequent reads. Google manager accounts
+- Discover only relevant connections with `looma_list_accounts(google_ads)`,
+  `looma_list_accounts(meta_ads)`, `looma_list_accounts(tiktok_ads)`, `looma_list_accounts(linkedin_ads)`,
+  `looma_list_accounts(reddit_ads)` and
+  `looma_list_accounts(ga4)`; use `looma_list_accounts(search_console)`, `looma_list_accounts(merchant_center)`,
+  `looma_list_accounts(tag_manager)` or `looma_list_entities(business_profile, location)` when their evidence is relevant and
+  available. Pass the explicit account, property, site, container or location ID as `account_id` on subsequent reads. Google manager accounts
   contain client accounts; query the relevant client.
-  Respect dashboard resource switches. Do not use `*_select_account` to scope
-  analysis: it changes a persistent default shared across chats.
-- Before comparing GA4 with ads, call `ga4_get_property_details` for time zone and
-  currency. Use `ga4_list_google_ads_links` to verify the Google Ads relationship;
+  Respect dashboard resource switches.
+- Before comparing GA4 with ads, call `looma_get_entity(ga4, property)` for time zone and
+  currency. Use `looma_list_entities(ga4, google_ads_link)` to verify the Google Ads relationship;
   a matching account or property name alone is insufficient.
 - Align inclusive date boundaries, time zones, currencies, conversion definitions
   and reporting grain. When daily boundaries cannot be reconciled, say so. Keep
   currencies separate unless an evidenced conversion basis is available.
-- Prefer typed tools: `gads_get_insights`, `gads_list_search_terms`,
-  `gads_list_ads`, `meta_get_insights`, `meta_list_ads`, `tiktok_get_performance`,
-  `tiktok_get_creative_performance`, `linkedin_get_insights`,
-  `linkedin_analyze_demographics` and `reddit_get_performance`, as relevant. Inspect their current schemas
-  for available breakdowns, date formats and account arguments.
-- For GA4, use `ga4_run_report` for traffic, engagement and site outcomes;
-  `ga4_run_funnel_report` for ordered steps; `ga4_run_conversions_report` for its
-  supported attribution/ROAS metrics and dimensions. Its schema differs from
-  ordinary reports. Use `ga4_get_custom_dimensions_and_metrics` for property-specific
-  fields. Read current tool definitions; do not invent GA4 tools or field names.
+- Prefer typed tools: `looma_get_insights(google_ads, performance)`, `looma_get_insights(google_ads, search_terms)`,
+  `looma_list_entities(google_ads, ad)`, `looma_get_insights(meta_ads, performance)`, `looma_list_entities(meta_ads, ad)`, `looma_get_insights(tiktok_ads, performance)`,
+  `looma_get_insights(tiktok_ads, creative)`, `looma_get_insights(linkedin_ads, performance)`,
+  `looma_get_insights(linkedin_ads, demographics)` and `looma_get_insights(reddit_ads, performance)`, as relevant. Use `looma_describe_operation`
+  for each report's available breakdowns.
+- For GA4, use `looma_get_insights(ga4, standard)` for traffic, engagement and site outcomes;
+  `looma_get_insights(ga4, funnel)` for ordered steps; `looma_get_insights(ga4, conversions)` for its
+  supported attribution/ROAS metrics and dimensions. Its parameters differ from
+  ordinary reports. Use `looma_describe_operation(ga4.custom_fields.describe)` for property-specific
+  fields. Do not invent GA4 reports or field names.
 
 ## Ground every custom Google Ads query
 
-Prefer a typed read when it answers the question. Before **every** `gads_query`,
+Prefer a typed read when it answers the question. Before **every** `looma_run_query(google_ads)`,
 complete this preflight; never send a speculative query to discover the schema:
 
-1. Read the advertised `gads_query` input schema. Its arguments are `query`
-   (one GAQL SELECT string) and optional `customer_id`. Do not pass SQL-style
-   `fields`, `resource`, `filters`, `date_range` or `gaql` arguments to this tool.
-2. Call `gads_get_resource_metadata` for the intended `FROM` resource before
-   constructing the query. Its arguments are `resource` and optional `contains`
-   and `limit`; it has no `customer_id` argument. Use `resource="metrics"` and
-   `resource="segments"` to look up those field families separately. Look up
+1. `looma_run_query(google_ads)` takes `query` (one GAQL SELECT string) and
+   `account_id`. Do not pass SQL-style `fields`, `resource`, `filters`,
+   `date_range` or `gaql` arguments to this tool.
+2. Call `looma_describe_operation(google_ads.query_fields.describe)` for the intended `FROM` resource before
+   constructing the query. It takes `resource` in `params_json` and optional
+   top-level `contains` and `limit`; it needs no `account_id`. Use `"resource": "metrics"` and
+   `"resource": "segments"` to look up those field families separately. Look up
    attributed fields under their own resource too, such as `campaign` fields
    used in a view query. Reuse metadata already returned in this conversation
    only when it covers the same resource and every field about to be used.
@@ -161,5 +160,5 @@ read-only, follow the same rule; Search Console, GA4, Merchant Center,
 Tag Manager and Google Business Profile changes belong to the loomascale skill and
 happen only on request. A Business Profile review reply is never published from an analysis.
 If a plan/trial limit or a Free plan task or account limit blocks a read, use
-`loomascale_get_user` and report the limitation and its reset date without retry
+`looma_get_workspace` and report the limitation and its reset date without retry
 loops. On the Free plan, which is read-only, present changes as recommendations.

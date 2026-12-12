@@ -6,25 +6,25 @@ description: Review paid campaign performance in connected Google Ads, Meta Ads,
 # Campaign performance review
 
 Say what changed, why it probably changed and what to do about it. Read-only.
-Tool names are the server's; inspect the live schemas, and skip a platform whose
-tools are absent.
+Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+Skip a platform that `looma_get_workspace` does not show as connected.
 
 Flag levels and sample minimums are in [thresholds.md](references/thresholds.md).
 The user's targets replace the defaults.
 
 Pick the workflow from the request. Reuse accounts, dates and the business goal
-from the conversation; pass explicit account IDs.
+from the conversation; pass explicit account IDs as `account_id`.
 
 ## Reports to read
 
 | Platform | Tools |
 | --- | --- |
-| Google Ads | `gads_get_insights` (campaign, ad group, ad, keyword; device, network, hour), `gads_compare_accounts`, `gads_get_geo_insights` |
-| Meta Ads | `meta_get_insights` (campaign, ad set, ad; daily increment; placement, age, country), `meta_compare_accounts`, `meta_get_activity_log` |
-| TikTok Ads | `tiktok_get_performance` (day-level data covers 30 days) |
-| LinkedIn Ads | `linkedin_get_insights` (previous-period comparison, daily trend) |
-| Reddit Ads | `reddit_get_performance` |
-| Google Analytics 4 | `ga4_get_property_details`, `ga4_run_report`, `ga4_run_conversions_report` |
+| Google Ads | `looma_get_insights(google_ads, performance)` (campaign, ad group, ad, keyword; device, network, hour), `looma_get_insights(google_ads, account_comparison)`, `looma_get_insights(google_ads, geo)` |
+| Meta Ads | `looma_get_insights(meta_ads, performance)` (campaign, ad set, ad; daily increment; placement, age, country), `looma_get_insights(meta_ads, account_comparison)`, `looma_list_entities(meta_ads, change_event)` |
+| TikTok Ads | `looma_get_insights(tiktok_ads, performance)` (day-level data covers 30 days) |
+| LinkedIn Ads | `looma_get_insights(linkedin_ads, performance)` (previous-period comparison, daily trend) |
+| Reddit Ads | `looma_get_insights(reddit_ads, performance)` |
+| Google Analytics 4 | `looma_get_entity(ga4, property)`, `looma_get_insights(ga4, standard)`, `looma_get_insights(ga4, conversions)` |
 
 ## A. Week-over-week review
 
@@ -38,7 +38,7 @@ from the conversation; pass explicit account IDs.
    entity that carries the change is named.
 4. Split every CPA change into its parts: did clicks get more expensive (CPC), or
    did fewer clicks convert (conversion rate)? Check the change history
-   (`meta_get_activity_log`, or ask the user) before blaming the market.
+   (`looma_list_entities(meta_ads, change_event)`, or ask the user) before blaming the market.
 5. Report: a table of metric, previous, current and change per platform; then up
    to five actions, each naming the entity, the number behind it, the change to
    make and the metric that would show it worked.
@@ -58,8 +58,8 @@ from the conversation; pass explicit account IDs.
 
 1. For one outcome and one date range, read conversions from each ad platform and
    from GA4 by session source, medium and campaign. Confirm the GA4 property and
-   its Google Ads link first (`ga4_get_property_details`,
-   `ga4_list_google_ads_links`).
+   its Google Ads link first (`looma_get_entity(ga4, property)`,
+   `looma_list_entities(ga4, google_ads_link)`).
 2. State each source's attribution setting as returned. Ad platforms credit
    themselves, some include view-through conversions, and they date a conversion
    to the click; GA4 dates it to the session.

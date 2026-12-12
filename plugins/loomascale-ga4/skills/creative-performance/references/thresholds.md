@@ -28,4 +28,4 @@ Starting points. The user's targets replace them.
 | --- | --- |
 | Google Ads responsive search ad | 3 to 15 headlines of up to 30 characters; 2 to 4 descriptions of up to 90 |
 | Meta Ads | Keep primary text to about 125 characters and headline to about 40 to avoid truncation |
-| Other platforms | Follow the limit the live tool schema or platform states |
+| Other platforms | Follow the limit `looma_describe_operation` or the platform states |

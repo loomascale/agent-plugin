@@ -1,55 +1,55 @@
 # LoomaScale read-only tool map
 
-Verified against the LoomaScale MCP tool catalog on 2026-11-24. Treat these as *capability examples*, not dependencies: use the current tool catalog exposed by the host, and skip inaccessible tools without inventing results. Tool prefixes/names can vary by host or distribution.
+Verified against the LoomaScale MCP operation catalog on 2026-12-12. Treat these as *capability examples*, not dependencies: skip a platform that `looma_get_workspace` does not show as connected, without inventing results. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
 
 ## Discovery / reporting scope
 
 | Question | Available tools |
 | --- | --- |
-| Which integrations are connected? | `loomascale_list_data_sources` |
-| Which ad accounts can be read? | `gads_list_ad_accounts`, `meta_list_ad_accounts`, `tiktok_list_ad_accounts`, `linkedin_list_ad_accounts`, `reddit_list_ad_accounts` |
-| Which GA4, GTM, GSC, GMC resources exist? | `ga4_get_account_summaries`, `gtm_list_containers`, `gsc_list_sites`, `gmc_list_accounts` |
-| Which Meta datasets exist? | `meta_list_datasets` |
+| Which integrations are connected? | `looma_get_workspace` |
+| Which ad accounts can be read? | `looma_list_accounts(google_ads)`, `looma_list_accounts(meta_ads)`, `looma_list_accounts(tiktok_ads)`, `looma_list_accounts(linkedin_ads)`, `looma_list_accounts(reddit_ads)` |
+| Which GA4, GTM, GSC, GMC resources exist? | `looma_list_accounts(ga4)`, `looma_list_accounts(tag_manager)`, `looma_list_accounts(search_console)`, `looma_list_accounts(merchant_center)` |
+| Which Meta datasets exist? | `looma_list_entities(meta_ads, dataset)` |
 
-Pass explicit account/property IDs on data reads. Avoid `*_select_account` when not needed: selection mutates a shared default and can affect concurrent sessions. Filter out manager-only accounts and disabled/test accounts unless relevant.
+Pass the explicit account or property ID as `account_id` on data reads. Filter out manager-only accounts and disabled/test accounts unless relevant.
 
 ## Baseline / comparisons
 
 | Platform | Main reports | Details |
 | --- | --- | --- |
-| Google Ads | `gads_get_insights`, `gads_compare_accounts`, `gads_list_campaigns` | Account/campaign/ad group/ad/keyword; device/hour/network; optional impression share |
-| Meta Ads | `meta_get_insights`, `meta_compare_accounts`, `meta_list_campaigns` | Account/campaign/ad set/ad; placement/device/age/gender/country; daily time increment |
-| TikTok Ads | `tiktok_get_performance`, `tiktok_get_campaigns` | Account/campaign/ad group/ad; daily/weekly/monthly trends, pagination |
-| LinkedIn Ads | `linkedin_get_insights`, `linkedin_list_campaigns` | Account/group/campaign/creative; previous-period comparison and daily trend |
-| Reddit Ads | `reddit_get_performance`, `reddit_list_campaigns`, `reddit_list_ad_groups` | Campaign/ad group/ad; community, keyword, interest, geography, placement and day/hour breakdowns; cursor pages |
-| GA4 | `ga4_run_report`, `ga4_run_conversions_report`, `ga4_run_funnel_report` | Date-range comparisons, traffic/event/funnel breakdowns |
+| Google Ads | `looma_get_insights(google_ads, performance)`, `looma_get_insights(google_ads, account_comparison)`, `looma_list_entities(google_ads, campaign)` | Account/campaign/ad group/ad/keyword; device/hour/network; optional impression share |
+| Meta Ads | `looma_get_insights(meta_ads, performance)`, `looma_get_insights(meta_ads, account_comparison)`, `looma_list_entities(meta_ads, campaign)` | Account/campaign/ad set/ad; placement/device/age/gender/country; daily time increment |
+| TikTok Ads | `looma_get_insights(tiktok_ads, performance)`, `looma_list_entities(tiktok_ads, campaign)` | Account/campaign/ad group/ad; daily/weekly/monthly trends, pagination |
+| LinkedIn Ads | `looma_get_insights(linkedin_ads, performance)`, `looma_list_entities(linkedin_ads, campaign)` | Account/group/campaign/creative; previous-period comparison and daily trend |
+| Reddit Ads | `looma_get_insights(reddit_ads, performance)`, `looma_list_entities(reddit_ads, campaign)`, `looma_list_entities(reddit_ads, ad_group)` | Campaign/ad group/ad; community, keyword, interest, geography, placement and day/hour breakdowns; cursor pages |
+| GA4 | `looma_get_insights(ga4, standard)`, `looma_get_insights(ga4, conversions)`, `looma_get_insights(ga4, funnel)` | Date-range comparisons, traffic/event/funnel breakdowns |
 
-For Google Ads custom reporting, use `gads_query` (GAQL); inspect fields with `gads_get_resource_metadata` when uncertain. Prefer typed tools. `gads_compare_accounts` and `meta_compare_accounts` cover **up to 25 accounts per call** and flag truncation/skips; they do not prove that all reachable accounts were read.
+For Google Ads custom reporting, use `looma_run_query(google_ads)` (GAQL); inspect fields with `looma_describe_operation(google_ads.query_fields.describe)` when uncertain. Prefer typed tools. `looma_get_insights(google_ads, account_comparison)` and `looma_get_insights(meta_ads, account_comparison)` cover **up to 25 accounts per call** and flag truncation/skips; they do not prove that all reachable accounts were read.
 
 ## Investigation / evidence
 
 | Investigation | Relevant tools |
 | --- | --- |
-| Google portfolio waste | `gads_audit_portfolio` (up to 15 accounts), `gads_list_search_terms`, `gads_get_insights`, `gads_list_ads`, `gads_list_keywords`, `gads_get_geo_insights`, `gads_get_audience_insights`, `gads_check_pacing` |
-| Meta weak delivery / ads | `meta_get_insights`, `meta_list_ads`, `meta_list_creatives`, `meta_get_delivery_issues`, `meta_check_pacing`, `meta_list_audiences` |
-| TikTok diagnostics | `tiktok_get_adgroup_diagnostics`, `tiktok_get_creative_fatigue`, `tiktok_get_creative_performance`, `tiktok_get_ad_review`, `tiktok_get_performance` |
-| LinkedIn waste / audience | `linkedin_audit_wasted_spend` (up to 5 accounts), `linkedin_get_insights`, `linkedin_analyze_demographics`, `linkedin_list_creatives` |
-| Google conversion setup | `gads_list_conversion_actions` |
-| GA4 tracking setup | `ga4_get_tracking_configuration`, `ga4_run_report`, `ga4_run_realtime_report` |
-| GTM tags / audit | `gtm_audit_tracking`, `gtm_list_tags`, `gtm_list_triggers_variables`, `gtm_list_versions` |
-| Meta Pixel / CAPI | `meta_list_datasets`, `meta_get_dataset_quality` |
-| TikTok Pixel | `tiktok_get_pixel_events` |
-| Reddit Pixel | `reddit_list_pixels`, `reddit_get_pixel_activity` (last arrival per event, not counts) |
-| Organic landing-page context, if relevant | `gsc_compare_periods`, `gsc_query_search_analytics`, `gsc_find_page_opportunities` |
-| Merchant feed issues, if relevant | `gmc_get_account_health`, `gmc_query` |
+| Google portfolio waste | `looma_run_diagnostic(google_ads, portfolio_audit)` (up to 15 accounts), `looma_get_insights(google_ads, search_terms)`, `looma_get_insights(google_ads, performance)`, `looma_list_entities(google_ads, ad)`, `looma_list_entities(google_ads, keyword)`, `looma_get_insights(google_ads, geo)`, `looma_get_insights(google_ads, audience)`, `looma_run_diagnostic(google_ads, pacing)` |
+| Meta weak delivery / ads | `looma_get_insights(meta_ads, performance)`, `looma_list_entities(meta_ads, ad)`, `looma_list_entities(meta_ads, creative)`, `looma_run_diagnostic(meta_ads, delivery_issues)`, `looma_run_diagnostic(meta_ads, pacing)`, `looma_list_entities(meta_ads, audience)` |
+| TikTok diagnostics | `looma_run_diagnostic(tiktok_ads, adgroup_diagnostics)`, `looma_run_diagnostic(tiktok_ads, creative_fatigue)`, `looma_get_insights(tiktok_ads, creative)`, `looma_run_diagnostic(tiktok_ads, ad_review)`, `looma_get_insights(tiktok_ads, performance)` |
+| LinkedIn waste / audience | `looma_run_diagnostic(linkedin_ads, wasted_spend)` (up to 5 accounts), `looma_get_insights(linkedin_ads, performance)`, `looma_get_insights(linkedin_ads, demographics)`, `looma_list_entities(linkedin_ads, creative)` |
+| Google conversion setup | `looma_list_entities(google_ads, conversion_action)` |
+| GA4 tracking setup | `looma_get_entity(ga4, tracking_configuration)`, `looma_get_insights(ga4, standard)`, `looma_get_insights(ga4, realtime)` |
+| GTM tags / audit | `looma_run_diagnostic(tag_manager, tracking_audit)`, `looma_list_entities(tag_manager, tag)`, `looma_list_entities(tag_manager, trigger)` (also `variable`), `looma_list_entities(tag_manager, version)` |
+| Meta Pixel / CAPI | `looma_list_entities(meta_ads, dataset)`, `looma_run_diagnostic(meta_ads, dataset_quality)` |
+| TikTok Pixel | `looma_get_insights(tiktok_ads, pixel_events)` |
+| Reddit Pixel | `looma_list_entities(reddit_ads, pixel)`, `looma_get_insights(reddit_ads, pixel_events)` (last arrival per event, not counts) |
+| Organic landing-page context, if relevant | `looma_get_insights(search_console, period_comparison)`, `looma_get_insights(search_console, search_analytics)`, `looma_run_diagnostic(search_console, page_opportunities)` |
+| Merchant feed issues, if relevant | `looma_run_diagnostic(merchant_center, account_health)`, `looma_run_query(merchant_center)` |
 
-The existing `gads_audit_portfolio`, `linkedin_audit_wasted_spend`, and `gtm_audit_tracking` return useful scoped findings; treat them as leads to verify, not a replacement for stages 2–5. LinkedIn's audit defaults to its own last-30-days window; disclose a different window if it cannot be aligned with the requested period.
+The existing `looma_run_diagnostic(google_ads, portfolio_audit)`, `looma_run_diagnostic(linkedin_ads, wasted_spend)`, and `looma_run_diagnostic(tag_manager, tracking_audit)` return useful scoped findings; treat them as leads to verify, not a replacement for stages 2–5. LinkedIn's audit defaults to its own last-30-days window; disclose a different window if it cannot be aligned with the requested period.
 
 ## Output and API traps
 
-- **Pagination/truncation:** `gads_get_insights` and `gads_list_search_terms` cap rows; `gads_query` defaults to `LIMIT 100` and caps at 1,000; `ga4_run_report` pages by `offset`; TikTok reports `hasMore` and `page`; portfolio tools may report `truncated` / `skipped`. Check all flags before declaring rankings exhaustive.
-- **Money:** typed Google Ads/Meta/TikTok/LinkedIn/Reddit metrics generally return account-currency major units. `gads_query` returns `metrics.cost_micros` (divide by 1,000,000). Google/Meta portfolio comparators return `*MinorUnits` and `*UsdCents`: preserve their units and convert by the currency's ISO exponent; do not casually divide every minor-unit field by 100.
+- **Pagination/truncation:** `looma_get_insights(google_ads, performance)` and `looma_get_insights(google_ads, search_terms)` cap rows; `looma_run_query(google_ads)` defaults to `LIMIT 100` and caps at 1,000; `looma_get_insights(ga4, standard)` pages by `cursor`; TikTok reports `hasMore` and `page`; portfolio tools may report `truncated` / `skipped`. Check all flags before declaring rankings exhaustive.
+- **Money:** typed Google Ads/Meta/TikTok/LinkedIn/Reddit metrics generally return account-currency major units. `looma_run_query(google_ads)` returns `metrics.cost_micros` (divide by 1,000,000). Google/Meta portfolio comparators return `*MinorUnits` and `*UsdCents`: preserve their units and convert by the currency's ISO exponent; do not casually divide every minor-unit field by 100.
 - **Percentages:** Google Ads typed CTR is a 0–1 ratio; Meta CTR and TikTok CTR are typically percentages. Normalize before charting or comparing.
 - **Conversion semantics:** Meta breakdowns can omit conversion metrics (see `conversionMetricsUnavailable`); LinkedIn can flag unavailable conversion metrics; TikTok can return null metrics. Omitted does not mean zero. Conversion attribution across ad platforms and GA4 differs.
-- **Time and freshness:** TikTok day-level data is limited to 30 days; Meta event counts in `meta_list_datasets` cover up to 7 days; TikTok pixel event window is up to 30 days. Ad account, GA4, GSC and LinkedIn reporting time zones may differ.
+- **Time and freshness:** TikTok day-level data is limited to 30 days; Meta event counts in `looma_list_entities(meta_ads, dataset)` cover up to 7 days; TikTok pixel event window is up to 30 days. Ad account, GA4, GSC and LinkedIn reporting time zones may differ.
 - **Optional business context:** Use Search Console or Merchant Center for relevant landing-page/Shopping diagnostics, not as substitute ad-conversion evidence. Public ad-library tools may be used for creative comparisons if explicitly relevant, never as proof of competitor performance.

@@ -6,8 +6,8 @@ description: Analyze ad creative performance in connected Meta Ads, TikTok Ads, 
 # Ad creative performance
 
 Find the ads that are wearing out, the ones that win and what to make next.
-Read-only. Tool names are the server's; inspect the live schemas, and skip a
-platform whose tools are absent.
+Read-only. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+Skip a platform that `looma_get_workspace` does not show as connected.
 
 Defaults are in [thresholds.md](references/thresholds.md). The user's target CPA
 or ROAS replaces them.
@@ -16,10 +16,10 @@ or ROAS replaces them.
 
 | Platform | Tools | Notes |
 | --- | --- | --- |
-| Meta Ads | `meta_get_insights` at ad level, `meta_list_ads`, `meta_list_creatives`, `meta_get_ad_preview` | Frequency is per ad over a window; read it for the window, never add or average daily values |
-| TikTok Ads | `tiktok_get_creative_performance`, `tiktok_get_creative_fatigue`, `tiktok_get_ads`, `tiktok_get_ad_creative` | `tiktok_get_creative_fatigue` is TikTok's own reading for one ad, and TikTok enables it per ad account; fall back to the trend when it is refused |
-| LinkedIn Ads | `linkedin_get_insights` at creative level, `linkedin_list_creatives` | Use the frequency or reach figures only when returned |
-| Google Ads | `gads_list_ads`, `gads_get_insights` at ad level, `gads_list_asset_groups` | Responsive ads mix assets; compare ads, not single headlines, unless asset data is returned |
+| Meta Ads | `looma_get_insights(meta_ads, performance)` at ad level, `looma_list_entities(meta_ads, ad)`, `looma_list_entities(meta_ads, creative)`, `looma_get_entity(meta_ads, ad, view=preview)` | Frequency is per ad over a window; read it for the window, never add or average daily values |
+| TikTok Ads | `looma_get_insights(tiktok_ads, creative)`, `looma_run_diagnostic(tiktok_ads, creative_fatigue)`, `looma_list_entities(tiktok_ads, ad)`, `looma_get_entity(tiktok_ads, ad_creative)` | `looma_run_diagnostic(tiktok_ads, creative_fatigue)` is TikTok's own reading for one ad, and TikTok enables it per ad account; fall back to the trend when it is refused |
+| LinkedIn Ads | `looma_get_insights(linkedin_ads, performance)` at creative level, `looma_list_entities(linkedin_ads, creative)` | Use the frequency or reach figures only when returned |
+| Google Ads | `looma_list_entities(google_ads, ad)`, `looma_get_insights(google_ads, performance)` at ad level, `looma_list_entities(google_ads, asset_group)` | Responsive ads mix assets; compare ads, not single headlines, unless asset data is returned |
 
 ## A. Fatigue check
 
@@ -47,8 +47,8 @@ or ROAS replaces them.
 
 ## C. Next creatives
 
-1. Read the winning ads' copy and creative (`meta_list_creatives`,
-   `meta_get_ad_preview`, `tiktok_get_ad_creative`, `gads_list_ads`). Describe the
+1. Read the winning ads' copy and creative (`looma_list_entities(meta_ads, creative)`,
+   `looma_get_entity(meta_ads, ad, view=preview)`, `looma_get_entity(tiktok_ads, ad_creative)`, `looma_list_entities(google_ads, ad)`). Describe the
    hook, the angle, the offer and the call to action each winner uses, as
    observed in the returned text or preview. Do not describe a video or image
    that the tools did not return.

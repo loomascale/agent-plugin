@@ -6,29 +6,28 @@ description: Audit a connected Google Business Profile (GBP) location with Looma
 # Google Business Profile audit
 
 Find what is missing or outdated in one Business Profile location and rank the
-fixes. The audit is read-only. If the `gbp_*` tools are
-absent, say so and stop.
+fixes. The audit is read-only. If Business Profile is not connected in `looma_get_workspace`, say so and stop.
 
 Read [Business Profile tools](../loomascale/references/business-profile.md) for
 arguments, paging and the change rules.
 
 ## 1. Resolve the location
 
-Reuse a location verified in the conversation. Otherwise call `gbp_list_locations`
-(`gbp_list_accounts` first when several accounts are reachable). With several
+Reuse a location verified in the conversation. Otherwise call `looma_list_entities(business_profile, location)`
+(`looma_list_accounts(business_profile)` first when several accounts are reachable). With several
 locations, ask which one to audit, or audit up to five the user names and report
-each separately. Pass the numeric `location_id` on every call.
+each separately. Pass the numeric location ID as `account_id` on every call.
 
 ## 2. Read the current profile
 
-1. `gbp_get_location` for name, description, address, phones, website, categories,
+1. `looma_get_entity(business_profile, location)` for name, description, address, phones, website, categories,
    regular and special hours, service area, services, open status and metadata.
-2. `gbp_get_location_attributes` for the attributes set today.
-3. `gbp_list_available_attributes` for the attributes this category and country allow.
-4. `gbp_list_categories` with the location's `region_code` and `language_code` and a
-   `search` term, only when the current categories look incomplete or too broad.
-5. Optional context: `gbp_get_performance` for the last 30 days and
-   `gbp_list_search_keywords` for the last three full months, to rank gaps by the
+2. `looma_get_entity(business_profile, location_attributes)` for the attributes set today.
+3. `looma_search_reference(business_profile, attribute)` for the attributes this category and country allow.
+4. `looma_search_reference(business_profile, category)` with a `query` term and the location's `region_code` and
+   `language_code` in `params_json`, only when the current categories look incomplete or too broad.
+5. Optional context: `looma_get_insights(business_profile, performance)` for the last 30 days and
+   `looma_get_insights(business_profile, search_keywords)` for the last three full months, to rank gaps by the
    demand the profile already receives.
 
 ## 3. Check completeness
@@ -65,7 +64,7 @@ proposed value and the reason. State the location and the date of the audit.
 End with up to three changes worth making first.
 
 Do not change anything during the audit. When the user picks a change, follow the
-dry run and approval rule in the reference: run the write tool without `confirm`,
-show current and proposed values, and set `confirm: true` only after the user
-approved that exact change. When the write tools are not exposed or the plan is
+dry run and approval rule in the reference: run the write with `dry_run: true`,
+show current and proposed values, and apply with `"confirm": true` in `params_json`
+only after the user approved that exact change. When the writes are not exposed or the plan is
 read-only, give the exact value to enter in Google Business Profile.

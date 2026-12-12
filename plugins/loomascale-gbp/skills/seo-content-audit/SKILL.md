@@ -6,36 +6,36 @@ description: Audit organic search and content performance with LoomaScale using 
 # SEO and content audit
 
 Sort the site's pages into what to update now, refresh, expand or leave, with the
-evidence. Read-only. Tool names are the server's; inspect the live schemas. If the
-`gsc_*` tools are absent, say so and stop; GA4 is optional.
+evidence. Read-only. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters. If Search Console is
+not connected in `looma_get_workspace`, say so and stop; GA4 is optional.
 
 Defaults are in [thresholds.md](references/thresholds.md).
 
 ## 1. Scope
 
-Resolve the property with `gsc_list_sites` and the GA4 property with
-`ga4_get_account_summaries`; ask when several unrelated sites are reachable. Ask
-for the brand name and pass it in `exclude_queries_containing`: brand queries
+Resolve the property with `looma_list_accounts(search_console)` and the GA4 property with
+`looma_list_accounts(ga4)`; ask when several unrelated sites are reachable. Ask
+for the brand name and pass it in `exclude_queries_containing` (in `params_json`): brand queries
 rank first anyway and are not opportunities. Search Console's last two or three
 days are partial; the tools default to a 28-day window ending three days ago.
 
 ## 2. What changed
 
-`gsc_compare_periods` for the current window against the previous one, first for
-totals, then by `page` and by `query`. Use the same window a year earlier for a
+`looma_get_insights(search_console, period_comparison)` for the current window against the previous one, first for
+totals, then with `dimensions` `page` and `query`. Use the same window a year earlier for a
 seasonal business. Follow `nextCursor` when the largest movers do not explain the
 total.
 
 ## 3. Opportunities
 
-- `gsc_find_page_opportunities` returns four lists: low-CTR pages, pages within
+- `looma_run_diagnostic(search_console, page_opportunities)` returns four lists: low-CTR pages, pages within
   striking distance (average position 4 to 20), decaying pages and cannibalised
   queries.
-- `gsc_find_keyword_opportunities` returns striking-distance and low-CTR
-  queries; use `split_by_page` to see the page each query lands on.
-- `gsc_query_search_analytics` answers anything the two do not, such as one
+- `looma_run_diagnostic(search_console, keyword_opportunities)` returns striking-distance and low-CTR
+  queries; use `split_by_page` in `params_json` to see the page each query lands on.
+- `looma_get_insights(search_console, search_analytics)` answers anything the two do not, such as one
   page's queries or a device or country split.
-- `gsc_inspect_url` for a page that lost all its clicks: check whether it is
+- `looma_run_diagnostic(search_console, url_inspection)` for a page that lost all its clicks: check whether it is
   still indexed before blaming content.
 
 Potential clicks in these lists are estimates from typical click-through rates
@@ -44,7 +44,7 @@ by position. Present them as an upper bound, not a forecast.
 ## 4. After the click
 
 When GA4 is connected, read organic landing pages with sessions, engagement rate
-and key events (`ga4_run_report`, filtered to organic search). Search Console
+and key events (`looma_get_insights(ga4, standard)`, filtered to organic search). Search Console
 returns full URLs and GA4 returns paths: strip the protocol, host, query string
 and trailing slash before joining, and say how many pages did not match. Search
 Console clicks and GA4 sessions will not be equal.
@@ -67,7 +67,7 @@ thresholds file:
 ## 6. Content worth paid promotion
 
 List pages that convert well from organic search but get little traffic. For a
-candidate, `gads_keyword_historical_metrics` gives the search volume and bid range
+candidate, `looma_research_keywords(google_ads, historical_metrics)` gives the search volume and bid range
 of its main queries. This is a suggestion to test, not a forecast of paid results.
 
 ## 7. Report

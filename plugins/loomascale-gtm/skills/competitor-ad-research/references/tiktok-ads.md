@@ -2,7 +2,7 @@
 
 Research public TikTok ad library (Commercial Content Library) ads using the
 advertiser's registered identity. A public library record is separate from an ad in a
-managed TikTok Ads account, and none of these tools needs a TikTok connection.
+managed TikTok Ads account, and none of these calls needs a TikTok connection.
 
 ## Which markets does the library cover?
 
@@ -16,7 +16,7 @@ TikTok describes the scope in its
 
 ## How is the advertiser found?
 
-Call `tiktok_search_ad_library_advertisers` with `query` (brand or company name) and a
+Call `looma_search_ad_library(tiktok_ads, advertisers)` with `query` (brand or company name) and a
 small `limit` (default 10, maximum 25). An advertiser here is a registered legal entity,
 such as "GYMSHARK LTD", not a brand, a website or a TikTok handle. One brand often
 advertises through several entities: regional companies, agencies and resellers. The
@@ -29,18 +29,18 @@ name before concluding anything.
 
 ## How are ads and creatives read?
 
-Call `tiktok_list_ad_library_ads` with `advertiser_reference` (the returned
+Call `looma_search_ad_library(tiktok_ads, ads)` with `advertiser_id` (the returned
 `advertiserReference`, unchanged) and `country`: a two-letter code such as `DE`, `FR`
 or `GB`, or `ALL` for every covered country. An advertiser name or id is not a
 selector, and the reference must not be decoded or rebuilt.
 
-`search_terms` instead of a reference searches across advertisers. The library matches
+`query` instead of a reference searches across advertisers. The library matches
 the phrase mostly against advertiser names, so results are often from unrelated
 advertisers and rows carry a name but no id. It cannot search inside one advertiser's
 ads, and the two arguments cannot be combined.
 
-Optional arguments are `last_shown_from`, `last_shown_to`, `sort` and `limit` (default
-12, maximum 48); use the live enum for `sort`. The window selects on the last day an ad
+Optional arguments are `since`, `until` and `limit` (default 12, maximum 48), plus `sort`
+in `params_json`; `looma_describe_operation` lists its values. The window selects on the last day an ad
 was shown and defaults to the past year. A recent last-shown day does not prove an ad
 runs now. `AUDIENCE_LARGEST` orders by TikTok's estimate of unique users who saw the
 ad, which is a size, not a result.
@@ -56,7 +56,7 @@ when continuing.
 
 ## When are ad details useful?
 
-Call `tiktok_get_ad_library_ad` with `ad_id` (a returned `adId` or its library link)
+Call `looma_search_ad_library(tiktok_ads, ad)` with `ad_id` (a returned `adId` or its library link)
 when the destination, the payer or the targeting matters. It adds the declared sponsor,
 the advertiser's registered country, the TikTok account the ad ran from, the landing
 page, and per country the impressions and the ages and genders targeted, plus the size

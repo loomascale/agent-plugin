@@ -6,8 +6,8 @@ description: Audit the path from ad click to conversion with LoomaScale across G
 # Conversion tracking audit
 
 Check that what the ad platforms count is what the business got. Read-only until
-the user approves a specific fix. Tool names are the server's; inspect the live
-schemas, and skip a source whose tools are absent. A missing source is reported
+the user approves a specific fix. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+Skip a source that `looma_get_workspace` does not show as connected. A missing source is reported
 as not checked; the audit continues with what is connected.
 
 Defaults are in [thresholds.md](references/thresholds.md).
@@ -22,12 +22,12 @@ ID and configuration, not by a matching name.
 
 | Source | Read | Look for |
 | --- | --- | --- |
-| Google Ads | `gads_list_conversion_actions` | Wrong primary action, several primary actions counting one outcome, counting every conversion for a lead, a flat or missing value, an action with no recent conversions, a lookback that does not fit the sales cycle |
-| GA4 | `ga4_get_property_details`, `ga4_get_tracking_configuration`, `ga4_list_google_ads_links`, `ga4_run_conversions_report` | Key events missing or duplicated, no Google Ads link, enhanced measurement double counting a custom event |
-| Tag Manager | `gtm_audit_tracking`, `gtm_list_tags`, `gtm_list_versions`, `gtm_get_workspace_status` | Conversion actions with no tag, duplicate GA4 or Google tags, paused tags, missing consent settings, unpublished fixes |
-| Meta Ads | `meta_list_datasets`, `meta_get_dataset_quality` | No recent events, browser and server events not deduplicated, low Event Match Quality |
-| TikTok Ads | `tiktok_get_pixel_events` | Events that stopped arriving |
-| Reddit Ads | `reddit_list_pixels`, `reddit_get_pixel_activity` | Last arrival per event; this is not a count |
+| Google Ads | `looma_list_entities(google_ads, conversion_action)` | Wrong primary action, several primary actions counting one outcome, counting every conversion for a lead, a flat or missing value, an action with no recent conversions, a lookback that does not fit the sales cycle |
+| GA4 | `looma_get_entity(ga4, property)`, `looma_get_entity(ga4, tracking_configuration)`, `looma_list_entities(ga4, google_ads_link)`, `looma_get_insights(ga4, conversions)` | Key events missing or duplicated, no Google Ads link, enhanced measurement double counting a custom event |
+| Tag Manager | `looma_run_diagnostic(tag_manager, tracking_audit)`, `looma_list_entities(tag_manager, tag)`, `looma_list_entities(tag_manager, version)`, `looma_run_diagnostic(tag_manager, workspace_status)` | Conversion actions with no tag, duplicate GA4 or Google tags, paused tags, missing consent settings, unpublished fixes |
+| Meta Ads | `looma_list_entities(meta_ads, dataset)`, `looma_run_diagnostic(meta_ads, dataset_quality)` | No recent events, browser and server events not deduplicated, low Event Match Quality |
+| TikTok Ads | `looma_get_insights(tiktok_ads, pixel_events)` | Events that stopped arriving |
+| Reddit Ads | `looma_list_entities(reddit_ads, pixel)`, `looma_get_insights(reddit_ads, pixel_events)` | Last arrival per event; this is not a count |
 
 A tag configured in Tag Manager is not proof that it fires. Conversions imported
 from GA4 are edited in GA4, not in Google Ads.
@@ -37,7 +37,7 @@ from GA4 are edited in GA4, not in Google Ads.
 1. For one date range of complete days, read clicks, spend and conversions per
    ad platform and campaign.
 2. Read GA4 sessions and key events by session source, medium and campaign
-   (`ga4_run_report`), not by default channel group.
+   (`looma_get_insights(ga4, standard)`), not by default channel group.
 3. Build one row per channel: ad clicks, GA4 sessions, gap; platform conversions,
    GA4 key events, gap; platform CPA and CPA on GA4's count.
 4. Flag a click-to-session gap beyond the level in the thresholds file. Common
@@ -77,8 +77,8 @@ verify it. Never say a live test was run unless a tool confirmed it. End with
 Change nothing during the audit. When the user approves a specific fix, follow the
 write rules in [loomascale](../loomascale/SKILL.md) and its
 measurement reference: Google Ads conversion settings
-(`gads_update_conversion_action`, `gads_update_campaign_conversion_goals`), GA4
+(`looma_update_entity(google_ads, conversion_action)`, `looma_update_entity(google_ads, campaign_conversion_goals)`), GA4
 key events and event rules after a dry run, and Tag Manager changes drafted in a
 workspace the user names and published only when the user confirms the version
-(`gtm_publish_version` with `confirm:true`). Pixels and site code are fixed
+(`looma_run_action(tag_manager, publish_version)` with `"confirm": true` in `params_json`). Pixels and site code are fixed
 outside LoomaScale: give the web team the exact change.

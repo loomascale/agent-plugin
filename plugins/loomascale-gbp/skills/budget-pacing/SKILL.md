@@ -7,8 +7,8 @@ description: Check ad budget pacing and plan reallocation across connected Googl
 
 Say whether spend is on track, what month end will look like and where budget
 would work harder. Read-only until the user approves a specific budget change.
-Tool names are the server's; inspect the live schemas, and skip a platform whose
-tools are absent.
+Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+Skip a platform that `looma_get_workspace` does not show as connected.
 
 Defaults are in [thresholds.md](references/thresholds.md). The user's budget and
 targets replace them.
@@ -23,17 +23,17 @@ single day, not a plan.
 
 ## 2. Today
 
-`gads_check_pacing` and `meta_check_pacing` return today's spend against daily
+`looma_run_diagnostic(google_ads, pacing)` and `looma_run_diagnostic(meta_ads, pacing)` return today's spend against daily
 budgets, enabled campaigns with no delivery and delivery problems. Use
-`gads_check_billing` when nothing in a Google Ads account is serving, and
-`meta_get_delivery_issues` or `tiktok_get_adgroup_diagnostics` for a stalled ad
+`looma_run_diagnostic(google_ads, billing)` when nothing in a Google Ads account is serving, and
+`looma_run_diagnostic(meta_ads, delivery_issues)` or `looma_run_diagnostic(tiktok_ads, adgroup_diagnostics)` for a stalled ad
 set or ad group. Today's figures are partial: do not project a month from them.
 
 ## 3. Month to date
 
 1. Read daily spend from the first of the month to yesterday per platform
-   (`gads_get_insights`, `meta_get_insights` with a daily increment,
-   `tiktok_get_performance`, `linkedin_get_insights`, `reddit_get_performance`),
+   (`looma_get_insights(google_ads, performance)`, `looma_get_insights(meta_ads, performance)` with a daily increment,
+   `looma_get_insights(tiktok_ads, performance)`, `looma_get_insights(linkedin_ads, performance)`, `looma_get_insights(reddit_ads, performance)`),
    in each account's own time zone and currency.
 2. For each channel compute: spend to date, expected spend to date (budget x
    days elapsed / days in month), average daily spend, forecast month-end spend
@@ -49,11 +49,11 @@ set or ad group. Today's figures are partial: do not project a month from them.
 ## 4. Limited by budget or by something else
 
 Before recommending more budget, find out what limits delivery. For Google Ads
-read impression share lost to budget and lost to rank (`gads_get_insights` with
+read impression share lost to budget and lost to rank (`looma_get_insights(google_ads, performance)` with
 impression share). Lost to budget on a campaign that meets its target is a case
 for more budget. Lost to rank is a bid, quality or targeting problem that more
 budget does not fix. Check whether a campaign shares its budget
-(`gads_list_campaigns`) before advising on it.
+(`looma_list_entities(google_ads, campaign)`) before advising on it.
 
 ## 5. Model a shift
 
@@ -79,8 +79,8 @@ flags and up to three actions. End with "How I got this", one line per report.
 
 A budget change needs the user's approval of the exact amount, the currency and
 whether the budget is daily or lifetime. Follow the write rules in
-[loomascale](../loomascale/SKILL.md) (`gads_update_budget`,
-`gads_update_shared_budget`, `meta_update_budget`, `tiktok_update_budget`). Raise
+[loomascale](../loomascale/SKILL.md) (`looma_update_budget(google_ads, campaign)`,
+`looma_update_budget(google_ads, shared_budget)`, `looma_update_budget(meta_ads, campaign/adset)`, `looma_update_budget(tiktok_ads, campaign/adgroup)`). Raise
 a Meta Ads or TikTok Ads budget in steps no larger than the step in the
 thresholds file. A spend-cap refusal from LoomaScale is final: report it, and do
 not retry with a smaller amount to get under the cap.

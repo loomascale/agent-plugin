@@ -6,23 +6,22 @@ description: Report local SEO performance for a connected Google Business Profil
 # Local SEO report
 
 Show how visible a business is on Google Search and Maps, what customers did, and
-how both changed against an earlier period. The report is read-only. If the
-`gbp_*` tools are absent, say so and stop.
+how both changed against an earlier period. The report is read-only. If Business Profile is not connected in `looma_get_workspace`, say so and stop.
 
 Read [Business Profile tools](../loomascale/references/business-profile.md) for
 metrics, keyword thresholds and paging.
 
 ## 1. Scope
 
-Resolve the locations with `gbp_list_locations`. One performance call takes up to
-20 `location_ids`; batch a larger set and say which locations were covered. Without
+Resolve the locations with `looma_list_entities(business_profile, location)`. One performance call takes up to
+20 locations in `account_ids`; batch a larger set and say which locations were covered. Without
 a stated period, use the last 30 days ending yesterday and the 30 days before them.
 Honor the user's dates and keep both periods the same length.
 
 ## 2. Read both periods
 
-There is no compare tool. Call `gbp_get_performance` once per period with explicit
-`start_date` and `end_date`, then compute the change. Each location returns its own
+There is no compare tool. Call `looma_get_insights(business_profile, performance)` once per period with explicit
+`since` and `until`, then compute the change. Each location returns its own
 result or error; report a failed location as unavailable, not as zero. If the latest
 days return no values, shorten or shift both periods together and label the dates.
 
@@ -38,8 +37,8 @@ Leave out an action that does not apply to the business instead of showing zero.
 
 ## 3. Add the search keywords
 
-Call `gbp_list_search_keywords` for the full months that overlap the report
-(`start_month`, `end_month` as `YYYY-MM`). Keyword data is monthly only, so label
+Call `looma_get_insights(business_profile, search_keywords)` for the full months that overlap the report
+(`start_month`, `end_month` as `YYYY-MM` in `params_json`). Keyword data is monthly only, so label
 its months separately from the daily report dates. Show an exact `impressions`
 count as a number and a privacy `threshold` as "fewer than N". Never add thresholds
 to a total. These are the terms that showed this profile, not market search volume
@@ -52,7 +51,7 @@ and not a ranking position.
 - Separate a visibility change (impressions) from an engagement change (actions per
   impression), and Search from Maps, desktop from mobile.
 - Use the daily series to place a change on specific dates, and
-  `gbp_get_location` to check for an edit, changed hours or a pending Google update
+  `looma_get_entity(business_profile, location)` to check for an edit, changed hours or a pending Google update
   that could explain it. Call these explanations hypotheses unless the data shows them.
 - For several locations, rank by absolute change and flag the outliers.
 

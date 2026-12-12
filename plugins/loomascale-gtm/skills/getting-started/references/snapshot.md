@@ -2,11 +2,11 @@
 
 Use the [integration guide](../../loomascale/SKILL.md#resolve-accounts-once-and-carry-their-ids-forward) to discover accessible reporting accounts in the requested scope. Resolve one target per source for the 30-day report.
 
-Compare the 30 complete calendar days ending yesterday in the source’s reporting time zone with the immediately preceding 30 days. Pass explicit inclusive dates. Shift both windows back together when the source requires finalized data, and label the actual dates.
+Compare the 30 complete calendar days ending yesterday in the source’s reporting time zone with the immediately preceding 30 days. Pass explicit inclusive dates as `since` and `until`. Shift both windows back together when the source requires finalized data, and label the actual dates.
 
 ## Which sources go into the snapshot?
 
-Reuse fresh results for the same target, dates and metric. Read every connected, in-scope source in the table's order until **three sources** have a usable row. After the two setup checks, allow at most two summary reads plus one discovery read per source, and about nine reads in total. Skip unavailable or out-of-scope sources. When ad reads return no usable result twice, move on to the next connected source. Connected sources beyond the third are not read; name them on one line after the table and offer a snapshot of each.
+Reuse fresh results for the same target, dates and metric. Read every connected, in-scope source in the table's order until **three sources** have a usable row. After the setup check, allow at most two summary reads plus one discovery read per source, and about nine reads in total. Skip unavailable or out-of-scope sources. When ad reads return no usable result twice, move on to the next connected source. Connected sources beyond the third are not read; name them on one line after the table and offer a snapshot of each.
 
 Give each source one row with its target, dates, headline metric, previous and last 30 days and change. Pick one observation from across the rows, preferring the largest verified change or a movement that two sources explain together.
 
@@ -27,16 +27,16 @@ For the selected account use one comparison call when supported, otherwise one t
 
 | Source, in fallback order | Smallest useful report |
 | --- | --- |
-| Google Ads | `gads_get_insights`, account level. Read cost, clicks and conversions. |
-| Meta Ads | `meta_get_insights`, account level. Read spend, clicks and a single consistently reported outcome. Label purchases and cost per purchase when purchases are the available outcome. |
-| TikTok Ads | `tiktok_get_performance`, one advertiser, `ACCOUNT` level and `TOTAL` granularity. Request spend, clicks and conversions. |
-| LinkedIn Ads | `linkedin_get_insights`, account level, `metric_set="conversions"`, `compare_previous_period=true`. |
-| Reddit Ads | `reddit_get_performance`, one ad account, `ACCOUNT` level, one call per window. Read spend, clicks and key conversions. |
-| Google Analytics 4 (GA4) | `ga4_run_report`, two date ranges, no breakdown. Show sessions and `keyEvents` (events marked as conversions). |
-| Google Search Console | `gsc_compare_periods` with no dimensions. Compare organic clicks and impressions for two complete 30-day windows of final data, normally ending three days ago in Pacific time. |
-| Google Merchant Center | `gmc_get_account_health`. Use a returned destination/country and its active, pending or disapproved product counts or a named issue. Label it “Product visibility now” with its as-of date. Avoid summing overlapping destinations or implying a change over time. |
-| Google Tag Manager | GTM has configuration data only. Use `gtm_get_container` for a current snapshot of the published version, tags and triggers. Label it “Published tracking setup” with its as-of date. If nothing is published, say so. |
-| Google Business Profile | `gbp_get_performance` for one location, called once per window because there is no compare tool. Show Search impressions, Maps impressions, calls, direction requests and website clicks. If the latest days return no values, shift both windows back together and label the dates. Skip this source when the catalog does not offer it to the user. |
+| Google Ads | `looma_get_insights(google_ads, performance)`, account level. Read cost, clicks and conversions. |
+| Meta Ads | `looma_get_insights(meta_ads, performance)`, account level. Read spend, clicks and a single consistently reported outcome. Label purchases and cost per purchase when purchases are the available outcome. |
+| TikTok Ads | `looma_get_insights(tiktok_ads, performance)`, one advertiser, `level` `account` and `time_increment` `total`. Request spend, clicks and conversions. |
+| LinkedIn Ads | `looma_get_insights(linkedin_ads, performance)`, account level, with `metric_set: "conversions"` and `compare_previous_period: true` in `params_json`. |
+| Reddit Ads | `looma_get_insights(reddit_ads, performance)`, one ad account, `level` `ACCOUNT`, one call per window. Read spend, clicks and key conversions. |
+| Google Analytics 4 (GA4) | `looma_get_insights(ga4, standard)`, both windows (`since`/`until` with `compare_since`/`compare_until`), no dimensions. Show sessions and `keyEvents` (events marked as conversions). |
+| Google Search Console | `looma_get_insights(search_console, period_comparison)` with no dimensions. Compare organic clicks and impressions for two complete 30-day windows of final data, normally ending three days ago in Pacific time. |
+| Google Merchant Center | `looma_run_diagnostic(merchant_center, account_health)`. Use a returned destination/country and its active, pending or disapproved product counts or a named issue. Label it “Product visibility now” with its as-of date. Avoid summing overlapping destinations or implying a change over time. |
+| Google Tag Manager | GTM has configuration data only. Use `looma_get_entity(tag_manager, container)` for a current snapshot of the published version, tags and triggers. Label it “Published tracking setup” with its as-of date. If nothing is published, say so. |
+| Google Business Profile | `looma_get_insights(business_profile, performance)` for one location, called once per window because there is no compare tool. Show Search impressions, Maps impressions, calls, direction requests and website clicks. If the latest days return no values, shift both windows back together and label the dates. Skip this source when the catalog does not offer it to the user. |
 
 For ads, show **spend, clicks, conversions and cost per conversion**. Divide period spend by period conversions, in the account currency. Use the same outcome and attribution basis in both windows. An unavailable outcome or a zero denominator gives “—” with a brief reason. Preserve an explicitly reported zero. If a tool flags withheld conversions, suppress dependent figures too.
 

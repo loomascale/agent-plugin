@@ -6,8 +6,8 @@ description: Find wasted ad spend in connected Google Ads, Meta Ads, TikTok Ads,
 # Wasted ad spend audit
 
 Find the spend that bought nothing, rank it by money at risk and say exactly what
-to block or pause. The audit is read-only. Tool names are the server's; inspect the
-live schemas before calling, and skip a platform whose tools are absent.
+to block or pause. The audit is read-only. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+Skip a platform that `looma_get_workspace` does not show as connected.
 
 Defaults and sample minimums are in [thresholds.md](references/thresholds.md). The
 user's own target CPA or ROAS replaces any default.
@@ -15,16 +15,16 @@ user's own target CPA or ROAS replaces any default.
 ## 1. Scope
 
 Reuse the accounts, dates and goal already agreed in the conversation. Otherwise
-list accounts (`gads_list_ad_accounts`, `meta_list_ad_accounts`,
-`tiktok_list_ad_accounts`, `linkedin_list_ad_accounts`, `reddit_list_ad_accounts`)
+list accounts (`looma_list_accounts(google_ads)`, `looma_list_accounts(meta_ads)`,
+`looma_list_accounts(tiktok_ads)`, `looma_list_accounts(linkedin_ads)`, `looma_list_accounts(reddit_ads)`)
 and ask only when several unrelated accounts are reachable. Default window: the
-last 30 complete days ending yesterday. Pass explicit account IDs; do not call
-`*_select_account` to scope a read.
+last 30 complete days ending yesterday. Pass the explicit account ID as
+`account_id` on every call.
 
 ## 2. Check tracking before calling anything waste
 
-Read the conversion setup first (`gads_list_conversion_actions`,
-`meta_list_datasets`). If a whole account or campaign that used to convert shows
+Read the conversion setup first (`looma_list_entities(google_ads, conversion_action)`,
+`looma_list_entities(meta_ads, dataset)`). If a whole account or campaign that used to convert shows
 zero conversions, or platform conversions and GA4 key events differ by more than
 the tracking tolerance, report a likely tracking problem and stop ranking waste
 for that scope. Use [conversion-tracking-audit](../conversion-tracking-audit/SKILL.md)
@@ -34,14 +34,14 @@ to follow it up.
 
 | Platform | Read | Flag |
 | --- | --- | --- |
-| Google Ads search | `gads_list_search_terms`, then `gads_get_insights` at campaign, ad group and keyword level; `gads_audit_portfolio` for several accounts | Terms over the spend floor with no conversions; terms with CPC above twice the campaign average; terms matching patterns the user calls irrelevant |
-| Google Ads other | `gads_get_insights`, `gads_list_asset_groups` | Campaigns or ad groups over the spend floor with no conversions. Performance Max has no keyword rows |
-| Meta Ads | `meta_get_insights` at ad set and ad level, with placement breakdown; `meta_get_delivery_issues` | Ad sets and ads over the spend floor with no results; placements that take spend and return none |
-| TikTok Ads | `tiktok_get_performance`, `tiktok_get_adgroup_diagnostics` | Ad groups and ads over the spend floor with no conversions |
-| LinkedIn Ads | `linkedin_audit_wasted_spend`, then `linkedin_get_insights` | Campaigns and creatives over the spend floor with no conversions |
-| Reddit Ads | `reddit_get_performance` by community, keyword or interest | Segments over the spend floor with no conversions |
+| Google Ads search | `looma_get_insights(google_ads, search_terms)`, then `looma_get_insights(google_ads, performance)` at campaign, ad group and keyword level; `looma_run_diagnostic(google_ads, portfolio_audit)` for several accounts | Terms over the spend floor with no conversions; terms with CPC above twice the campaign average; terms matching patterns the user calls irrelevant |
+| Google Ads other | `looma_get_insights(google_ads, performance)`, `looma_list_entities(google_ads, asset_group)` | Campaigns or ad groups over the spend floor with no conversions. Performance Max has no keyword rows |
+| Meta Ads | `looma_get_insights(meta_ads, performance)` at ad set and ad level, with placement breakdown; `looma_run_diagnostic(meta_ads, delivery_issues)` | Ad sets and ads over the spend floor with no results; placements that take spend and return none |
+| TikTok Ads | `looma_get_insights(tiktok_ads, performance)`, `looma_run_diagnostic(tiktok_ads, adgroup_diagnostics)` | Ad groups and ads over the spend floor with no conversions |
+| LinkedIn Ads | `looma_run_diagnostic(linkedin_ads, wasted_spend)`, then `looma_get_insights(linkedin_ads, performance)` | Campaigns and creatives over the spend floor with no conversions |
+| Reddit Ads | `looma_get_insights(reddit_ads, performance)` by community, keyword or interest | Segments over the spend floor with no conversions |
 
-Helpers such as `gads_audit_portfolio` and `linkedin_audit_wasted_spend` give leads.
+Helpers such as `looma_run_diagnostic(google_ads, portfolio_audit)` and `looma_run_diagnostic(linkedin_ads, wasted_spend)` give leads.
 Confirm each lead against the entity-level report before listing it. Check
 pagination and truncation flags, and say when a list is a sample.
 
@@ -77,7 +77,7 @@ findings, the negative keyword table, the single safest change to make first, an
 
 Change nothing during the audit. When the user approves a specific change, follow
 the write rules in [loomascale](../loomascale/SKILL.md): read current state, show
-the exact change, and apply only what was approved (`gads_update_campaign_negatives`,
-`gads_update_shared_list`, `gads_set_status`, `meta_set_status`,
-`tiktok_set_status`). LinkedIn Ads and Reddit Ads changes are made in their own
+the exact change, and apply only what was approved (`looma_update_entity(google_ads, campaign_negatives)`,
+`looma_update_entity(google_ads, shared_list)`, `looma_set_status(google_ads, campaign/ad_group/ad)`, `looma_set_status(meta_ads, campaign/adset/ad)`,
+`looma_set_status(tiktok_ads, campaign/adgroup/ad)`). LinkedIn Ads and Reddit Ads changes are made in their own
 ad managers.

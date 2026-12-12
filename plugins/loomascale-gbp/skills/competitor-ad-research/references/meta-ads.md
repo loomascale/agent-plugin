@@ -5,7 +5,7 @@ Page identity. A public library record is separate from an ad in a managed accou
 
 ## How is the advertiser Page found?
 
-Call `meta_search_ad_library_advertisers` with `query` (brand, company, Page name or
+Call `looma_search_ad_library(meta_ads, advertisers)` with `query` (brand, company, Page name or
 Instagram handle), optional `country` and a small `limit` (default 10, maximum 25).
 Compare returned `pageId`, `name`, `profileUrl`, `pageAlias`, linked Instagram handle,
 category and verification evidence. A website alone is not an exact Meta advertiser
@@ -18,14 +18,15 @@ ID to the ad listing. Keep regional Pages and unrelated namesakes separately att
 
 ## How are ads and creatives read?
 
-Call `meta_list_ad_library_ads` with `page_id` and `country`. It takes singular
-arguments, not `page_ids` or `countries`. It accepts a Page ID or an Ad Library
-advertiser link. `search_terms` alone searches ad text across advertisers; with a
+Call `looma_search_ad_library(meta_ads, ads)` with the Page in `advertiser_id` and `country`. It takes
+one Page and one country per call. It accepts a Page ID or an Ad Library
+advertiser link. `query` alone searches ad text across advertisers; with a
 Page it narrows that Page's ads. A keyword match does not identify the brand that
 paid for the ad, or a keyword the advertiser targeted.
 
-Optional filters are `active_status`, `publisher_platforms`, `media_type`,
-`delivered_from`, `delivered_to` and `limit`; use the live enums. The default is
+Optional filters are `since`, `until` (delivery dates) and `limit`, plus `active_status`,
+`publisher_platforms` and `media_type` in `params_json`; use the enums from
+`looma_describe_operation`. The default is
 15 records, maximum 50, with `active_status: ACTIVE` and no date window. Include
 old ads that remain active. For a past period, request `active_status: ALL` and
 explicit inclusive delivery bounds; these are delivery dates, not launch dates.
@@ -40,8 +41,8 @@ continuing this Meta search.
 
 ## When are ad details useful?
 
-Call `meta_get_ad_library_ad` only when regional transparency is relevant, using
-`ad_reference` with a returned `adReference` unchanged. It accepts neither a raw
+Call `looma_search_ad_library(meta_ads, ad)` only when regional transparency is relevant, passing
+a returned `adReference` unchanged as `ad_id`. It accepts neither a raw
 archive ID nor a public link. Do not decode or fabricate the reference. The creative
 is already in the listing; this is not a required second call to read its copy.
 
@@ -52,12 +53,3 @@ or interest targeting. `found: false` or an empty `transparency` list can be nor
 Use returned coverage for market/category retention limits; do not promise global
 historical coverage. Meta describes these distinctions in its
 [Ad Library API documentation](https://www.facebook.com/ads/library/api/).
-
-## What if only the older search tool is available?
-
-Some clients expose `meta_search_ad_library` instead of the newer tool family.
-Inspect its schema: the older Graph-backed tool uses `page_ids`, `countries` and
-`after`, and can require an authorized Facebook connection with narrower coverage.
-Use only its advertised inputs and returned access/coverage guidance. Do not mix
-its arguments with `meta_list_ad_library_ads`, assume it returns `adReference`, or
-invent access to newer detail tools. Report supported partial findings and the gap.

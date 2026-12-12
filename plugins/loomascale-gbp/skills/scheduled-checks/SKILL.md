@@ -6,8 +6,8 @@ description: Run a recurring check of connected Google Ads, Meta Ads, TikTok Ads
 # Scheduled ad account checks
 
 Run the same checks on a schedule and stay quiet unless something needs a person.
-The check never changes an account. Tool names are the server's; inspect the live
-schemas, and skip a platform whose tools are absent.
+The check never changes an account. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+Skip a platform that `looma_get_workspace` does not show as connected.
 
 Alert levels are in [thresholds.md](references/thresholds.md). The user's levels
 replace them.
@@ -25,9 +25,9 @@ Compare against data, not against a remembered previous run.
 
 ## Every run
 
-1. Confirm the connections still work (`loomascale_list_data_sources`). A
+1. Confirm the connections still work (`looma_get_workspace`). A
    disconnected source is itself an alert.
-2. Run the checks below for the agreed accounts, with explicit account IDs.
+2. Run the checks below for the agreed accounts, with explicit account IDs as `account_id`.
 3. Compare each entity with its own trailing baseline, matching the weekday when
    the account has a weekly pattern. Leave out today, which is partial.
 4. Apply the sample minimums. A campaign in a learning phase or changed in the
@@ -38,15 +38,15 @@ Compare against data, not against a remembered previous run.
 
 | Check | Tools | Alert when |
 | --- | --- | --- |
-| Spend spike or drop | `gads_get_insights`, `meta_get_insights`, `tiktok_get_performance`, `linkedin_get_insights`, `reddit_get_performance`, by day | Yesterday's spend is beyond the spend level against the baseline |
-| Delivery stopped | `gads_check_pacing`, `meta_check_pacing`, `meta_get_delivery_issues`, `tiktok_get_adgroup_diagnostics` | An enabled campaign with budget has no impressions |
-| Conversions stopped | The same daily reports; `gads_list_conversion_actions`, `meta_list_datasets`, `tiktok_get_pixel_events`, `reddit_get_pixel_activity` | A channel or campaign that normally converts shows none while clicks continue |
+| Spend spike or drop | `looma_get_insights(google_ads, performance)`, `looma_get_insights(meta_ads, performance)`, `looma_get_insights(tiktok_ads, performance)`, `looma_get_insights(linkedin_ads, performance)`, `looma_get_insights(reddit_ads, performance)`, by day | Yesterday's spend is beyond the spend level against the baseline |
+| Delivery stopped | `looma_run_diagnostic(google_ads, pacing)`, `looma_run_diagnostic(meta_ads, pacing)`, `looma_run_diagnostic(meta_ads, delivery_issues)`, `looma_run_diagnostic(tiktok_ads, adgroup_diagnostics)` | An enabled campaign with budget has no impressions |
+| Conversions stopped | The same daily reports; `looma_list_entities(google_ads, conversion_action)`, `looma_list_entities(meta_ads, dataset)`, `looma_get_insights(tiktok_ads, pixel_events)`, `looma_get_insights(reddit_ads, pixel_events)` | A channel or campaign that normally converts shows none while clicks continue |
 | CPA or ROAS moved | The same daily reports over the trailing week | Beyond the efficiency level, with enough conversions to judge |
-| Budget running out or unspent | `gads_check_pacing`, `meta_check_pacing`; month-to-date daily spend | Forecast misses the monthly budget by more than the pacing tolerance |
-| Disapproved or limited ads | `gads_list_ads`, `meta_get_delivery_issues`, `tiktok_get_ad_review` | A serving ad became disapproved or limited |
-| Billing | `gads_check_billing` | A payment problem or an account budget near its end |
-| Creative fatigue (weekly) | `meta_get_insights` at ad level, `tiktok_get_creative_fatigue` | Last 2 weeks against the 2 before pass the fatigue levels |
-| Tracking configuration (weekly) | `gtm_audit_tracking`, `ga4_run_conversions_report` | A new high-severity finding, or a key event that stopped |
+| Budget running out or unspent | `looma_run_diagnostic(google_ads, pacing)`, `looma_run_diagnostic(meta_ads, pacing)`; month-to-date daily spend | Forecast misses the monthly budget by more than the pacing tolerance |
+| Disapproved or limited ads | `looma_list_entities(google_ads, ad)`, `looma_run_diagnostic(meta_ads, delivery_issues)`, `looma_run_diagnostic(tiktok_ads, ad_review)` | A serving ad became disapproved or limited |
+| Billing | `looma_run_diagnostic(google_ads, billing)` | A payment problem or an account budget near its end |
+| Creative fatigue (weekly) | `looma_get_insights(meta_ads, performance)` at ad level, `looma_run_diagnostic(tiktok_ads, creative_fatigue)` | Last 2 weeks against the 2 before pass the fatigue levels |
+| Tracking configuration (weekly) | `looma_run_diagnostic(tag_manager, tracking_audit)`, `looma_get_insights(ga4, conversions)` | A new high-severity finding, or a key event that stopped |
 
 Run only the checks the user asked for. A daily run should stay short: the first
 five rows. The weekly rows belong in a weekly run.
@@ -74,5 +74,5 @@ metrics, and do not repeat an alert as several.
   overspend. Report it, marked urgent.
 - Zero conversions yesterday on a low-volume account is normal. Use the sample
   minimums.
-- Each run uses the user's LoomaScale plan allowance; `loomascale_get_user` shows
+- Each run uses the user's LoomaScale plan allowance; `looma_get_workspace` shows
   what is left. Suggest a lower frequency when the allowance is tight.

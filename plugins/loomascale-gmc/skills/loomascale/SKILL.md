@@ -12,23 +12,23 @@ support campaign changes; TikTok Ads supports reporting plus pausing or enabling
 budget, bid, targeting, schedule and rename changes on existing objects, and creating paused
 Smart+ website campaigns (it deletes nothing); LinkedIn Ads and Reddit Ads provide read-only reporting and diagnosis.
 Search Console reports and, when the user asks, submits or removes a sitemap
-(`gsc_submit_sitemap`, `gsc_delete_sitemap`) and adds or removes a property
-(`gsc_add_property`, `gsc_remove_property` with `confirm:true` after the user
+(`looma_run_action(search_console, submit_sitemap)`, `looma_delete_entity(search_console, sitemap)`) and adds or removes a property
+(`looma_create_entity(search_console, property)`, `looma_delete_entity(search_console, property)` with `"confirm": true` in `params_json` after the user
 confirms); it cannot request indexing. GA4 reports and, after a dry run and the user's approval,
 changes key events, event rules, enhanced measurement, data redaction and web streams.
 Merchant Center reports and, when the user asks, changes
 account settings, business information, the website, feed settings and product
-attributes (`gmc_update_*`, `gmc_create_data_source`, `gmc_insert_product_input`,
-`gmc_fetch_data_source`, `gmc_claim_homepage`); it never deletes products, feeds or
+attributes (`looma_update_entity(merchant_center, ...)`, `looma_create_entity(merchant_center, data_source)`, `looma_create_entity(merchant_center, product_input)`,
+`looma_run_action(merchant_center, fetch_data_source)`, `looma_run_action(merchant_center, claim_homepage)`); it never deletes products, feeds or
 policies. Tag Manager accepts draft changes to
 tags, triggers, variables and built-in variables in a workspace the user names,
 saves a workspace as a container version, and publishes only the version the user
-names after they confirm it in chat (`gtm_publish_version` with `confirm:true`).
+names after they confirm it in chat (`looma_run_action(tag_manager, publish_version)` with `"confirm": true` in `params_json`).
 Google Business Profile reports local visibility, search keywords and reviews. After a dry run and
 the user's approval of the exact change it replies to a review or updates the
-description, website, phones, hours, categories and attributes (`gbp_reply_to_review`,
-`gbp_update_location_details`, `gbp_update_business_hours`, `gbp_update_categories`,
-`gbp_update_location_attributes` with `confirm:true`); it never replies automatically
+description, website, phones, hours, categories and attributes (`looma_run_action(business_profile, reply_to_review)`,
+`looma_update_entity(business_profile, location_details)`, `looma_update_entity(business_profile, business_hours)`, `looma_update_entity(business_profile, categories)`,
+`looma_update_entity(business_profile, location_attributes)` with `"confirm": true` in `params_json`); it never replies automatically
 and never deletes a review or a location.
 
 ## Start with the user's task
@@ -59,27 +59,72 @@ For public competitor ads, use
 ad-library tools and date defaults differ from connected-account reporting; it
 does not require the user's Google Ads, Meta Ads or TikTok Ads connection.
 
-Inspect the available tool descriptions and input schemas before calling them.
-Names below are the server's tool names; a client may add a namespace prefix.
-Live schemas and permissions take precedence over examples in this skill. Do not
-invent tools, arguments or access to an integration that the client does not expose.
+## How do the LoomaScale tools work?
+
+LoomaScale serves 20 tools named `looma_*`. The platform and the object are
+arguments, so one tool covers every integration. A client may add a namespace
+prefix to the names.
+
+Calls in these skills are written `tool(platform, selector)`:
+`looma_get_insights(google_ads, search_terms)` means call `looma_get_insights` with
+`platform: "google_ads"` and `report: "search_terms"`. `a/b` lists the selector
+values the call accepts, one per call (`looma_set_status(meta_ads, campaign/adset/ad)`), and
+`view=` names the tool's `view` argument.
+
+| Tool | The selector argument |
+|---|---|
+| `looma_list_entities`, `looma_get_entity`, `looma_create_entity`, `looma_update_entity`, `looma_delete_entity`, `looma_set_status`, `looma_update_budget` | `entity_type` |
+| `looma_get_insights` | `report` (default `performance`) |
+| `looma_run_diagnostic` | `check` |
+| `looma_research_keywords`, `looma_search_ad_library` | `mode` |
+| `looma_search_reference`, `looma_upload_data` | `kind` |
+| `looma_run_action` | `action` |
+| `looma_list_accounts`, `looma_run_query` | none: `platform` only |
+| `looma_describe_operation` | `operation_id`, written in full |
+
+1. `looma_get_workspace` shows the plan and which platforms are connected;
+   `looma_list_accounts(platform)` lists the accounts of one platform.
+2. Every call names its account with `account_id`. It may be left out only when
+   the platform reaches exactly one account.
+3. Before the first use of an operation, `looma_find_operations` (by `platform`,
+   optionally `tool` or `query`) lists what a platform supports, and
+   `looma_describe_operation` returns one operation's parameters, limits and an
+   example. An operation id is `platform.selector.verb`, such as
+   `google_ads.search_terms.report`.
+4. Dates are `date_preset` or `since` and `until` on every platform. Paging is
+   `limit` and `cursor`; a response's `nextCursor` asks for the next page.
+5. Arguments that belong to one operation only go in `params_json`, a JSON
+   object sent as a string. This includes the confirmation flag (`"confirm": true`
+   or `"confirmed": true`, as `looma_describe_operation` names it) on the
+   operations that apply only after confirmation.
+6. Every write takes `dry_run: true`. Preview first, show the user the preview,
+   then repeat the call without it once they approve. A preview marked
+   `preview_level: "validated"` checked the parameters only; `"simulated"` also
+   shows the changes.
+7. A response wraps the platform's data in `result`, beside `platform`,
+   `account`, `operation_id`, `nextCursor` and `warnings`. A refusal states what
+   was wrong and the valid values.
+
+Live tool schemas and permissions take precedence over examples in this skill.
+Do not invent tools, selectors, arguments or access to an integration that the
+client does not expose.
 
 ## Which integration answers the question?
 
 | Integration and purpose | Discover the target | Begin with |
 |---|---|---|
-| Google Ads: paid search, Shopping, Performance Max, keywords, budgets and delivery | `gads_list_ad_accounts` | `gads_get_insights`, `gads_list_campaigns`, `gads_list_search_terms`; `gads_check_pacing` for today's delivery |
-| Meta Ads: Facebook/Instagram campaigns, creatives, audiences and delivery | `meta_list_ad_accounts` | `meta_get_insights`, `meta_list_campaigns`, `meta_list_ads`, `meta_get_delivery_issues` |
+| Google Ads: paid search, Shopping, Performance Max, keywords, budgets and delivery | `looma_list_accounts(google_ads)` | `looma_get_insights(google_ads, performance)`, `looma_list_entities(google_ads, campaign)`, `looma_get_insights(google_ads, search_terms)`; `looma_run_diagnostic(google_ads, pacing)` for today's delivery |
+| Meta Ads: Facebook/Instagram campaigns, creatives, audiences and delivery | `looma_list_accounts(meta_ads)` | `looma_get_insights(meta_ads, performance)`, `looma_list_entities(meta_ads, campaign)`, `looma_list_entities(meta_ads, ad)`, `looma_run_diagnostic(meta_ads, delivery_issues)` |
 | Public competitor ads: Google Ads, Facebook, Instagram and TikTok creatives, offers and destinations | Public advertiser or Meta Page lookup; no own-account discovery | [Competitor ad research](../competitor-ad-research/SKILL.md) |
-| Meta Pixel (Facebook Pixel): received events, Event Match Quality and Conversions API health (read-only) | `meta_list_ad_accounts`, then `meta_list_datasets` | `meta_list_datasets` for 1-7 days of event counts; `meta_get_dataset_quality` for match quality and diagnostics |
-| TikTok Ads: campaigns, ad groups, ads, video creative performance, audiences, delivery diagnosis, ad review and pixel activity | `tiktok_list_ad_accounts` | `tiktok_get_performance`, `tiktok_get_campaigns`, `tiktok_get_creative_performance`, `tiktok_get_adgroup_diagnostics`, `tiktok_get_ad_review`, `tiktok_get_creative_fatigue`, `tiktok_get_pixel_events`; changes with `tiktok_set_status`, `tiktok_update_budget`, `tiktok_update_bidding`, `tiktok_update_adgroup_targeting`, `tiktok_update_adgroup_schedule`, `tiktok_set_creative_status`, `tiktok_rename_object`; creation with `tiktok_create_campaign`, `tiktok_create_adgroup`, `tiktok_create_ad` (`dry_run:true` first) |
-| LinkedIn Ads: B2B campaign results, leads and professional demographics | `linkedin_list_ad_accounts` | `linkedin_get_insights`, `linkedin_list_campaigns`, `linkedin_analyze_demographics` |
-| Reddit Ads: campaign, ad group and ad results, subreddit, keyword and interest breakdowns, ad copy and rejections, pixel activity (read-only) | `reddit_list_ad_accounts` | `reddit_get_performance`, `reddit_list_campaigns`, `reddit_list_ad_groups`, `reddit_list_ads`, `reddit_list_pixels`, `reddit_get_pixel_activity` |
-| Google Analytics 4 (GA4): traffic, business events, revenue, funnels and tracking settings | `ga4_get_account_summaries` | `ga4_get_property_details`, then the appropriate report; `ga4_get_tracking_configuration` before requested changes, then the relevant configuration tool with `dry_run:true` |
-| Google Search Console (GSC): organic queries, pages, search visibility and indexing | `gsc_list_sites` | `gsc_compare_periods`, `gsc_query_search_analytics`, opportunity tools or `gsc_inspect_url`; changes with `gsc_submit_sitemap`, `gsc_delete_sitemap`, `gsc_add_property`, `gsc_remove_property` (dry run, then `confirm:true`) |
-| Google Merchant Center (GMC): product eligibility, account issues, shopping performance, account and feed settings | `gmc_list_accounts` | `gmc_get_account_health`, then `gmc_query`; settings with `gmc_get_account_settings`, feeds with `gmc_list_data_sources` / `gmc_get_data_source`, one product with `gmc_get_product`, commercial settings with `gmc_get_shipping_settings` / `gmc_list_return_policies`; changes with `gmc_update_account`, `gmc_update_business_info`, `gmc_update_homepage` (dry run, then `confirm:true`), `gmc_claim_homepage`, `gmc_update_data_source`, `gmc_fetch_data_source`, `gmc_create_data_source`, `gmc_update_autofeed_settings`, `gmc_update_product_input`, `gmc_insert_product_input` |
-| Google Tag Manager (GTM): published tracking configuration, pending changes, draft fixes, versions and publishing | `gtm_list_containers` | `gtm_get_container`, `gtm_audit_tracking`, `gtm_list_workspaces`, `gtm_get_workspace_status`; draft fixes with `gtm_create_tag`, `gtm_update_tag`, `gtm_create_trigger`, `gtm_update_trigger`, `gtm_create_variable`, `gtm_update_variable`, `gtm_enable_built_in_variables`, `gtm_delete_entity` (an unreferenced tag, trigger or variable), `gtm_create_workspace`; release with `gtm_sync_workspace` (when behind live), `gtm_create_version`, then `gtm_publish_version` after the user confirms |
-| Google Business Profile (GBP): local visibility on Search and Maps, customer actions, search keywords, reviews and business listing details | `gbp_list_locations` (`gbp_list_accounts` first for several accounts) | `gbp_get_performance`, `gbp_get_location`, `gbp_list_reviews`, `gbp_list_search_keywords`; listing options with `gbp_list_categories`, `gbp_list_available_attributes`, `gbp_get_location_attributes`; changes with `gbp_reply_to_review`, `gbp_update_location_details`, `gbp_update_business_hours`, `gbp_update_categories`, `gbp_update_location_attributes` (dry run, then `confirm:true` after the user approves the exact change) |
+| Meta Pixel (Facebook Pixel): received events, Event Match Quality and Conversions API health (read-only) | `looma_list_accounts(meta_ads)`, then `looma_list_entities(meta_ads, dataset)` | `looma_list_entities(meta_ads, dataset)` for 1-7 days of event counts; `looma_run_diagnostic(meta_ads, dataset_quality)` for match quality and diagnostics |
+| TikTok Ads: campaigns, ad groups, ads, video creative performance, audiences, delivery diagnosis, ad review and pixel activity | `looma_list_accounts(tiktok_ads)` | `looma_get_insights(tiktok_ads, performance)`, `looma_list_entities(tiktok_ads, campaign)`, `looma_get_insights(tiktok_ads, creative)`, `looma_run_diagnostic(tiktok_ads, adgroup_diagnostics)`, `looma_run_diagnostic(tiktok_ads, ad_review)`, `looma_run_diagnostic(tiktok_ads, creative_fatigue)`, `looma_get_insights(tiktok_ads, pixel_events)`; changes with `looma_set_status(tiktok_ads, campaign/adgroup/ad)`, `looma_update_budget(tiktok_ads, campaign/adgroup)`, `looma_update_entity(tiktok_ads, bidding)`, `looma_update_entity(tiktok_ads, adgroup_targeting)`, `looma_update_entity(tiktok_ads, adgroup_schedule)`, `looma_set_status(tiktok_ads, creative)`, `looma_update_entity(tiktok_ads, campaign/adgroup/ad)`; creation with `looma_create_entity(tiktok_ads, campaign)`, `looma_create_entity(tiktok_ads, adgroup)`, `looma_create_entity(tiktok_ads, ad)` (`dry_run:true` first) |
+| LinkedIn Ads: B2B campaign results, leads and professional demographics | `looma_list_accounts(linkedin_ads)` | `looma_get_insights(linkedin_ads, performance)`, `looma_list_entities(linkedin_ads, campaign)`, `looma_get_insights(linkedin_ads, demographics)` |
+| Reddit Ads: campaign, ad group and ad results, subreddit, keyword and interest breakdowns, ad copy and rejections, pixel activity (read-only) | `looma_list_accounts(reddit_ads)` | `looma_get_insights(reddit_ads, performance)`, `looma_list_entities(reddit_ads, campaign)`, `looma_list_entities(reddit_ads, ad_group)`, `looma_list_entities(reddit_ads, ad)`, `looma_list_entities(reddit_ads, pixel)`, `looma_get_insights(reddit_ads, pixel_events)` |
+| Google Analytics 4 (GA4): traffic, business events, revenue, funnels and tracking settings | `looma_list_accounts(ga4)` | `looma_get_entity(ga4, property)`, then the appropriate report; `looma_get_entity(ga4, tracking_configuration)` before requested changes, then the relevant configuration tool with `dry_run:true` |
+| Google Search Console (GSC): organic queries, pages, search visibility and indexing | `looma_list_accounts(search_console)` | `looma_get_insights(search_console, period_comparison)`, `looma_get_insights(search_console, search_analytics)`, opportunity tools or `looma_run_diagnostic(search_console, url_inspection)`; changes with `looma_run_action(search_console, submit_sitemap)`, `looma_delete_entity(search_console, sitemap)`, `looma_create_entity(search_console, property)`, `looma_delete_entity(search_console, property)` (dry run, then `"confirm": true` in `params_json`) |
+| Google Merchant Center (GMC): product eligibility, account issues, shopping performance, account and feed settings | `looma_list_accounts(merchant_center)` | `looma_run_diagnostic(merchant_center, account_health)`, then `looma_run_query(merchant_center)`; settings with `looma_get_entity(merchant_center, account_settings)`, feeds with `looma_list_entities(merchant_center, data_source)` / `looma_get_entity(merchant_center, data_source)`, one product with `looma_get_entity(merchant_center, product)`, commercial settings with `looma_get_entity(merchant_center, shipping_settings)` / `looma_list_entities(merchant_center, return_policy)`; changes with `looma_update_entity(merchant_center, account)`, `looma_update_entity(merchant_center, business_info)`, `looma_update_entity(merchant_center, homepage)` (dry run, then `"confirm": true` in `params_json`), `looma_run_action(merchant_center, claim_homepage)`, `looma_update_entity(merchant_center, data_source)`, `looma_run_action(merchant_center, fetch_data_source)`, `looma_create_entity(merchant_center, data_source)`, `looma_update_entity(merchant_center, autofeed_settings)`, `looma_update_entity(merchant_center, product_input)`, `looma_create_entity(merchant_center, product_input)` |
+| Google Tag Manager (GTM): published tracking configuration, pending changes, draft fixes, versions and publishing | `looma_list_accounts(tag_manager)` | `looma_get_entity(tag_manager, container)`, `looma_run_diagnostic(tag_manager, tracking_audit)`, `looma_list_entities(tag_manager, workspace)`, `looma_run_diagnostic(tag_manager, workspace_status)`; draft fixes with `looma_create_entity(tag_manager, tag)`, `looma_update_entity(tag_manager, tag)`, `looma_create_entity(tag_manager, trigger)`, `looma_update_entity(tag_manager, trigger)`, `looma_create_entity(tag_manager, variable)`, `looma_update_entity(tag_manager, variable)`, `looma_run_action(tag_manager, enable_built_in_variables)`, `looma_delete_entity(tag_manager, tag/trigger/variable)` (an unreferenced tag, trigger or variable), `looma_create_entity(tag_manager, workspace)`; release with `looma_run_action(tag_manager, sync_workspace)` (when behind live), `looma_create_entity(tag_manager, version)`, then `looma_run_action(tag_manager, publish_version)` after the user confirms |
+| Google Business Profile (GBP): local visibility on Search and Maps, customer actions, search keywords, reviews and business listing details | `looma_list_entities(business_profile, location)` (`looma_list_accounts(business_profile)` first for several accounts) | `looma_get_insights(business_profile, performance)`, `looma_get_entity(business_profile, location)`, `looma_list_entities(business_profile, review)`, `looma_get_insights(business_profile, search_keywords)`; listing options with `looma_search_reference(business_profile, category)`, `looma_search_reference(business_profile, attribute)`, `looma_get_entity(business_profile, location_attributes)`; changes with `looma_run_action(business_profile, reply_to_review)`, `looma_update_entity(business_profile, location_details)`, `looma_update_entity(business_profile, business_hours)`, `looma_update_entity(business_profile, categories)`, `looma_update_entity(business_profile, location_attributes)` (dry run, then `"confirm": true` in `params_json` after the user approves the exact change) |
 
 Read only the guide needed for the task:
 
@@ -101,31 +146,29 @@ Read only the guide needed for the task:
 
 ## Resolve accounts once and carry their IDs forward
 
-Use explicit discovered targets on subsequent calls. Preserve IDs as strings.
+Pass the discovered target as `account_id` on every subsequent call. Preserve IDs
+as strings.
 
-| Integration | Target argument and form |
+| Integration | What `account_id` holds |
 |---|---|
-| Google Ads | `customer_id`: serving client ID, digits without dashes; a manager/MCC holds no campaigns |
-| Meta Ads | `ad_account_id`: discovered `act_...` account ID; check returned manage access before changes |
-| TikTok Ads | `advertiser_id`: discovered advertiser ID (digits); `tiktok_get_performance` takes `advertiser_ids`, up to 20 |
-| LinkedIn Ads | `ad_account_id`: discovered numeric account ID |
-| Reddit Ads | `ad_account_id`: discovered ad account ID or name from `reddit_list_ad_accounts` |
-| GA4 | `property_id`: property number or `properties/<number>` |
-| Search Console | `site_url`: exact `sc-domain:example.com` or URL-prefix property, preserving its slash |
-| Merchant Center | `account_id`: numeric standalone/sub-account ID; an advanced account itself has no reports |
-| Tag Manager | `container`: discovered `GTM-...` ID or API resource path |
-| Business Profile | `location_id`: numeric Business Profile location ID; omit only when the login reaches exactly one location |
+| Google Ads | Serving client customer ID, digits without dashes; a manager/MCC holds no campaigns |
+| Meta Ads | Discovered `act_...` account ID; check returned manage access before changes |
+| TikTok Ads | Discovered advertiser ID (digits); `looma_get_insights(tiktok_ads, performance)` reads up to 20 at once through `account_ids` |
+| LinkedIn Ads | Discovered numeric account ID |
+| Reddit Ads | Discovered ad account ID or name from `looma_list_accounts(reddit_ads)` |
+| GA4 | Property number or `properties/<number>` |
+| Search Console | Exact `sc-domain:example.com` or URL-prefix property, preserving its slash |
+| Merchant Center | Numeric standalone/sub-account ID; an advanced account itself has no reports |
+| Tag Manager | Discovered `GTM-...` ID or API resource path; a workspace goes in `parent_id` |
+| Business Profile | Numeric Business Profile location ID; omit only when the login reaches exactly one location |
 
-Do not call `gads_select_account`, `meta_select_account`,
-`linkedin_select_account` or `reddit_select_account` merely to scope a report: they change a persistent
-default shared across chats. Use them only when changing that default is the task.
+No call changes a stored default account: the account is named on each call.
 Respect resources switched off in the dashboard; do not bypass a disabled target
 with an alternate ID. A partial discovery result is not proof that no accounts exist.
 
-For "what is connected?", start with `loomascale_list_data_sources`. It returns
-supported sources, connection states, links and whether their tools are available
-in the current plugin. A recorded login does not establish resource access; use
-relevant per-integration discovery tools when account details are needed. An empty
+For "what is connected?", start with `looma_get_workspace`. It returns
+the plan, the supported sources, their connection states and links. A recorded login does not establish resource access; use
+`looma_list_accounts(platform)` when account details are needed. An empty
 resource list or absent tool does not establish that a dashboard connection is
 missing. Distinguish disconnected, disabled, inaccessible, still-discovering and
 unavailable states using the evidence returned.
@@ -136,8 +179,8 @@ For historical analysis without a supplied period, use the last 30 complete days
 and a preceding equal-length comparison, stating the dates. For Search Console,
 use its finalized window (normally ending three Pacific days ago); for a direct
 cross-source comparison use that same end date for the other reports. Honor
-explicit dates, today's pacing requests and realtime questions. Read each tool's
-date schema instead of copying arguments across platforms.
+explicit dates, today's pacing requests and realtime questions. Dates are `date_preset` or `since` and `until` on every platform; a comparison
+period is `compare_since` and `compare_until` where the report supports one.
 
 Start with totals, then investigate material changes. Parallelize independent
 reads only after resolving their targets. Fetch required pages or disclose partial
@@ -167,12 +210,12 @@ assume a daily budget cap guarantees total spend across campaigns.
   A team member needs their own upstream login. Continue useful authorized reads.
 - Missing tool or access: state the unavailable capability and provide supported
   partial findings. Do not repeatedly call an unavailable tool.
-- Which sources exist or are connected: `loomascale_list_data_sources` lists
+- Which sources exist or are connected: `looma_get_workspace` lists
   every supported source and its connection state. It is free and connects
   nothing; give the user the link it returns.
-- Plan/trial limit: call `loomascale_get_user` once and explain the reported
+- Plan/trial limit: call `looma_get_workspace` once and explain the reported
   plan, trial, task or account allowance. It is not an ad budget or account balance.
-- Free plan (`readOnly: true` in `loomascale_get_user`): only reads work.
+- Free plan (`user.readOnly: true` in `looma_get_workspace`): only reads work.
   Use read tools and offer a change as a recommendation, not as an action you
   can run. Never retry a Free plan refusal:
   - A change refused because the plan is read-only: give the finding and the
@@ -184,7 +227,7 @@ assume a daily budget cap guarantees total spend across campaigns.
     counted account spend nothing.
 - Permission or budget-cap refusal: explain the exact blocker; do not switch
   accounts, raise caps or shrink the requested action to evade it.
-- Invalid read: use the error and schema to make one evidenced correction, then
+- Invalid read: use the error, its valid values and `looma_describe_operation` to make one evidenced correction, then
   report the remaining limitation. For GAQL follow the stricter metadata preflight.
 - Timed-out or partially failed write: reconcile current objects and returned IDs
   before retrying. Repeating a create can duplicate campaigns, ads or experiments.
