@@ -6,7 +6,7 @@ description: Analyze ad creative performance in connected Meta Ads, TikTok Ads, 
 # Ad creative performance
 
 Find the ads that are wearing out, the ones that win and what to make next.
-Read-only. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+Read-only. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_guide` returns a call's exact parameters.
 Skip a platform that `looma_get_workspace` does not show as connected.
 
 Defaults are in [thresholds.md](references/thresholds.md). The user's target CPA

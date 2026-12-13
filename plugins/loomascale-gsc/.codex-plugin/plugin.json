@@ -62,5 +62,5 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-gsc",
   "skills": "./skills/",
-  "version": "1.0.17"
+  "version": "1.0.18"
 }

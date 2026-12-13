@@ -2,7 +2,7 @@
 
 Shared between the Google Business Profile plugin and the all-in-one LoomaScale plugin; keep both copies in step.
 
-Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters. Do not infer access from another Google connection.
+Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../SKILL.md#how-do-the-loomascale-tools-work); `looma_guide` returns a call's exact parameters. Do not infer access from another Google connection.
 
 ## Business Profile: resolve the location first
 
@@ -61,7 +61,7 @@ are not market search volume and not a ranking position.
 ## Business Profile: reviews
 
 `looma_list_entities(business_profile, review)` (`account_id` for the location, `cursor`, `limit`; `order_by` in `params_json`) reads one
-location, or up to 50 locations of one account (`looma_describe_operation` shows how to
+location, or up to 50 locations of one account (`looma_guide` shows how to
 pass several). `order_by` is `updateTime desc` (default), `rating desc` or
 `rating`. Each review has an ID, a 1–5 rating, the comment, the reviewer's display name,
 created and updated times, and the owner reply with its time when one exists. For a single
@@ -81,18 +81,18 @@ suggested reply is a draft until the user approves it. There is no automatic rep
 
 Call every write with `dry_run: true` first. The dry run returns the current value and
 the proposed value and changes nothing. Show both to the user. Apply by repeating the
-call without `dry_run` and with `"confirm": true` in `params_json`, only after the user
+call without `dry_run` and with `confirm: true`, only after the user
 approved that exact change in this conversation. A
 general "go ahead and fix it" does not approve text the user has not seen. Edit the
 proposal and run a new dry run if the user changes anything.
 
 | Change | Call and arguments |
 | --- | --- |
-| Reply to a review | `looma_run_action(business_profile, reply_to_review)` (`account_id` for the location, `entity_id` for the review; `reply` in `params_json`). Creates the owner reply or replaces the existing one. The dry run shows the reply being replaced. |
-| Description, website, phones | `looma_update_entity(business_profile, location_details)` (`account_id`; in `params_json`: `description`, `website_uri`, `phone_numbers` with `primary_phone` and `additional_phones`). Only the supplied fields change. |
-| Opening hours | `looma_update_entity(business_profile, business_hours)` (`account_id`; in `params_json`: `regular_hours` as `{day, open_time, close_time}` rows, `special_hours` as `{date, closed, open_time, close_time}` rows). `regular_hours` replaces the whole weekly schedule, so send every open day. `special_hours` are merged by date and other dates are kept. |
-| Categories | `looma_update_entity(business_profile, categories)` (`account_id`; in `params_json`: `primary_category`, `additional_categories`). Use IDs such as `gcid:dentist` from `looma_search_reference(business_profile, category)` (`query`; `region_code` and `language_code` in `params_json`). |
-| Attributes | `looma_update_entity(business_profile, location_attributes)` (`account_id`; in `params_json`: `attributes` rows of `{name, value, set_values, unset_values, uris}`). Only the named attributes change. Take names, value types and allowed values from `looma_search_reference(business_profile, attribute)`. |
+| Reply to a review | `looma_create_entity(business_profile, review_reply)` (`account_id` for the location, `parent_id` for the review; `reply` in `settings`). Creates the owner reply or replaces the existing one. The dry run shows the reply being replaced. |
+| Description, website, phones | `looma_update_entity(business_profile, location_details)` (`account_id`; in `settings`: `description`, `website_uri`, `phone_numbers` with `primary_phone` and `additional_phones`). Only the supplied fields change. |
+| Opening hours | `looma_update_entity(business_profile, business_hours)` (`account_id`; in `settings`: `regular_hours` as `{day, open_time, close_time}` rows, `special_hours` as `{date, closed, open_time, close_time}` rows). `regular_hours` replaces the whole weekly schedule, so send every open day. `special_hours` are merged by date and other dates are kept. |
+| Categories | `looma_update_entity(business_profile, categories)` (`account_id`; in `settings`: `primary_category`, `additional_categories`). Use IDs such as `gcid:dentist` from `looma_search_reference(business_profile, category)` (`query`; `region_code` and `language_code` in `params_json`). |
+| Attributes | `looma_update_entity(business_profile, location_attributes)` (`account_id`; in `settings`: `attributes` rows of `{name, value, set_values, unset_values, uris}`). Only the named attributes change. Take names, value types and allowed values from `looma_search_reference(business_profile, attribute)`. |
 
 Rules for every change:
 

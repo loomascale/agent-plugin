@@ -10,8 +10,8 @@ changes settings, feeds and product attributes on request; Tag Manager also edit
 workspace the user names, saves versions and publishes a version the user confirms. Use
 only integrations that `looma_get_workspace` shows as connected; do not infer access from
 another Google connection. Calls are written `tool(platform, selector)` as defined in the
-[LoomaScale skill](../SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation`
-returns an operation's exact parameters.
+[LoomaScale skill](../SKILL.md#how-do-the-loomascale-tools-work); `looma_guide`
+returns a call's exact parameters.
 
 ## Choose the right account and evidence
 
@@ -38,7 +38,7 @@ status. Read `looma_list_entities(ga4, property_annotation)` before explaining a
 | --- | --- |
 | Traffic, engagement, landing pages, key events, revenue | `looma_get_insights(ga4, standard)`: `account_id`, dates, `metrics`; optional `dimensions`, and in `params_json` `dimension_filter`, `metric_filter`, `order_bys`, `comparisons`, `metric_aggregations` (totals, maximums, minimums) and `keep_empty_rows` |
 | Retention by acquisition cohort | `looma_get_insights(ga4, standard)` with `cohort_spec` in `params_json` in place of dates |
-| Which dimensions and metrics exist, or fit together | `looma_describe_operation(ga4.report_fields.describe)` for the property's field list; `looma_describe_operation(ga4.report_compatibility.describe)` before a report that mixes unusual fields |
+| Which dimensions and metrics exist, or fit together | `looma_search_reference(ga4, report_fields)` for the property's field list; `looma_search_reference(ga4, report_compatibility)` before a report that mixes unusual fields |
 | Ad cost, attributed conversions, ROAS | `looma_get_insights(ga4, conversions)`: additionally requires `conversion_spec` in `params_json`; use its restricted dimension/metric vocabulary |
 | Ordered steps and drop-off | `looma_get_insights(ga4, funnel)`: `funnel_steps` of `{name,event}` or `{name,filterExpression}` in `params_json`, with an optional `funnel_breakdown`; provide dates |
 | Activity in the last 30 minutes | `looma_get_insights(ga4, realtime)`: `account_id`, realtime `metrics`, optional realtime `dimensions`; no date range or custom metrics |
@@ -49,7 +49,7 @@ For "Which sources bring engaged visits?", call `looma_get_insights(ga4, standar
 {"platform":"ga4","report":"standard","account_id":"<listed-property>","date_preset":"last_30_days","dimensions":["sessionSourceMedium"],"metrics":["sessions","engagedSessions","engagementRate"],"params_json":"{\"order_bys\":[{\"metric\":{\"metricName\":\"sessions\"},\"desc\":true}]}","limit":25}
 ```
 
-For attribution, use names from `looma_describe_operation(ga4.conversions.report)`, such as `sourceMedium`
+For attribution, use names from `looma_guide(ga4.conversions.report)`, such as `sourceMedium`
 with `allConversionsByConversionDate` and `returnOnAdSpendByConversionDate`;
 `conversion_spec` can be `{"conversionActions":[],"attributionModel":"DATA_DRIVEN"}`
 for all conversion events. `LAST_CLICK` is the other supported model. Keep
@@ -67,7 +67,7 @@ General and conversions reports return one page: `limit` defaults to 100, caps a
 and `cursor` takes the previous `nextCursor`. Compare `returnedRows` with `rowCount` before claiming complete
 coverage. Preserve `metadata` sampling and data-loss warnings. Omit dimensions for a totals
 row; avoid summing users or rates across rows.
-Use `looma_describe_operation(ga4.custom_fields.describe)` for this property's custom API names, parameter
+Use `looma_search_reference(ga4, custom_fields)` for this property's custom API names, parameter
 names, scopes, units and calculated metrics, `looma_list_entities(ga4, audience)` for its audiences and
 `looma_list_entities(ga4, channel_group)` for how traffic is classified into channels. Before
 matching Google Ads campaigns, inspect `looma_list_entities(ga4, google_ads_link)` and use customer/campaign
@@ -90,7 +90,7 @@ inspect one web stream fully; preserve section errors and incomplete coverage.
 | --- | --- |
 | Mark, update or unmark a key event (conversion) | `looma_create_entity(ga4, key_event)`, `looma_update_entity(ga4, key_event)`, `looma_delete_entity(ga4, key_event)` |
 | Create, update or delete an event create rule | `looma_create_entity(ga4, event_rule)`, `looma_update_entity(ga4, event_rule)`, `looma_delete_entity(ga4, event_rule)` |
-| Create, update, delete or reorder event edit rules | `looma_create_entity(ga4, event_edit_rule)`, `looma_update_entity(ga4, event_edit_rule)`, `looma_delete_entity(ga4, event_edit_rule)`, `looma_run_action(ga4, reorder_event_edit_rules)` |
+| Create, update, delete or reorder event edit rules | `looma_create_entity(ga4, event_edit_rule)`, `looma_update_entity(ga4, event_edit_rule)`, `looma_delete_entity(ga4, event_edit_rule)`, `looma_update_entity(ga4, event_edit_rule_order)` |
 | Change enhanced measurement | `looma_update_entity(ga4, enhanced_measurement)` |
 | Change email or URL query-parameter redaction | `looma_update_entity(ga4, data_redaction)` |
 | Create or update a web data stream | `looma_create_entity(ga4, web_stream)`, `looma_update_entity(ga4, web_stream)` |
@@ -121,7 +121,7 @@ unless the user asks for exactly that, because the new audience starts empty and
 linked ad platforms lose the old one. Archiving a custom definition or an audience
 cannot be undone with these tools. Ask the user whether ads personalization should be
 on before creating a Google Ads link, and pass `ads_personalization_enabled`
-explicitly in `params_json`. Linking does not import key events into Google Ads as conversions; that is
+explicitly in `settings`. Linking does not import key events into Google Ads as conversions; that is
 a separate Google Ads change. An attribution change affects reports and the
 conversions GA4 exports to linked Google Ads accounts.
 
@@ -159,7 +159,7 @@ the supported 16-month history. These are organic search results.
 
 Search Console changes happen only when the user asks for them:
 
-- `looma_run_action(search_console, submit_sitemap)` submits or resubmits an existing sitemap URL (`entity_id`). Success means
+- `looma_create_entity(search_console, sitemap)` submits or resubmits an existing sitemap URL (`sitemap_url` in `settings`). Success means
   Google accepted it, not that pages were crawled or indexed; check with
   `looma_list_entities(search_console, sitemap)` later.
 - `looma_delete_entity(search_console, sitemap)` removes a submission (not the file or any page from Search).
@@ -230,12 +230,12 @@ Read before writing, and name the account explicitly when the login reaches more
    `ADMIN`; product and feed changes need `STANDARD` or `ADMIN`. A refused change names the
    role; reconnecting never helps.
 2. Account settings → `looma_update_entity(merchant_center, account)` (`account_name`, `language_code`, `time_zone`,
-   `adult_content` in `params_json`, as are the fields of every change below). Business address and customer service → `looma_update_entity(merchant_center, business_info)`
+   `adult_content` in `settings`, as are the fields of every change below). Business address and customer service → `looma_update_entity(merchant_center, business_info)`
    (address fields merge into the current address; `customer_service_phone` in E.164 form).
    The account's own verified phone is read-only through the API.
 3. Website → `looma_update_entity(merchant_center, homepage)` with `uri`: the default call is a dry run that reports the
-   current site and claim; call again with `"confirm": true` in `params_json` only after the user confirmed the
-   exact URL. Then `looma_run_action(merchant_center, claim_homepage)` (default `overwrite:false`); a verification refusal
+   current site and claim; call again with `confirm: true` only after the user confirmed the
+   exact URL. Then `looma_update_entity(merchant_center, homepage_claim)` (default `overwrite:false`); a verification refusal
    means the site must be verified for that Google login first. Pass `overwrite:true` only
    when the user explicitly asked to move the claim from their other Merchant Center account;
    that call is a dry run, and `overwrite:true` + `"confirm": true` takes the claim only after the
@@ -244,7 +244,7 @@ Read before writing, and name the account explicitly when the login reaches more
    `writable` and `fetchable`; the calls below name the source in `entity_id`. `looma_update_entity(merchant_center, data_source)` changes a fetched file's or Google
    Sheet's schedule and URL (`fetch_*` arguments) and any source's `display_name`; a fetch
    login (username/password) is set in Merchant Center, never passed here;
-   `looma_run_action(merchant_center, fetch_data_source)` is "Fetch now" for fetched sources; `looma_get_entity(merchant_center, data_source)` shows the
+   `looma_create_entity(merchant_center, data_source_fetch)` is "Fetch now" for fetched sources; `looma_get_entity(merchant_center, data_source)` shows the
    latest processed file and its row issues afterwards. Feed rules, labels, countries and
    destinations are not changed by any tool.
 5. Product attributes → `looma_get_entity(merchant_center, product)` (by `entity_id` `contentLanguage~feedLabel~offerId`
@@ -256,7 +256,7 @@ Read before writing, and name the account explicitly when the login reaches more
    supplemental path: `looma_create_entity(merchant_center, data_source)` (`kind: supplemental`), the user links it to
    the primary source in Merchant Center, then `looma_create_entity(merchant_center, product_input)` with that source as `parent_id`, the same
    `offer_id`, `content_language` and `feed_label` and only the overriding attributes.
-   Both product writes are dry runs unless `"confirm": true` is in `params_json`: the first call returns current →
+   Both product writes are dry runs unless `confirm: true` is set: the first call returns current →
    proposed values and changes nothing. Show them to the user (price and availability go live
    in Shopping ads once processed) and repeat the call with `"confirm": true` only after the
    user approves those exact values.
@@ -312,18 +312,17 @@ role ("role denied") is Google judging the login's container permission, fixed u
 Admin > User management in Tag Manager, not by reconnecting.
 
 Every edit needs the existing workspace the user chose, as `parent_id` (as `entity_id` on
-`sync_workspace` and `enable_built_in_variables`); other fields go in `params_json`. Call
+`looma_update_entity(tag_manager, workspace_sync)`); other fields go in `settings`. Call
 `looma_list_entities(tag_manager, workspace)`, ask which one, and never pick one yourself; `looma_create_entity(tag_manager, workspace)`
 only when the user asks for a new one by name (a free container holds three). When
 `looma_run_diagnostic(tag_manager, workspace_status)` or `looma_create_entity(tag_manager, version)` says the workspace is behind the live
-version or has merge conflicts, run `looma_run_action(tag_manager, sync_workspace)` (Tag Manager's Update: merges the
+version or has merge conflicts, run `looma_update_entity(tag_manager, workspace_sync)` (Tag Manager's Update: merges the
 latest version in, keeps the draft's edits). Conflicts it reports — the same entity changed
 on both sides, with the differing fields named — are resolved only by the user in Tag
 Manager; never suggest keeping the workspace copy blindly, that overwrites what someone
 else published. A draft goes live in two separate steps, each on the user's word: `looma_create_entity(tag_manager, version)` saves the
 workspace as a named version (nothing live yet; say so, give the `workspaceUrl` or
-version link, recommend Preview), then `looma_run_action(tag_manager, publish_version)` with the version id as `entity_id` and `"confirm": false`
-in `params_json` shows what would replace the live version, and only after the user explicitly
+version link, recommend Preview), then `looma_update_entity(tag_manager, live_version)` with the version id as `entity_id` and `confirm: false` shows what would replace the live version, and only after the user explicitly
 confirms that version id do you call it with `"confirm": true`. Never publish without that confirmation,
 never publish "the latest" without naming the id, and report the `liveVersionIdAfter`
 and `verified` fields from the answer, not the call's success. Keep the previous live
@@ -332,7 +331,7 @@ id in the conversation: a rollback is publishing it again.
 Triggers on clicks, forms, scrolling or video need Google's built-in variables enabled
 (`{{Click URL}}`, `{{Form ID}}`, …): check `builtInVariables` in
 `looma_list_entities(tag_manager, trigger/variable)` and enable missing ones with
-`looma_run_action(tag_manager, enable_built_in_variables)` before creating the trigger.
+`looma_create_entity(tag_manager, built_in_variable)` before creating the trigger.
 
 Typical sequence for a missing Google Ads conversion: `looma_list_entities(google_ads, conversion_action)`
 for the conversion id and label, `looma_create_entity(tag_manager, trigger)` for the thank-you page

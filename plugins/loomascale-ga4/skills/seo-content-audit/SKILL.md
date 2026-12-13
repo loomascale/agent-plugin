@@ -6,7 +6,7 @@ description: Audit organic search and content performance with LoomaScale using 
 # SEO and content audit
 
 Sort the site's pages into what to update now, refresh, expand or leave, with the
-evidence. Read-only. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters. If Search Console is
+evidence. Read-only. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_guide` returns a call's exact parameters. If Search Console is
 not connected in `looma_get_workspace`, say so and stop; GA4 is optional.
 
 Defaults are in [thresholds.md](references/thresholds.md).

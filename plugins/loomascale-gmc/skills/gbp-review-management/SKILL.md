@@ -19,7 +19,7 @@ arguments, paging and the change rules.
   text and getting the user's approval for that text.
 - There is no automatic reply and no standing approval. "Reply to all of them" is
   a request to draft; each reply still needs its text approved before publishing.
-- `looma_run_action(business_profile, reply_to_review)` replaces an existing owner reply. Say so before replacing one.
+- `looma_create_entity(business_profile, review_reply)` replaces an existing owner reply. Say so before replacing one.
 
 ## 1. Read the reviews
 
@@ -61,10 +61,10 @@ and what to edit.
 
 For each reply the user approved:
 
-1. Call `looma_run_action(business_profile, reply_to_review)` with `account_id` (the location), `entity_id` (the review),
-   `reply` in `params_json` and `dry_run: true`. The dry run returns the current reply and the proposed one.
+1. Call `looma_create_entity(business_profile, review_reply)` with `account_id` (the location), `parent_id` (the review),
+   `reply` in `settings` and `dry_run: true`. The dry run returns the current reply and the proposed one.
 2. If the dry-run text is exactly what the user approved, call again without
-   `dry_run` and with `"confirm": true` in `params_json`. If the user edits the text, run a new dry run first.
+   `dry_run` and with `confirm: true`. If the user edits the text, run a new dry run first.
 3. Report each reply as published only after the tool reports success. Report a
    refusal as returned; writes are refused on suspended or disabled locations.
 

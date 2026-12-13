@@ -51,7 +51,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-tiktok",
   "skills": "./skills/",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "extensions": {
     "com.openai": {
       "review": {

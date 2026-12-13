@@ -22,7 +22,7 @@ as the United States say that TikTok is not covered instead of searching it. Res
 listing ads; advertiser lookup can proceed while that choice is pending. For ad
 listings, use ALL only when the user explicitly requests worldwide research.
 
-Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_guide` returns a call's exact parameters.
 Returned coverage and permissions take precedence over these examples. Do not invent
 unavailable operations or arguments. Public ad-library searches need LoomaScale sign-in,
 but not the user's Google Ads, Meta Ads or TikTok Ads connection, and take no `account_id`.

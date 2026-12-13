@@ -21,7 +21,7 @@ AR identifier or a Transparency Center advertiser URL, not a Google Ads customer
 
 Call `looma_search_ad_library(google_ads, ads)` with `query` or `advertiser_id`, and `country`. Optional
 filters are `since`, `until` and `limit`, plus `platform` and `ad_format` in `params_json`.
-Read their enums from `looma_describe_operation`. The default is 25 records over the last 30 complete UTC days;
+Read their enums from `looma_guide`. The default is 25 records over the last 30 complete UTC days;
 honor explicit dates. Report the dates returned in `effectiveQuery`.
 
 The listing returns creative IDs, advertiser attribution, formats, observed dates

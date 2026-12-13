@@ -40,7 +40,7 @@ advertisers and rows carry a name but no id. It cannot search inside one adverti
 ads, and the two arguments cannot be combined.
 
 Optional arguments are `since`, `until` and `limit` (default 12, maximum 48), plus `sort`
-in `params_json`; `looma_describe_operation` lists its values. The window selects on the last day an ad
+in `params_json`; `looma_guide` lists its values. The window selects on the last day an ad
 was shown and defaults to the past year. A recent last-shown day does not prove an ad
 runs now. `AUDIENCE_LARGEST` orders by TikTok's estimate of unique users who saw the
 ad, which is a size, not a result.

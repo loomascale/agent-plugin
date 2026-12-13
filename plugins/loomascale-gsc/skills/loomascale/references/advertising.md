@@ -8,7 +8,7 @@ and pass it as `account_id`. For public competitor ads, follow
 advertiser/Page IDs and does not require access to the competitor's ad account.
 Calls are written `tool(platform, selector)` as defined in the
 [LoomaScale skill](../SKILL.md#how-do-the-loomascale-tools-work);
-`looma_describe_operation` returns an operation's exact parameters and limits.
+`looma_guide` returns a call's exact parameters and limits.
 
 ## How should paid performance be reviewed?
 
@@ -171,7 +171,7 @@ see the TikTok paragraph under budgets and targeting for the limits.
 Google: use `looma_create_entity(google_ads, search_campaign)` for Search,
 `looma_create_entity(google_ads, shopping_campaign)` for Standard Shopping or
 `looma_create_entity(google_ads, pmax_campaign)` for Performance Max.
-Check `looma_find_operations` rather than assuming every campaign type is supported.
+Check `looma_guide` rather than assuming every campaign type is supported.
 Resolve intended locations with `looma_search_reference(google_ads, location)` and include the intended
 language settings where supported. Omitting location targeting defaults to
 worldwide; Search also defaults to all languages. Removing the final criterion
@@ -228,12 +228,12 @@ Preserve unrelated targeting and note that a change can restart learning.
 
 ### Boost a post, run an experiment or remove an object
 
-- `looma_run_action(meta_ads, boost_instagram_post)`: preview with `dry_run:true`, inspect the
+- `looma_create_entity(meta_ads, instagram_boost)`: preview with `dry_run:true`, inspect the
   resolved post/identity/ad set, then repeat with `"confirmed": true` in
-  `params_json` within the authorized scope. Creation returns a paused ad; activation remains separate.
+  `settings` within the authorized scope. Creation returns a paused ad; activation remains separate.
 - `looma_create_entity(meta_ads, ab_test)` and `looma_create_entity(meta_ads, lift_study)` can alter live audience
   allocation immediately. Do not apply the paused-campaign assumption to
-  experiments. `looma_run_action(meta_ads, end_ab_test)` retains results; `looma_run_action(meta_ads, cancel_ab_test)` deletes
+  experiments. `looma_update_entity(meta_ads, ab_test_end)` retains results; `looma_delete_entity(meta_ads, ab_test)` deletes
   the study and its results, after a `dry_run:true` preview and the user's approval (`"confirmed": true` in `params_json`). Use the action the user requested.
 - Prefer a reversible pause when the task is to stop serving. If deletion was
   requested, inspect current objects and the operation's prerequisites. Removals

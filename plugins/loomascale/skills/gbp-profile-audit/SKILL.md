@@ -65,6 +65,6 @@ End with up to three changes worth making first.
 
 Do not change anything during the audit. When the user picks a change, follow the
 dry run and approval rule in the reference: run the write with `dry_run: true`,
-show current and proposed values, and apply with `"confirm": true` in `params_json`
+show current and proposed values, and apply with `confirm: true`
 only after the user approved that exact change. When the writes are not exposed or the plan is
 read-only, give the exact value to enter in Google Business Profile.

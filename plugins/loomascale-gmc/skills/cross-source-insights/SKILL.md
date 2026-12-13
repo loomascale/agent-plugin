@@ -10,7 +10,7 @@ business outcomes, organic visibility, local visibility, product eligibility and
 Answer the user's question with evidence, likely drivers and practical next steps.
 The user's instructions take precedence
 over this skill's workflow defaults; live tool schemas and server permissions
-determine supported operations. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+determine supported operations. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_guide` returns a call's exact parameters.
 
 For public competitor creatives, offers and messaging, use
 [competitor-ad-research](../competitor-ad-research/SKILL.md). Keep public observations
@@ -68,12 +68,12 @@ If Business Profile is not connected in `looma_get_workspace`, answer from the o
 - Prefer typed tools: `looma_get_insights(google_ads, performance)`, `looma_get_insights(google_ads, search_terms)`,
   `looma_list_entities(google_ads, ad)`, `looma_get_insights(meta_ads, performance)`, `looma_list_entities(meta_ads, ad)`, `looma_get_insights(tiktok_ads, performance)`,
   `looma_get_insights(tiktok_ads, creative)`, `looma_get_insights(linkedin_ads, performance)`,
-  `looma_get_insights(linkedin_ads, demographics)` and `looma_get_insights(reddit_ads, performance)`, as relevant. Use `looma_describe_operation`
+  `looma_get_insights(linkedin_ads, demographics)` and `looma_get_insights(reddit_ads, performance)`, as relevant. Use `looma_guide`
   for each report's available breakdowns.
 - For GA4, use `looma_get_insights(ga4, standard)` for traffic, engagement and site outcomes;
   `looma_get_insights(ga4, funnel)` for ordered steps; `looma_get_insights(ga4, conversions)` for its
   supported attribution/ROAS metrics and dimensions. Its parameters differ from
-  ordinary reports. Use `looma_describe_operation(ga4.custom_fields.describe)` for property-specific
+  ordinary reports. Use `looma_search_reference(ga4, custom_fields)` for property-specific
   fields. Do not invent GA4 reports or field names.
 
 ## Ground every custom Google Ads query
@@ -84,16 +84,16 @@ complete this preflight; never send a speculative query to discover the schema:
 1. `looma_run_query(google_ads)` takes `query` (one GAQL SELECT string) and
    `account_id`. Do not pass SQL-style `fields`, `resource`, `filters`,
    `date_range` or `gaql` arguments to this tool.
-2. Call `looma_describe_operation(google_ads.query_fields.describe)` for the intended `FROM` resource before
+2. Call `looma_search_reference(google_ads, query_fields)` for the intended `FROM` resource before
    constructing the query. It takes `resource` in `params_json` and optional
-   top-level `contains` and `limit`; it needs no `account_id`. Use `"resource": "metrics"` and
+   `query` (text a field name contains) and `limit`; it needs no `account_id`. Use `"resource": "metrics"` and
    `"resource": "segments"` to look up those field families separately. Look up
    attributed fields under their own resource too, such as `campaign` fields
    used in a view query. Reuse metadata already returned in this conversation
    only when it covers the same resource and every field about to be used.
 3. Verify every SELECT, WHERE and ORDER BY field against returned names,
    `selectable`, `filterable`, `sortable`, data types and `enumValues`. A truncated
-   metadata response is incomplete: narrow `contains` to the missing field.
+   metadata response is incomplete: narrow `query` to the missing field.
    Metadata confirms field definitions, **not** compatibility of every field
    combination or whether every resource accepts date segments. If compatibility
    is uncertain, consult the current Google Ads field documentation when available

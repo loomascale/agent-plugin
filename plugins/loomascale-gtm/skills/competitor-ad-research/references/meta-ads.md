@@ -26,7 +26,7 @@ paid for the ad, or a keyword the advertiser targeted.
 
 Optional filters are `since`, `until` (delivery dates) and `limit`, plus `active_status`,
 `publisher_platforms` and `media_type` in `params_json`; use the enums from
-`looma_describe_operation`. The default is
+`looma_guide`. The default is
 15 records, maximum 50, with `active_status: ACTIVE` and no date window. Include
 old ads that remain active. For a past period, request `active_status: ALL` and
 explicit inclusive delivery bounds; these are delivery dates, not launch dates.

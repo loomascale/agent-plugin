@@ -6,7 +6,7 @@ description: Audit the path from ad click to conversion with LoomaScale across G
 # Conversion tracking audit
 
 Check that what the ad platforms count is what the business got. Read-only until
-the user approves a specific fix. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+the user approves a specific fix. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_guide` returns a call's exact parameters.
 Skip a source that `looma_get_workspace` does not show as connected. A missing source is reported
 as not checked; the audit continues with what is connected.
 
@@ -80,5 +80,5 @@ measurement reference: Google Ads conversion settings
 (`looma_update_entity(google_ads, conversion_action)`, `looma_update_entity(google_ads, campaign_conversion_goals)`), GA4
 key events and event rules after a dry run, and Tag Manager changes drafted in a
 workspace the user names and published only when the user confirms the version
-(`looma_run_action(tag_manager, publish_version)` with `"confirm": true` in `params_json`). Pixels and site code are fixed
+(`looma_update_entity(tag_manager, live_version)` with `confirm: true`). Pixels and site code are fixed
 outside LoomaScale: give the web team the exact change.

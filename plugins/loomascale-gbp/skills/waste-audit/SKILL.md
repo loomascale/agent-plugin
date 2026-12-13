@@ -6,7 +6,7 @@ description: Find wasted ad spend in connected Google Ads, Meta Ads, TikTok Ads,
 # Wasted ad spend audit
 
 Find the spend that bought nothing, rank it by money at risk and say exactly what
-to block or pause. The audit is read-only. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+to block or pause. The audit is read-only. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_guide` returns a call's exact parameters.
 Skip a platform that `looma_get_workspace` does not show as connected.
 
 Defaults and sample minimums are in [thresholds.md](references/thresholds.md). The

@@ -6,7 +6,7 @@ description: Run a recurring check of connected Google Ads, Meta Ads, TikTok Ads
 # Scheduled ad account checks
 
 Run the same checks on a schedule and stay quiet unless something needs a person.
-The check never changes an account. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+The check never changes an account. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_guide` returns a call's exact parameters.
 Skip a platform that `looma_get_workspace` does not show as connected.
 
 Alert levels are in [thresholds.md](references/thresholds.md). The user's levels

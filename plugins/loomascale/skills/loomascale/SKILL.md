@@ -12,23 +12,23 @@ support campaign changes; TikTok Ads supports reporting plus pausing or enabling
 budget, bid, targeting, schedule and rename changes on existing objects, and creating paused
 Smart+ website campaigns (it deletes nothing); LinkedIn Ads and Reddit Ads provide read-only reporting and diagnosis.
 Search Console reports and, when the user asks, submits or removes a sitemap
-(`looma_run_action(search_console, submit_sitemap)`, `looma_delete_entity(search_console, sitemap)`) and adds or removes a property
+(`looma_create_entity(search_console, sitemap)`, `looma_delete_entity(search_console, sitemap)`) and adds or removes a property
 (`looma_create_entity(search_console, property)`, `looma_delete_entity(search_console, property)` with `"confirm": true` in `params_json` after the user
 confirms); it cannot request indexing. GA4 reports and, after a dry run and the user's approval,
 changes key events, event rules, enhanced measurement, data redaction and web streams.
 Merchant Center reports and, when the user asks, changes
 account settings, business information, the website, feed settings and product
 attributes (`looma_update_entity(merchant_center, ...)`, `looma_create_entity(merchant_center, data_source)`, `looma_create_entity(merchant_center, product_input)`,
-`looma_run_action(merchant_center, fetch_data_source)`, `looma_run_action(merchant_center, claim_homepage)`); it never deletes products, feeds or
+`looma_create_entity(merchant_center, data_source_fetch)`, `looma_update_entity(merchant_center, homepage_claim)`); it never deletes products, feeds or
 policies. Tag Manager accepts draft changes to
 tags, triggers, variables and built-in variables in a workspace the user names,
 saves a workspace as a container version, and publishes only the version the user
-names after they confirm it in chat (`looma_run_action(tag_manager, publish_version)` with `"confirm": true` in `params_json`).
+names after they confirm it in chat (`looma_update_entity(tag_manager, live_version)` with `confirm: true`).
 Google Business Profile reports local visibility, search keywords and reviews. After a dry run and
 the user's approval of the exact change it replies to a review or updates the
-description, website, phones, hours, categories and attributes (`looma_run_action(business_profile, reply_to_review)`,
+description, website, phones, hours, categories and attributes (`looma_create_entity(business_profile, review_reply)`,
 `looma_update_entity(business_profile, location_details)`, `looma_update_entity(business_profile, business_hours)`, `looma_update_entity(business_profile, categories)`,
-`looma_update_entity(business_profile, location_attributes)` with `"confirm": true` in `params_json`); it never replies automatically
+`looma_update_entity(business_profile, location_attributes)` with `confirm: true`); it never replies automatically
 and never deletes a review or a location.
 
 ## Start with the user's task
@@ -61,7 +61,7 @@ does not require the user's Google Ads, Meta Ads or TikTok Ads connection.
 
 ## How do the LoomaScale tools work?
 
-LoomaScale serves 20 tools named `looma_*`. The platform and the object are
+LoomaScale serves a small set of tools named `looma_*`. The platform and the object are
 arguments, so one tool covers every integration. A client may add a namespace
 prefix to the names.
 
@@ -77,26 +77,27 @@ values the call accepts, one per call (`looma_set_status(meta_ads, campaign/adse
 | `looma_get_insights` | `report` (default `performance`) |
 | `looma_run_diagnostic` | `check` |
 | `looma_research_keywords`, `looma_search_ad_library` | `mode` |
-| `looma_search_reference`, `looma_upload_data` | `kind` |
-| `looma_run_action` | `action` |
+| `looma_search_reference` (reference values, and the fields a report or query accepts), `looma_upload_data` | `kind` |
 | `looma_list_accounts`, `looma_run_query` | none: `platform` only |
-| `looma_describe_operation` | `operation_id`, written in full |
+| `looma_guide` | `topic`, written in full; none to list a platform |
 
 1. `looma_get_workspace` shows the plan and which platforms are connected;
    `looma_list_accounts(platform)` lists the accounts of one platform.
 2. Every call names its account with `account_id`. It may be left out only when
    the platform reaches exactly one account.
-3. Before the first use of an operation, `looma_find_operations` (by `platform`,
-   optionally `tool` or `query`) lists what a platform supports, and
-   `looma_describe_operation` returns one operation's parameters, limits and an
-   example. An operation id is `platform.selector.verb`, such as
-   `google_ads.search_terms.report`.
+3. Before the first use of a call, `looma_guide` with `platform` (optionally
+   `tool` or `query`) lists what a platform supports, and `looma_guide` with a
+   `topic` from that list returns its parameters, limits and an example. A topic
+   is `platform.selector.verb`, such as `google_ads.search_terms.report`.
 4. Dates are `date_preset` or `since` and `until` on every platform. Paging is
    `limit` and `cursor`; a response's `nextCursor` asks for the next page.
-5. Arguments that belong to one operation only go in `params_json`, a JSON
-   object sent as a string. This includes the confirmation flag (`"confirm": true`
-   or `"confirmed": true`, as `looma_describe_operation` names it) on the
-   operations that apply only after confirmation.
+5. Arguments that belong to one call only go in `params_json`, a JSON object
+   sent as a string. `looma_create_entity` and `looma_update_entity` take them in
+   `settings`, a JSON object, and take common fields (`name`, `description`,
+   bids, URLs, dates, `confirm`) as arguments of their own. A write that applies
+   only after confirmation takes `confirm: true` on those two tools; elsewhere the
+   flag (`"confirm": true` or `"confirmed": true`, as `looma_guide` names it) goes
+   in `params_json`.
 6. Every write takes `dry_run: true`. Preview first, show the user the preview,
    then repeat the call without it once they approve. A preview marked
    `preview_level: "validated"` checked the parameters only; `"simulated"` also
@@ -121,10 +122,10 @@ client does not expose.
 | LinkedIn Ads: B2B campaign results, leads and professional demographics | `looma_list_accounts(linkedin_ads)` | `looma_get_insights(linkedin_ads, performance)`, `looma_list_entities(linkedin_ads, campaign)`, `looma_get_insights(linkedin_ads, demographics)` |
 | Reddit Ads: campaign, ad group and ad results, subreddit, keyword and interest breakdowns, ad copy and rejections, pixel activity (read-only) | `looma_list_accounts(reddit_ads)` | `looma_get_insights(reddit_ads, performance)`, `looma_list_entities(reddit_ads, campaign)`, `looma_list_entities(reddit_ads, ad_group)`, `looma_list_entities(reddit_ads, ad)`, `looma_list_entities(reddit_ads, pixel)`, `looma_get_insights(reddit_ads, pixel_events)` |
 | Google Analytics 4 (GA4): traffic, business events, revenue, funnels and tracking settings | `looma_list_accounts(ga4)` | `looma_get_entity(ga4, property)`, then the appropriate report; `looma_get_entity(ga4, tracking_configuration)` before requested changes, then the relevant configuration tool with `dry_run:true` |
-| Google Search Console (GSC): organic queries, pages, search visibility and indexing | `looma_list_accounts(search_console)` | `looma_get_insights(search_console, period_comparison)`, `looma_get_insights(search_console, search_analytics)`, opportunity tools or `looma_run_diagnostic(search_console, url_inspection)`; changes with `looma_run_action(search_console, submit_sitemap)`, `looma_delete_entity(search_console, sitemap)`, `looma_create_entity(search_console, property)`, `looma_delete_entity(search_console, property)` (dry run, then `"confirm": true` in `params_json`) |
-| Google Merchant Center (GMC): product eligibility, account issues, shopping performance, account and feed settings | `looma_list_accounts(merchant_center)` | `looma_run_diagnostic(merchant_center, account_health)`, then `looma_run_query(merchant_center)`; settings with `looma_get_entity(merchant_center, account_settings)`, feeds with `looma_list_entities(merchant_center, data_source)` / `looma_get_entity(merchant_center, data_source)`, one product with `looma_get_entity(merchant_center, product)`, commercial settings with `looma_get_entity(merchant_center, shipping_settings)` / `looma_list_entities(merchant_center, return_policy)`; changes with `looma_update_entity(merchant_center, account)`, `looma_update_entity(merchant_center, business_info)`, `looma_update_entity(merchant_center, homepage)` (dry run, then `"confirm": true` in `params_json`), `looma_run_action(merchant_center, claim_homepage)`, `looma_update_entity(merchant_center, data_source)`, `looma_run_action(merchant_center, fetch_data_source)`, `looma_create_entity(merchant_center, data_source)`, `looma_update_entity(merchant_center, autofeed_settings)`, `looma_update_entity(merchant_center, product_input)`, `looma_create_entity(merchant_center, product_input)` |
-| Google Tag Manager (GTM): published tracking configuration, pending changes, draft fixes, versions and publishing | `looma_list_accounts(tag_manager)` | `looma_get_entity(tag_manager, container)`, `looma_run_diagnostic(tag_manager, tracking_audit)`, `looma_list_entities(tag_manager, workspace)`, `looma_run_diagnostic(tag_manager, workspace_status)`; draft fixes with `looma_create_entity(tag_manager, tag)`, `looma_update_entity(tag_manager, tag)`, `looma_create_entity(tag_manager, trigger)`, `looma_update_entity(tag_manager, trigger)`, `looma_create_entity(tag_manager, variable)`, `looma_update_entity(tag_manager, variable)`, `looma_run_action(tag_manager, enable_built_in_variables)`, `looma_delete_entity(tag_manager, tag/trigger/variable)` (an unreferenced tag, trigger or variable), `looma_create_entity(tag_manager, workspace)`; release with `looma_run_action(tag_manager, sync_workspace)` (when behind live), `looma_create_entity(tag_manager, version)`, then `looma_run_action(tag_manager, publish_version)` after the user confirms |
-| Google Business Profile (GBP): local visibility on Search and Maps, customer actions, search keywords, reviews and business listing details | `looma_list_entities(business_profile, location)` (`looma_list_accounts(business_profile)` first for several accounts) | `looma_get_insights(business_profile, performance)`, `looma_get_entity(business_profile, location)`, `looma_list_entities(business_profile, review)`, `looma_get_insights(business_profile, search_keywords)`; listing options with `looma_search_reference(business_profile, category)`, `looma_search_reference(business_profile, attribute)`, `looma_get_entity(business_profile, location_attributes)`; changes with `looma_run_action(business_profile, reply_to_review)`, `looma_update_entity(business_profile, location_details)`, `looma_update_entity(business_profile, business_hours)`, `looma_update_entity(business_profile, categories)`, `looma_update_entity(business_profile, location_attributes)` (dry run, then `"confirm": true` in `params_json` after the user approves the exact change) |
+| Google Search Console (GSC): organic queries, pages, search visibility and indexing | `looma_list_accounts(search_console)` | `looma_get_insights(search_console, period_comparison)`, `looma_get_insights(search_console, search_analytics)`, opportunity tools or `looma_run_diagnostic(search_console, url_inspection)`; changes with `looma_create_entity(search_console, sitemap)`, `looma_delete_entity(search_console, sitemap)`, `looma_create_entity(search_console, property)`, `looma_delete_entity(search_console, property)` (dry run, then `"confirm": true` in `params_json`) |
+| Google Merchant Center (GMC): product eligibility, account issues, shopping performance, account and feed settings | `looma_list_accounts(merchant_center)` | `looma_run_diagnostic(merchant_center, account_health)`, then `looma_run_query(merchant_center)`; settings with `looma_get_entity(merchant_center, account_settings)`, feeds with `looma_list_entities(merchant_center, data_source)` / `looma_get_entity(merchant_center, data_source)`, one product with `looma_get_entity(merchant_center, product)`, commercial settings with `looma_get_entity(merchant_center, shipping_settings)` / `looma_list_entities(merchant_center, return_policy)`; changes with `looma_update_entity(merchant_center, account)`, `looma_update_entity(merchant_center, business_info)`, `looma_update_entity(merchant_center, homepage)` (dry run, then `confirm: true`), `looma_update_entity(merchant_center, homepage_claim)`, `looma_update_entity(merchant_center, data_source)`, `looma_create_entity(merchant_center, data_source_fetch)`, `looma_create_entity(merchant_center, data_source)`, `looma_update_entity(merchant_center, autofeed_settings)`, `looma_update_entity(merchant_center, product_input)`, `looma_create_entity(merchant_center, product_input)` |
+| Google Tag Manager (GTM): published tracking configuration, pending changes, draft fixes, versions and publishing | `looma_list_accounts(tag_manager)` | `looma_get_entity(tag_manager, container)`, `looma_run_diagnostic(tag_manager, tracking_audit)`, `looma_list_entities(tag_manager, workspace)`, `looma_run_diagnostic(tag_manager, workspace_status)`; draft fixes with `looma_create_entity(tag_manager, tag)`, `looma_update_entity(tag_manager, tag)`, `looma_create_entity(tag_manager, trigger)`, `looma_update_entity(tag_manager, trigger)`, `looma_create_entity(tag_manager, variable)`, `looma_update_entity(tag_manager, variable)`, `looma_create_entity(tag_manager, built_in_variable)`, `looma_delete_entity(tag_manager, tag/trigger/variable)` (an unreferenced tag, trigger or variable), `looma_create_entity(tag_manager, workspace)`; release with `looma_update_entity(tag_manager, workspace_sync)` (when behind live), `looma_create_entity(tag_manager, version)`, then `looma_update_entity(tag_manager, live_version)` after the user confirms |
+| Google Business Profile (GBP): local visibility on Search and Maps, customer actions, search keywords, reviews and business listing details | `looma_list_entities(business_profile, location)` (`looma_list_accounts(business_profile)` first for several accounts) | `looma_get_insights(business_profile, performance)`, `looma_get_entity(business_profile, location)`, `looma_list_entities(business_profile, review)`, `looma_get_insights(business_profile, search_keywords)`; listing options with `looma_search_reference(business_profile, category)`, `looma_search_reference(business_profile, attribute)`, `looma_get_entity(business_profile, location_attributes)`; changes with `looma_create_entity(business_profile, review_reply)`, `looma_update_entity(business_profile, location_details)`, `looma_update_entity(business_profile, business_hours)`, `looma_update_entity(business_profile, categories)`, `looma_update_entity(business_profile, location_attributes)` (dry run, then `confirm: true` after the user approves the exact change) |
 
 Read only the guide needed for the task:
 
@@ -227,7 +228,7 @@ assume a daily budget cap guarantees total spend across campaigns.
     counted account spend nothing.
 - Permission or budget-cap refusal: explain the exact blocker; do not switch
   accounts, raise caps or shrink the requested action to evade it.
-- Invalid read: use the error, its valid values and `looma_describe_operation` to make one evidenced correction, then
+- Invalid read: use the error, its valid values and `looma_guide` to make one evidenced correction, then
   report the remaining limitation. For GAQL follow the stricter metadata preflight.
 - Timed-out or partially failed write: reconcile current objects and returned IDs
   before retrying. Repeating a create can duplicate campaigns, ads or experiments.

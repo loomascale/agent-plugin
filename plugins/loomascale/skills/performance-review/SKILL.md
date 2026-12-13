@@ -6,7 +6,7 @@ description: Review paid campaign performance in connected Google Ads, Meta Ads,
 # Campaign performance review
 
 Say what changed, why it probably changed and what to do about it. Read-only.
-Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_guide` returns a call's exact parameters.
 Skip a platform that `looma_get_workspace` does not show as connected.
 
 Flag levels and sample minimums are in [thresholds.md](references/thresholds.md).

@@ -174,7 +174,7 @@ analysis changes nothing in GTM; draft fixes and publishing follow the
   report paid-traffic drop-off and campaign cost separately.
 - "Show Google Ads impression share lost to rank by device." Use a single-source
   analysis. Ground the resource, metrics and segment fields with
-  `looma_describe_operation(google_ads.query_fields.describe)` before deciding whether that combination is
+  `looma_search_reference(google_ads, query_fields)` before deciding whether that combination is
   supported by `looma_run_query(google_ads)`; do not pull GA4 just to add another source.
 - "Organic clicks fell, but leads did not. Which pages matter?" Align finalized
   GSC page changes with GA4 organic landing-page outcomes and disclose unmatched URLs.

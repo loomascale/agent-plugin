@@ -7,7 +7,7 @@ description: Check ad budget pacing and plan reallocation across connected Googl
 
 Say whether spend is on track, what month end will look like and where budget
 would work harder. Read-only until the user approves a specific budget change.
-Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_guide` returns a call's exact parameters.
 Skip a platform that `looma_get_workspace` does not show as connected.
 
 Defaults are in [thresholds.md](references/thresholds.md). The user's budget and

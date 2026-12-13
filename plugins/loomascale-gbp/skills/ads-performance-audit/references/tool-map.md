@@ -1,6 +1,6 @@
 # LoomaScale read-only tool map
 
-Verified against the LoomaScale MCP operation catalog on 2026-12-12. Treat these as *capability examples*, not dependencies: skip a platform that `looma_get_workspace` does not show as connected, without inventing results. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_describe_operation` returns an operation's exact parameters.
+Verified against the LoomaScale MCP operation catalog on 2026-12-12. Treat these as *capability examples*, not dependencies: skip a platform that `looma_get_workspace` does not show as connected, without inventing results. Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill](../../loomascale/SKILL.md#how-do-the-loomascale-tools-work); `looma_guide` returns a call's exact parameters.
 
 ## Discovery / reporting scope
 
@@ -24,7 +24,7 @@ Pass the explicit account or property ID as `account_id` on data reads. Filter o
 | Reddit Ads | `looma_get_insights(reddit_ads, performance)`, `looma_list_entities(reddit_ads, campaign)`, `looma_list_entities(reddit_ads, ad_group)` | Campaign/ad group/ad; community, keyword, interest, geography, placement and day/hour breakdowns; cursor pages |
 | GA4 | `looma_get_insights(ga4, standard)`, `looma_get_insights(ga4, conversions)`, `looma_get_insights(ga4, funnel)` | Date-range comparisons, traffic/event/funnel breakdowns |
 
-For Google Ads custom reporting, use `looma_run_query(google_ads)` (GAQL); inspect fields with `looma_describe_operation(google_ads.query_fields.describe)` when uncertain. Prefer typed tools. `looma_get_insights(google_ads, account_comparison)` and `looma_get_insights(meta_ads, account_comparison)` cover **up to 25 accounts per call** and flag truncation/skips; they do not prove that all reachable accounts were read.
+For Google Ads custom reporting, use `looma_run_query(google_ads)` (GAQL); inspect fields with `looma_search_reference(google_ads, query_fields)` when uncertain. Prefer typed tools. `looma_get_insights(google_ads, account_comparison)` and `looma_get_insights(meta_ads, account_comparison)` cover **up to 25 accounts per call** and flag truncation/skips; they do not prove that all reachable accounts were read.
 
 ## Investigation / evidence
 
