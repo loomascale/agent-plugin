@@ -84,7 +84,7 @@ complete this preflight; never send a speculative query to discover the schema:
 1. `looma_run_query(google_ads)` takes `query` (one GAQL SELECT string) and
    `account_id`. Do not pass SQL-style `fields`, `resource`, `filters`,
    `date_range` or `gaql` arguments to this tool.
-2. Call `looma_search_reference(google_ads, query_fields)` for the intended `FROM` resource before
+2. Call `looma_search_reference(google_ads, query_fields)` with the intended `FROM` resource as `parent` before
    constructing the query. It takes `resource` in `params_json` and optional
    `query` (text a field name contains) and `limit`; it needs no `account_id`. Use `"resource": "metrics"` and
    `"resource": "segments"` to look up those field families separately. Look up

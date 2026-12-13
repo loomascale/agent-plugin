@@ -111,8 +111,14 @@ user makes in Reddit Ads Manager.
 - Every platform takes `date_preset` or `since`/`until`. Google Ads reports
   follow the account time zone.
 - Meta `time_increment` is a string such as `"1"`, `"7"`, `"monthly"` or
-  `"all_days"`. Pair `platform_position` with `publisher_platform` in
-  `dimensions` for placement analysis. Inspect action types/windows
+  `"all_days"`. For placement analysis use
+  `looma_get_insights(meta_ads, placement)`; `looma_get_insights(meta_ads, geo)` splits by country and
+  `looma_get_insights(meta_ads, demographics)` by age and gender. Meta reports return a fixed
+  metric set, so leave `metrics` out. Ad sets come with their campaigns from
+  `looma_list_entities(meta_ads, adset)`, and Google Ads ad groups the same way from
+  `looma_list_entities(google_ads, ad_group)`. A Meta pixel is a dataset:
+  `looma_list_entities(meta_ads, dataset)`; `looma_get_entity(meta_ads, creative)` returns one creative
+  and the ads that use it. Inspect action types/windows
   before labeling a count as purchases or leads.
 - TikTok dates are days in the ad account's time zone (default the last 30
   days). `time_increment` DAY spans at most 30 days, WEEK 180,
