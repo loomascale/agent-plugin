@@ -3,7 +3,8 @@
 `loomascale-reddit` is a Reddit Ads MCP plugin for Cursor, Claude Code, Codex and Grok
 Build. It connects to your Reddit ad accounts through LoomaScale to find wasted spend,
 see which subreddits and keywords bring conversions, review ad copy and rejections, and
-check that your Reddit Pixel receives events. Reddit Ads access is read-only.
+check that your Reddit Pixel receives events. With your approval it also pauses or resumes
+campaigns, ad groups and ads and changes budgets, bids, targeting and schedules.
 It also includes the Google Ads, Meta Ads, TikTok Ads and LinkedIn Ads tools and the
 Google sources, with Reddit Ads offered first when you connect.
 
@@ -19,7 +20,7 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - Click-through and view-through conversions, purchase value and ROAS, counted with your account's attribution windows
 - Ad review: headlines, body copy, calls to action, destination URLs and Reddit's rejection reasons
 - Reddit Pixel checks: when each standard and custom event last arrived, and the events never received
-- Read-only on Reddit: it changes nothing in your Reddit ad accounts
+- Approved Reddit changes: pause or resume, budgets, bids, targeting, schedules and ad landing pages; it creates and deletes nothing
 - Google Ads, Meta Ads, TikTok Ads and LinkedIn Ads audits, GA4 and the other Google sources in the same plugin, with campaign changes applied only after your approval
 
 ## Example prompts
@@ -97,7 +98,7 @@ Depending on the connected platform and granted permissions, these tools can:
 
 ### Can it change my Reddit campaigns?
 
-No. Every Reddit Ads tool reads. It recommends changes; you make them in Reddit Ads Manager. On the other ad platforms, changes are previewed and run only after you approve them.
+Yes, after you approve. It can pause or resume campaigns, ad groups and ads and change budgets, bids, targeting, schedules, names and ad landing pages. Each change is previewed first and runs only after you approve it. It cannot create or delete Reddit campaigns, ad groups or ads: do that in Reddit Ads Manager.
 
 ### Does it show which subreddits my ads appeared in?
 

@@ -46,7 +46,7 @@
       "Meta Pixel (Facebook Pixel) event activity, Event Match Quality and Conversions API diagnostics (read-only)",
       "TikTok Ads MCP reporting for manual and Smart+ campaigns, audience breakdowns, video view rates and cost per conversion",
       "Preview TikTok Ads budget and bid changes, or pause, resume and rename existing campaigns, ad groups and ads",
-      "LinkedIn Ads performance and demographics, Reddit Ads subreddit and keyword reporting (read-only)",
+      "LinkedIn Ads performance and demographics, Reddit Ads subreddit and keyword reporting with approved budget, bid and targeting changes",
       "Google Analytics 4 (GA4) traffic, conversion and funnel analysis",
       "Google Search Console (GSC) search analytics, URL indexing inspection, and sitemap and property management on request",
       "Google Merchant Center (GMC) product issues and performance reporting",
@@ -69,5 +69,5 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale",
   "skills": "./skills/",
-  "version": "1.2.25"
+  "version": "1.2.26"
 }

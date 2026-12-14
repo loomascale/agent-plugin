@@ -86,8 +86,13 @@ For installation and sign-in, see the [LoomaScale MCP plugin setup](../../../REA
 
 ## How do I audit Reddit Ads performance?
 
-Reddit Ads is read-only in LoomaScale: give every change as a recommendation the
-user makes in Reddit Ads Manager.
+LoomaScale reads Reddit Ads and edits existing objects: pause or resume
+(`looma_set_status(reddit_ads, campaign/ad_group/ad)`), budgets and the campaign spend cap
+(`looma_update_budget`), bids, targeting, schedule, ad destination and names
+(`looma_update_entity`). Call a write with `dry_run: true`, show the user the preview, and
+repeat it without `dry_run` only after they approve. It creates and deletes nothing on
+Reddit: give those as recommendations the user makes in Reddit Ads Manager. A connection
+made before Reddit edit access was requested is refused with a reconnect link; pass it on.
 
 1. Find the ad account with `looma_list_accounts(reddit_ads)` and pass it as
    `account_id`. Call `looma_get_insights(reddit_ads, performance)` with `since` and `until`
