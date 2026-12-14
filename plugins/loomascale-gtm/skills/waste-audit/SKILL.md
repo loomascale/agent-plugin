@@ -63,7 +63,8 @@ phase, and upper-funnel campaigns whose goal is not a conversion.
 ## 5. Negative keyword list
 
 For Google Ads, give a table with `negative keyword`, `match type`, `level`
-(campaign, ad group or shared list), `spend`, `reason`. Use exact match for one
+(campaign, ad group, shared list or account), `spend`, `reason`. Use account level for a
+term no campaign should ever buy, such as `free` or `jobs`. Use exact match for one
 bad query, phrase match for a bad word inside many queries, and broad match only
 when every query containing the words is unwanted. Check that a negative does not
 block a converting term in the same report. Suggest applying the five to ten
@@ -78,6 +79,7 @@ findings, the negative keyword table, the single safest change to make first, an
 Change nothing during the audit. When the user approves a specific change, follow
 the write rules in [loomascale](../loomascale/SKILL.md): read current state, show
 the exact change, and apply only what was approved (`looma_update_entity(google_ads, campaign_negatives)`,
-`looma_update_entity(google_ads, shared_list)`, `looma_set_status(google_ads, campaign/ad_group/ad)`, `looma_set_status(meta_ads, campaign/adset/ad)`,
+`looma_update_entity(google_ads, shared_list)`, `looma_update_entity(google_ads, account_exclusions)` (account negative keywords, and
+websites, apps or YouTube channels excluded everywhere; `validate_only:true` first), `looma_set_status(google_ads, campaign/ad_group/ad)`, `looma_set_status(meta_ads, campaign/adset/ad)`,
 `looma_set_status(tiktok_ads, campaign/adgroup/ad)`). LinkedIn Ads and Reddit Ads changes are made in their own
 ad managers.

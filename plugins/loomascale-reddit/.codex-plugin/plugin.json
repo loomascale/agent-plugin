@@ -33,7 +33,7 @@
       "Click-through and view-through conversions, purchase value and ROAS, counted with your account's attribution windows",
       "Ad review: headlines, body copy, calls to action, destination URLs and Reddit's rejection reasons",
       "Reddit Pixel checks: when each standard and custom event last arrived, and the events never received",
-      "Approved Reddit changes: pause or resume, budgets, bids, targeting, schedules and ad landing pages; it creates and deletes nothing",
+      "Approved Reddit edits: pause, resume, budgets, bids, targeting, schedules, ad landing pages; creates or deletes nothing",
       "Google Ads, Meta Ads, TikTok Ads and LinkedIn Ads audits, with campaign changes applied only after your approval",
       "Competitor ad research in Google Ads Transparency Center, Meta Ad Library and TikTok ad library",
       "GA4, Google Tag Manager, Search Console, Merchant Center and Business Profile tools in the same plugin"
@@ -53,5 +53,5 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-reddit",
   "skills": "./skills/",
-  "version": "1.0.14"
+  "version": "1.0.15"
 }

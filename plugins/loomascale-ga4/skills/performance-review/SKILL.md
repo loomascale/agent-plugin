@@ -19,7 +19,7 @@ from the conversation; pass explicit account IDs as `account_id`.
 
 | Platform | Tools |
 | --- | --- |
-| Google Ads | `looma_get_insights(google_ads, performance)` (campaign, ad group, ad, keyword; device, network, hour), `looma_get_insights(google_ads, account_comparison)`, `looma_get_insights(google_ads, geo)` |
+| Google Ads | `looma_get_insights(google_ads, performance)` (campaign, ad group, ad, keyword; device, network, hour), `looma_get_insights(google_ads, account_comparison)`, `looma_get_insights(google_ads, geo)`, `looma_list_entities(google_ads, change_event)` (last 30 days) |
 | Meta Ads | `looma_get_insights(meta_ads, performance)` (campaign, ad set, ad; daily increment; placement, age, country), `looma_get_insights(meta_ads, account_comparison)`, `looma_list_entities(meta_ads, change_event)` |
 | TikTok Ads | `looma_get_insights(tiktok_ads, performance)` (day-level data covers 30 days) |
 | LinkedIn Ads | `looma_get_insights(linkedin_ads, performance)` (previous-period comparison, daily trend) |
@@ -38,7 +38,9 @@ from the conversation; pass explicit account IDs as `account_id`.
    entity that carries the change is named.
 4. Split every CPA change into its parts: did clicks get more expensive (CPC), or
    did fewer clicks convert (conversion rate)? Check the change history
-   (`looma_list_entities(meta_ads, change_event)`, or ask the user) before blaming the market.
+   (`looma_list_entities(google_ads, change_event)`, `looma_list_entities(meta_ads, change_event)`,
+   or ask the user) before blaming the market. Google Ads history names who made each change
+   and whether Google auto-applied it as a recommendation.
 5. Report: a table of metric, previous, current and change per platform; then up
    to five actions, each naming the entity, the number behind it, the change to
    make and the metric that would show it worked.

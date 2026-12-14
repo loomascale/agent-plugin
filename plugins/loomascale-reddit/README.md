@@ -20,7 +20,7 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - Click-through and view-through conversions, purchase value and ROAS, counted with your account's attribution windows
 - Ad review: headlines, body copy, calls to action, destination URLs and Reddit's rejection reasons
 - Reddit Pixel checks: when each standard and custom event last arrived, and the events never received
-- Approved Reddit changes: pause or resume, budgets, bids, targeting, schedules and ad landing pages; it creates and deletes nothing
+- Approved Reddit edits: pause, resume, budgets, bids, targeting, schedules, ad landing pages; creates or deletes nothing
 - Google Ads, Meta Ads, TikTok Ads and LinkedIn Ads audits, GA4 and the other Google sources in the same plugin, with campaign changes applied only after your approval
 
 ## Example prompts

@@ -50,7 +50,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-msads",
   "skills": "./skills/",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "extensions": {
     "com.openai": {
       "review": {
