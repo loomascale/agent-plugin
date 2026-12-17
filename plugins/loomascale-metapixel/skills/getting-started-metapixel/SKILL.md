@@ -13,8 +13,7 @@ Use the Meta Ads row with `tools_in_current_plugin: true`. A focused plugin norm
 returns `all_sources: false`. Keep in-chat tasks scoped to Meta tracking.
 
 Proceed with an active trial, the Free plan, a paid plan or legacy access: every tool here
-is a read. For a pending trial, tell the user before the first metered read that it
-starts the trial. If a plan is required, show the returned plan link. If a check fails,
+is a read. If a plan is required, show the returned plan link. If a check fails,
 offer sign-in or retry.
 
 For `not_connected`, offer **📈 Connect Meta Ads** to check the pixel. Use the returned

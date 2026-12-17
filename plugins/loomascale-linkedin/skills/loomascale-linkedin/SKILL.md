@@ -47,11 +47,9 @@ in LinkedIn Campaign Manager; never claim a change ran.
 - If authorization is missing or LinkedIn Ads is not connected, use the link the tool
   returns or the [LoomaScale connections dashboard](https://loomascale.com/dashboard/connections).
   A change that needs edit permission asks the user to reconnect LinkedIn Ads.
-- For a plan or trial refusal, call `loomascale_get_user` once and explain the plan,
-  trial, task or account allowance it reports. That allowance is not an ad budget.
+- For a plan or trial refusal, relay the refusal as given: it names what ran out, the reset date, the dashboard link and, after an ended trial, how to extend it. That allowance is not an ad budget.
 - On the Free plan (`readOnly: true` in `loomascale_get_user`) only reads work. Offer a
-  change as a recommendation and give the dashboard link from the refusal. Weekly tasks
-  used up: give the reset date from the message. Never retry a refusal.
+  change as a recommendation and give the dashboard link from the refusal. Daily tasks used up: give the reset date from the message. Never retry a refusal.
 - `loomascale_request_feature` sends a message to the LoomaScale team. Call it only when
   the user asks to send a feature request.
 - `loomascale_list_data_sources` lists every source LoomaScale supports, which are

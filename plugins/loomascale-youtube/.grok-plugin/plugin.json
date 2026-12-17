@@ -1,7 +1,7 @@
 {
   "name": "loomascale-youtube",
-  "version": "1.0.16",
-  "description": "Report and run YouTube ads through Google Ads: views, view rate, cost per view and conversions by surface, paused Demand Gen launches and approved changes. After your approval its tools can turn ads on and change ad spend; they cannot delete.",
+  "version": "1.0.17",
+  "description": "Report and run YouTube ads through Google Ads: views, view rate, cost per view and conversions by surface, paused Demand Gen launches and approved changes. Includes the full Google Ads toolset and Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",
     "url": "https://loomascale.com"
@@ -19,7 +19,11 @@
     "cost per view",
     "view rate",
     "google ads mcp",
-    "youtube advertising"
+    "youtube advertising",
+    "google ads",
+    "meta ads",
+    "tiktok ads",
+    "linkedin ads"
   ],
   "logo": "assets/web-app-manifest-385x385.png"
 }

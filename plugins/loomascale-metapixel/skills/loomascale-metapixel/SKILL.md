@@ -45,8 +45,7 @@ need the Meta Ads or full LoomaScale plugin.
 
 - If authorization is missing or Meta Ads is not connected, use the link the tool
   returns or the [LoomaScale connections dashboard](https://loomascale.com/dashboard/connections).
-- For a plan or trial refusal, call `loomascale_get_user` once and explain the plan,
-  trial, task or account allowance it reports. Weekly tasks used up: give the reset date
+- For a plan or trial refusal, relay the refusal as given: it names what ran out, the reset date, the dashboard link and, after an ended trial, how to extend it. Daily tasks used up: give the reset date
   from the message. Never retry a refusal.
 - `loomascale_request_feature` sends a message to the LoomaScale team. Call it only when
   the user asks to send a feature request.

@@ -1,7 +1,7 @@
 interface:
   display_name: "LoomaScale competitor ad research"
   short_description: "Research competitors' Google, Meta and TikTok ads"
-  default_prompt: "Use $competitor-ad-research to research my named competitors in my target market, cite their public Google, Meta and TikTok ads and identify messaging opportunities."
+  default_prompt: "Research my named competitors in my target market, cite their public Google, Meta and TikTok ads and identify messaging opportunities."
 
 dependencies:
   tools:

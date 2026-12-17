@@ -1,7 +1,7 @@
 interface:
   display_name: "Ad creative performance"
   short_description: "Spot tired ads, pick test winners and brief the next creatives"
-  default_prompt: "Use $creative-performance to find ads showing fatigue, rank my creatives by cost per result and suggest what to refresh first."
+  default_prompt: "Find ads showing fatigue, rank my creatives by cost per result and suggest what to refresh first."
 
 dependencies:
   tools:

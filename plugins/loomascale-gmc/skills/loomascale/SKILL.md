@@ -216,18 +216,14 @@ assume a daily budget cap guarantees total spend across campaigns.
 - Which sources exist or are connected: `looma_get_workspace` lists
   every supported source and its connection state. It is free and connects
   nothing; give the user the link it returns.
-- Plan/trial limit: call `looma_get_workspace` once and explain the reported
-  plan, trial, task or account allowance. It is not an ad budget or account balance.
+- Plan, trial or Free plan refusal: relay the refusal as given. It already names
+  what ran out, the reset date, the dashboard link and, after an ended trial, how
+  to extend it, so no extra lookup is needed. Never retry it. The allowance is not
+  an ad budget or account balance.
 - Free plan (`user.readOnly: true` in `looma_get_workspace`): only reads work.
-  Use read tools and offer a change as a recommendation, not as an action you
-  can run. Never retry a Free plan refusal:
-  - A change refused because the plan is read-only: give the finding and the
-    recommended change, say that applying it needs a paid plan, and give the
-    dashboard link from the refusal.
-  - Weekly tasks used up: give the reset date from the message.
-  - Account or property allowance reached: say which account was refused
-    and when the allowance resets, as the message states. Listing or selecting accounts and reusing a
-    counted account spend nothing.
+  Offer a change as a recommendation with the finding, not as an action you can
+  run. Listing accounts and reusing an account in `allowance.counted_account_ids`
+  from `looma_list_accounts` spend nothing.
 - Permission or budget-cap refusal: explain the exact blocker; do not switch
   accounts, raise caps or shrink the requested action to evade it.
 - Invalid read: use the error, its valid values and `looma_guide` to make one evidenced correction, then

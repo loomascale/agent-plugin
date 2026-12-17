@@ -1,7 +1,7 @@
 interface:
   display_name: "Getting started with LinkedIn Ads"
   short_description: "Weekly LinkedIn spend and leads"
-  default_prompt: "Use $getting-started-linkedin to check my LinkedIn Ads connection and show what changed in spend and leads this week."
+  default_prompt: "Help me get started with LinkedIn Ads: check my connection and show what changed in spend and leads this week."
 
 dependencies:
   tools:

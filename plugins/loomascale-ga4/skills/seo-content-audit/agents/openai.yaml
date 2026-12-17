@@ -1,7 +1,7 @@
 interface:
   display_name: "SEO and content audit"
   short_description: "Which pages are growing, decaying or stuck on page two"
-  default_prompt: "Use $seo-content-audit to find which pages lost organic traffic, which are stuck on page two and what to update first."
+  default_prompt: "Find which pages lost organic traffic, which are stuck on page two and what to update first."
 
 dependencies:
   tools:

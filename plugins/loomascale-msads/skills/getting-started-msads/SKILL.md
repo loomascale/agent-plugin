@@ -18,8 +18,7 @@ yet and offer to send a request with `loomascale_request_feature`. Stop there.
 
 Proceed with an active trial, the Free plan, a paid plan or legacy access. Every
 Microsoft Ads tool reads, so the Free plan (`readOnly: true`) can run the snapshot
-within its weekly task allowance. For a pending trial, tell the user before the first
-metered read that it starts the trial. If a plan is required, show the returned plan
+within its daily task allowance. If a plan is required, show the returned plan
 link. If a check fails, offer sign-in or retry.
 
 For `not_connected`, offer **Connect Microsoft Ads** to see weekly spend and

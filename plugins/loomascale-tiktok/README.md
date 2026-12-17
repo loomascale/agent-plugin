@@ -4,11 +4,13 @@
 Build. It connects to your TikTok ad accounts through LoomaScale to find wasted spend,
 compare video creatives and audiences, diagnose delivery and ad review, and make
 campaign changes you preview and approve.
+It also includes the Google Ads, Meta Ads, LinkedIn Ads and Reddit Ads tools
+and the Google sources, with TikTok Ads offered first when you connect.
 
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/tiktok` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin’s first suggested prompt or use `$getting-started-tiktok` to compare two weeks of TikTok ad spend and conversions. See the [TikTok Ads getting-started skill](skills/getting-started-tiktok/SKILL.md).
+Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
 ## What it does
 
@@ -16,11 +18,12 @@ Choose the plugin’s first suggested prompt or use `$getting-started-tiktok` to
 - Video creative analysis: hook rate, hold rate and completion rate by ad, video or Smart+ creative
 - Audience breakdowns by age, gender, country, placement, platform, language, network or interest
 - Delivery diagnosis: TikTok's ad group diagnostics, ad review reasons and creative fatigue (where TikTok enables it)
-- TikTok Pixel event counts, browser and server, for up to 30 days (read-only; the [TikTok Pixel plugin](../loomascale-tiktokpixel) has these checks alone)
+- TikTok Pixel event counts, browser and server, for up to 30 days (read-only; the [TikTok Pixel plugin](../loomascale-tiktokpixel) offers the same tools with pixel health as its starting point)
 - Competitor research in TikTok's public ad library: find an advertiser and list the ads it showed in a European country (no TikTok connection needed for these lookups)
 - Preview, then apply, status, budget, bid, targeting, schedule and name changes you approve
 - Create paused Upgraded Smart+ website campaigns, ad groups and ads from your creative library
 - Daily budgets above your spend cap are refused; nothing is deleted
+- Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads audits, GA4 and the other Google sources in the same plugin, with campaign changes applied only after your approval
 
 ## Example prompts
 
@@ -71,19 +74,24 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 
 ## Skills
 
+These are the all-in plugin's skills, shared as is.
+
 | Skill | What it covers |
 |---|---|
-| `loomascale-tiktok` | Audit and manage the user's connected TikTok Ads accounts with LoomaScale. |
+| [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a 30-day snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
+| [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
+| [`cross-source-insights`](skills/cross-source-insights/SKILL.md) | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP) evidence. |
+| [`loomascale`](skills/loomascale/SKILL.md) | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP). |
 
 ## What can the LoomaScale MCP server change in my accounts?
 
-Most tools only read. The tools below change something in your accounts or send data out of LoomaScale. Each one runs only after you approve it in chat, and many show a dry run or preview first. In plain words, this plugin's MCP server can:
+Depending on the connected platform and granted permissions, these tools can:
 
-- **Send data:** only a feature request you ask for, to the LoomaScale team as a text message.
-- **Publish:** turn on campaigns, ad groups, ads and creatives so they start serving.
-- **Delete:** nothing. Ads can be paused, not deleted.
-- **Spend money:** create Smart+ campaigns, turn them on, and raise budgets and bids. New campaigns start paused. No tool adds a payment method, pays an invoice or buys anything.
-- **Change access:** nothing. No tool invites users, changes user roles or shares an ad account.
+- Create, update, activate, pause, and delete advertising campaigns and related resources.
+- Change advertising budgets and bidding strategies, which may affect actual advertising spend.
+- Create, modify, and publish tracking configurations.
+- Create, update, and delete supported analytics and marketing resources.
+- Publish business profile updates and replies to customer reviews.
 
 ## Questions
 
@@ -110,7 +118,7 @@ These lookups need a trial or a paid LoomaScale plan.
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. The [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale) includes the TikTok Ads tools plus Google Ads, Meta Ads and the other integrations. Use `loomascale-tiktok` when TikTok Ads is the only platform you work with.
+No. `loomascale-tiktok` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): TikTok Ads plus Google Ads, Meta Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: TikTok Ads is the first source it offers to connect. Install one or the other, not both.
 
 ## How does authentication work?
 
@@ -142,6 +150,5 @@ assets/                      logo
 ```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
-[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by TikTok, Google,
-Meta or LinkedIn. [Privacy](https://loomascale.com/privacy), [terms](https://loomascale.com/terms),
+[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit. [Privacy](https://loomascale.com/privacy), [terms](https://loomascale.com/terms),
 [contact](https://loomascale.com/contact). MIT licensed.

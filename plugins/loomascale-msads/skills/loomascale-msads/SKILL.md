@@ -52,8 +52,7 @@ keyword and say the change is made in Microsoft Advertising. Never claim a chang
 - When the Microsoft Ads tools are not in the tool list, the account is not in the early
   access group yet. Say so plainly; `loomascale_request_feature` sends a request to the
   LoomaScale team when the user asks for one.
-- For a plan or trial refusal, call `loomascale_get_user` once and explain the plan,
-  trial, task or account allowance it reports. That allowance is not an ad budget.
+- For a plan or trial refusal, relay the refusal as given: it names what ran out, the reset date, the dashboard link and, after an ended trial, how to extend it. That allowance is not an ad budget.
 - A report that answers "still generating" is not an error: call the tool again with the
   same arguments and it picks the report up. Never retry any other refusal.
 - `loomascale_list_data_sources` lists every source LoomaScale supports, which are

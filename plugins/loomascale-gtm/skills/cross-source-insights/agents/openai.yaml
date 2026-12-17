@@ -1,7 +1,7 @@
 interface:
   display_name: "LoomaScale cross-source insights"
   short_description: "GA4, GTM, GSC & GMC: analytics, tracking, search and shopping"
-  default_prompt: "Use $cross-source-insights to explain changes in my marketing results using relevant connected integrations, with evidence and prioritized recommendations."
+  default_prompt: "Explain changes in my marketing results using relevant connected integrations, with evidence and prioritized recommendations."
 
 dependencies:
   tools:

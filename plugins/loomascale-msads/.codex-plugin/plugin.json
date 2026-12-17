@@ -37,7 +37,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started-msads to check my Microsoft Ads connection and show what changed in spend and conversions this week.",
+      "Help me get started with Microsoft Ads: check my connection and show what changed in spend and conversions this week.",
       "Which search terms in my Microsoft Ads account spent money without conversions in the last 30 days?",
       "Are my UET tag and conversion goals in Microsoft Ads recording conversions?"
     ],

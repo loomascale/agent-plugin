@@ -1,7 +1,7 @@
 interface:
   display_name: "Local SEO report"
   short_description: "Compare local visibility and customer actions"
-  default_prompt: "Use $gbp-local-seo-report to compare my Google Business Profile visibility and customer actions for the last 30 days with the 30 days before."
+  default_prompt: "Compare my Google Business Profile visibility and customer actions for the last 30 days with the 30 days before."
 
 dependencies:
   tools:

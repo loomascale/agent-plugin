@@ -98,8 +98,8 @@ missing content and source limitations that affect the conclusion.
 An empty result does not prove the competitor is not advertising. Distinguish no
 matches, ambiguous identity, unavailable tools, expired references, provider failures
 and plan limits. Use the returned recovery guidance; a provider failure does not
-mean the user should reconnect an ad account. For a plan/trial refusal, use
-`looma_get_workspace` once. Continue useful supported research and report gaps.
+mean the user should reconnect an ad account. For a plan/trial refusal, relay
+its text as given. Continue useful supported research and report gaps.
 For installation and sign-in, see the [LoomaScale plugin guide](../../README.md).
 
 For a requested comparison with the user's own performance, use

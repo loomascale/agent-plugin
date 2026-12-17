@@ -1,7 +1,7 @@
 interface:
   display_name: "Google review management"
   short_description: "Analyze reviews and draft replies for approval"
-  default_prompt: "Use $gbp-review-management to analyze my recent Google reviews and draft a personal reply to each unanswered one. Publish nothing until I approve."
+  default_prompt: "Analyze my recent Google reviews and draft a personal reply to each unanswered one. Publish nothing until I approve."
 
 dependencies:
   tools:

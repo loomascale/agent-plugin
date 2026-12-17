@@ -26,12 +26,12 @@
     {
       "name": "loomascale-tiktok",
       "source": "./plugins/loomascale-tiktok",
-      "description": "TikTok Ads MCP for Cursor: audit spend, video creatives and audiences, diagnose delivery and ad review, and preview budget or bid changes."
+      "description": "TikTok Ads MCP for Cursor: audit spend, video creatives and audiences, diagnose delivery and ad review, and preview budget or bid changes. Includes Google Ads, Meta, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-tiktokpixel",
       "source": "./plugins/loomascale-tiktokpixel",
-      "description": "TikTok Pixel MCP for Cursor: pixel and Events API event counts, attributed events, pixel-to-ad-group mapping and TikTok's tracking diagnostics. Read-only."
+      "description": "TikTok Pixel MCP for Cursor: pixel and Events API event counts, attributed events, pixel-to-ad-group mapping and TikTok's tracking diagnostics. Includes TikTok Ads campaign tools and Google Ads, Meta, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-reddit",
@@ -51,17 +51,17 @@
     {
       "name": "loomascale-keywords",
       "source": "./plugins/loomascale-keywords",
-      "description": "Google Ads Keyword Planner MCP for Cursor: keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit. Read-only."
+      "description": "Google Ads Keyword Planner MCP for Cursor: keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit. Includes the full Google Ads toolset and Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-adlibrary",
       "source": "./plugins/loomascale-adlibrary",
-      "description": "Ad Library MCP for Cursor: research competitors' public Google, Facebook, Instagram and TikTok ads. No ad account needed. Read-only."
+      "description": "Ad Library MCP for Cursor: research competitors' public Google, Facebook, Instagram and TikTok ads. No ad account needed. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads account tools once you connect an account."
     },
     {
       "name": "loomascale-youtube",
       "source": "./plugins/loomascale-youtube",
-      "description": "YouTube Ads MCP for Cursor: report views, view rate and conversions by surface, launch paused Demand Gen campaigns and apply approved changes."
+      "description": "YouTube Ads MCP for Cursor: report views, view rate and conversions by surface, launch paused Demand Gen campaigns and apply approved changes. Includes the full Google Ads toolset and Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-ga4",

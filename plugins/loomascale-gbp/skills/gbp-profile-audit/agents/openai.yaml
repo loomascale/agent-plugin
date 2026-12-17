@@ -1,7 +1,7 @@
 interface:
   display_name: "Google Business Profile audit"
   short_description: "Find missing details in your business listing"
-  default_prompt: "Use $gbp-profile-audit to audit my Google Business Profile for missing details and rank what I should complete first. Do not change anything."
+  default_prompt: "Audit my Google Business Profile for missing details and rank what I should complete first. Do not change anything."
 
 dependencies:
   tools:

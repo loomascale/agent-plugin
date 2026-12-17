@@ -40,7 +40,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started-meta to check my Meta Ads connection and show what changed in my ad spend and results this week.",
+      "Help me get started with Meta Ads: check my connection and show what changed in my ad spend and results this week.",
       "Why did my Facebook ads CPA go up this week? Compare it with last week by campaign and placement.",
       "Show my competitor's active Facebook and Instagram ads from the Meta Ad Library."
     ],

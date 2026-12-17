@@ -33,7 +33,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started-seo to check my Search Console connection and find the queries closest to page one.",
+      "Help me get started with SEO: check my Search Console connection and find the queries closest to page one.",
       "Which of my pages lost the most Google clicks this month, and why?",
       "Which pages get organic traffic from Google but no conversions in GA4?"
     ],

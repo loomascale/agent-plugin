@@ -1,7 +1,7 @@
 interface:
   display_name: "Getting started with Microsoft Ads"
   short_description: "Weekly Microsoft Ads spend and conversions"
-  default_prompt: "Use $getting-started-msads to check my Microsoft Ads connection and show what changed in spend and conversions this week."
+  default_prompt: "Help me get started with Microsoft Ads: check my connection and show what changed in spend and conversions this week."
 
 dependencies:
   tools:

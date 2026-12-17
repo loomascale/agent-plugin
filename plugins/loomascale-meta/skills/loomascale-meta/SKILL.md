@@ -48,15 +48,14 @@ stop spend.
 
 - If authorization is missing, expired or lacks a permission, use the link the
   tool returns or the [LoomaScale connections dashboard](https://loomascale.com/dashboard/connections).
-- For a plan or trial refusal, call `loomascale_get_user` once and explain the
-  plan, trial, task or account allowance it reports. That allowance is not an ad budget.
+- For a plan or trial refusal, relay the refusal as given: it names what ran out, the reset date, the dashboard link and, after an ended trial, how to extend it. That allowance is not an ad budget.
 - On the Free plan (`readOnly: true` in `loomascale_get_user`) only reads work.
   Use read tools and offer a change as a recommendation, not as an action you
   can run. Never retry a Free plan refusal:
   - A change refused because the plan is read-only: give the finding and the
     recommended change, say that applying it needs a paid plan, and give the
     dashboard link from the refusal.
-  - Weekly tasks used up: give the reset date from the message.
+  - Daily tasks used up: give the reset date from the message.
   - Account or property allowance reached: say which account was refused
     and when the allowance resets, as the message states. Listing or selecting accounts and reusing a
     counted account spend nothing.

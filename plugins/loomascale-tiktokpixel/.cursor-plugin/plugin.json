@@ -1,8 +1,8 @@
 {
   "name": "loomascale-tiktokpixel",
   "displayName": "TikTok Pixel MCP by LoomaScale",
-  "version": "1.0.16",
-  "description": "TikTok Pixel MCP for Cursor: pixel and Events API event counts, attributed events, pixel-to-ad-group mapping and TikTok's tracking diagnostics. Read-only.",
+  "version": "1.0.17",
+  "description": "TikTok Pixel MCP for Cursor: pixel and Events API event counts, attributed events, pixel-to-ad-group mapping and TikTok's tracking diagnostics. Includes TikTok Ads campaign tools and Google Ads, Meta, LinkedIn and Reddit Ads tools.",
   "author": {
     "name": "LoomaScale"
   },

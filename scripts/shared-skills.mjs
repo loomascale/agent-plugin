@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// The full-toolset plugins listed under one integration (loomascale-ga4, -gtm, -gsc, -gmc, -gbp, -reddit)
+// The full-toolset plugins (loomascale-ga4, -gtm, -gsc, -gmc, -gbp, -reddit, -tiktok, -tiktokpixel,
+// -keywords, -youtube, -adlibrary)
 // serve every LoomaScale tool, so they ship the all-in plugin's skills instead of their own.
 //
 // plugins/loomascale/skills/ stays the one source of truth, and stays where every host reads
@@ -27,6 +28,11 @@ export const SHARED_SKILL_PLUGINS = [
   "loomascale-gmc",
   "loomascale-gbp",
   "loomascale-reddit",
+  "loomascale-tiktok",
+  "loomascale-tiktokpixel",
+  "loomascale-keywords",
+  "loomascale-youtube",
+  "loomascale-adlibrary",
 ];
 
 const IGNORED = new Set([".DS_Store"]);

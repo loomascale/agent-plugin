@@ -72,7 +72,7 @@ Display the suggestion during onboarding. A click or numbered reply asks the ass
 
 Use **Run full ads performance audit** as the final, secondary action for a verified ad account. The finding-specific recommendation stays beside the snapshot. Bind its suggested reply to the [Ads Performance Audit skill](../../ads-performance-audit/SKILL.md).
 
-> Use $ads-performance-audit to audit my connected ad accounts for wasted spend and tracking issues, then rank the fixes I should review first.
+> Audit my connected ad accounts for wasted spend and tracking issues, then rank the fixes I should review first.
 
 Keep any account or client scope the user already chose. Start the audit only when the user selects the action or sends the prompt. In text-only chat, end with **Run full ads performance audit — reply “audit”** and map that reply to the same prompt.
 

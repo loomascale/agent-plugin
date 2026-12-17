@@ -159,6 +159,5 @@ TikTok Ads changes (status, budget, bid, targeting, schedule, rename, paused cam
 read-only, follow the same rule; Search Console, GA4, Merchant Center,
 Tag Manager and Google Business Profile changes belong to the loomascale skill and
 happen only on request. A Business Profile review reply is never published from an analysis.
-If a plan/trial limit or a Free plan task or account limit blocks a read, use
-`looma_get_workspace` and report the limitation and its reset date without retry
-loops. On the Free plan, which is read-only, present changes as recommendations.
+If a plan/trial limit or a Free plan task or account limit blocks a read, relay
+the refusal as given (it carries the reset date and links) without retry loops. On the Free plan, which is read-only, present changes as recommendations.

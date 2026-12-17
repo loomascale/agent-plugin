@@ -4,12 +4,14 @@
 Code, Codex and Grok Build. It reads the pixels of your connected TikTok ad accounts
 through LoomaScale. Use it to check whether your pixel receives events, compare browser
 and server (Events API) events, read TikTok's tracking diagnostics, and see which ad
-groups depend on each event. It is read-only.
+groups depend on each event.
+It also includes the TikTok Ads campaign tools, the Google Ads, Meta Ads, LinkedIn Ads and
+Reddit Ads tools and the Google sources, with TikTok Ads offered first when you connect.
 
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/tiktokpixel` and
 ships skills that tell the model how to use its tools.
 
-Choose the plugin's first suggested prompt or use `$getting-started-tiktokpixel` to see whether your pixel and Events API are receiving events. See the [TikTok Pixel getting-started skill](skills/getting-started-tiktokpixel/SKILL.md).
+Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
 ## What it does
 
@@ -18,7 +20,8 @@ Choose the plugin's first suggested prompt or use `$getting-started-tiktokpixel`
 - Reports TikTok's own EVENT_TRACK diagnostics for your ad groups, such as a pixel with no activity in 7 days
 - Shows which ad groups track with each pixel and which event they optimize for, and which pixel an ad tracks with
 - Compares reported conversions and cost per conversion with the events the pixel received
-- Read-only: installs nothing, sends no events and changes nothing in TikTok
+- Pixel checks are read-only: they install nothing and send no events
+- Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads audits, GA4 and the other Google sources in the same plugin, with campaign changes applied only after your approval
 
 ## Example prompts
 
@@ -69,17 +72,24 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 
 ## Skills
 
+These are the all-in plugin's skills, shared as is.
+
 | Skill | What it covers |
 |---|---|
-| `loomascale-tiktokpixel` | Check the TikTok Pixel and Events API of the user's TikTok ad accounts with LoomaScale. |
-| `getting-started-tiktokpixel` | Check the TikTok Ads connection and whether the pixel and Events API receive events. |
+| [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a 30-day snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
+| [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
+| [`cross-source-insights`](skills/cross-source-insights/SKILL.md) | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP) evidence. |
+| [`loomascale`](skills/loomascale/SKILL.md) | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP). |
 
 ## What can the LoomaScale MCP server change in my accounts?
 
-Every account tool is read-only. In plain words, this plugin's MCP server:
+Depending on the connected platform and granted permissions, these tools can:
 
-- **Sends:** only a feature request you ask for, to the LoomaScale team as a text message.
-- **Does not** publish, delete, spend money, pay or change access in any account.
+- Create, update, activate, pause, and delete advertising campaigns and related resources.
+- Change advertising budgets and bidding strategies, which may affect actual advertising spend.
+- Create, modify, and publish tracking configurations.
+- Create, update, and delete supported analytics and marketing resources.
+- Publish business profile updates and replies to customer reviews.
 
 ## Questions
 
@@ -98,13 +108,13 @@ so you can tell a tracking drop from a delivery drop.
 
 ### Can it fix or install my pixel?
 
-No. It is read-only. Pixel code, Events API integrations and tags are changed on your
+No. Pixel code, Events API integrations and tags are changed on your
 website, e-commerce platform or tag manager, and pixel settings in TikTok Events Manager.
 The assistant tells you what to change and where.
 
 ### Do I need this if I already use the `loomascale-tiktok` or `loomascale` plugin?
 
-No. The [TikTok Ads plugin](../loomascale-tiktok) and the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale) include the same pixel checks plus campaign management. Use `loomascale-tiktokpixel` when you only check tracking, or want an assistant that cannot change campaigns.
+No. `loomascale-tiktokpixel` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): the pixel checks, TikTok campaign management, Google Ads, Meta Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. So does the [TikTok Ads plugin](../loomascale-tiktok). The difference is the listing and the first-run prompts, which start from pixel health. Install one of them, not several.
 
 ## How does authentication work?
 
@@ -135,6 +145,6 @@ assets/                      logo
 ```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
-[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by TikTok.
+[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit.
 [Privacy](https://loomascale.com/privacy), [terms](https://loomascale.com/terms),
 [contact](https://loomascale.com/contact). MIT licensed.

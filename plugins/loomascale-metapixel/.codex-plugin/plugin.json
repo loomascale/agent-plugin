@@ -32,7 +32,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started-metapixel to check my Meta Ads connection and show whether my pixel and Conversions API are healthy.",
+      "Help me get started with my Meta pixel: check my connection and show whether my pixel and Conversions API are healthy.",
       "Why is my Event Match Quality low, and is my Conversions API set up correctly?",
       "How many Purchase events did my pixel get this week from the browser versus the Conversions API?"
     ],

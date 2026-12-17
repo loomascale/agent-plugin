@@ -1,7 +1,7 @@
 {
   "name": "loomascale-adlibrary",
-  "version": "1.0.16",
-  "description": "Research competitors' public Google, Facebook, Instagram and TikTok ads in the Google Ads Transparency Center, Meta Ad Library and TikTok ad library. No ad account needed. Read-only.",
+  "version": "1.0.17",
+  "description": "Research competitors' public Google, Facebook, Instagram and TikTok ads in the Google Ads Transparency Center, Meta Ad Library and TikTok ad library. No ad account needed. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads account tools once you connect an account. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",
     "url": "https://loomascale.com"
@@ -22,7 +22,10 @@
     "competitor analysis",
     "facebook ads",
     "instagram ads",
-    "google ads mcp"
+    "google ads mcp",
+    "google ads",
+    "meta ads",
+    "linkedin ads"
   ],
   "logo": "assets/web-app-manifest-385x385.png"
 }

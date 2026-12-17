@@ -52,8 +52,7 @@ Nothing requests indexing: Google has no public API for it on normal pages. Offe
   returns or the [LoomaScale connections dashboard](https://loomascale.com/dashboard/connections).
   GA4 questions need GA4 connected; say so and answer from Search Console alone when
   possible.
-- For a plan or trial refusal, call `loomascale_get_user` once and explain the plan,
-  trial, task or account allowance it reports. On the Free plan (`readOnly: true`) only
+- For a plan or trial refusal, relay the refusal as given: it names what ran out, the reset date, the dashboard link and, after an ended trial, how to extend it. On the Free plan (`readOnly: true`) only
   reads work: offer a sitemap or property change as a recommendation. Never retry a
   refusal.
 - `loomascale_request_feature` sends a message to the LoomaScale team. Call it only when

@@ -124,8 +124,8 @@
     {
       "name": "loomascale-tiktokpixel",
       "source": "./plugins/loomascale-tiktokpixel",
-      "description": "Check TikTok Pixel and Events API health: browser vs server event counts, attributed events and TikTok's tracking diagnostics. Read-only.",
-      "version": "1.0.16",
+      "description": "Check TikTok Pixel and Events API health: browser vs server event counts, attributed events and TikTok's tracking diagnostics. Includes TikTok Ads campaign tools and Google Ads, Meta, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.17",
       "category": "productivity",
       "keywords": [
         "tiktok pixel",
@@ -141,8 +141,8 @@
     {
       "name": "loomascale-tiktok",
       "source": "./plugins/loomascale-tiktok",
-      "description": "Audit TikTok Ads spend, video creatives and audiences, diagnose delivery and ad review, and preview budget or bid changes for your approval. After your approval its tools can turn ads on and change ad spend; they cannot delete.",
-      "version": "1.0.18",
+      "description": "Audit TikTok Ads spend, video creatives and audiences, diagnose delivery and ad review, and preview budget or bid changes for your approval. Includes Google Ads, Meta, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.19",
       "category": "productivity",
       "keywords": [
         "tiktok ads",
@@ -208,8 +208,8 @@
     {
       "name": "loomascale-keywords",
       "source": "./plugins/loomascale-keywords",
-      "description": "Research Google Ads keywords with Keyword Planner data: new keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit. Read-only.",
-      "version": "1.0.16",
+      "description": "Research Google Ads keywords with Keyword Planner data: new keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit. Includes the full Google Ads toolset and Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.17",
       "category": "productivity",
       "keywords": [
         "google keyword planner",
@@ -226,8 +226,8 @@
     {
       "name": "loomascale-adlibrary",
       "source": "./plugins/loomascale-adlibrary",
-      "description": "Research competitors' public Google, Facebook, Instagram and TikTok ads in the Google Ads Transparency Center, Meta Ad Library and TikTok ad library. No ad account needed. Read-only.",
-      "version": "1.0.16",
+      "description": "Research competitors' public Google, Facebook, Instagram and TikTok ads in the Google Ads Transparency Center, Meta Ad Library and TikTok ad library. No ad account needed. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads account tools once you connect an account. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.17",
       "category": "productivity",
       "keywords": [
         "google ads transparency center",
@@ -245,8 +245,8 @@
     {
       "name": "loomascale-youtube",
       "source": "./plugins/loomascale-youtube",
-      "description": "Report and run YouTube ads through Google Ads: views, view rate, cost per view and conversions by surface, paused Demand Gen launches and approved changes. After your approval its tools can turn ads on and change ad spend; they cannot delete.",
-      "version": "1.0.16",
+      "description": "Report and run YouTube ads through Google Ads: views, view rate, cost per view and conversions by surface, paused Demand Gen launches and approved changes. Includes the full Google Ads toolset and Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.17",
       "category": "productivity",
       "keywords": [
         "youtube ads",

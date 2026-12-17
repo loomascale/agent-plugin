@@ -1,7 +1,7 @@
 interface:
   display_name: "Scheduled ad account checks"
   short_description: "A recurring check that reports only when something is wrong"
-  default_prompt: "Use $scheduled-checks to check my ad accounts for spend spikes, stalled delivery and stopped conversions. Report only real problems."
+  default_prompt: "Check my ad accounts for spend spikes, stalled delivery and stopped conversions. Report only real problems."
 
 dependencies:
   tools:

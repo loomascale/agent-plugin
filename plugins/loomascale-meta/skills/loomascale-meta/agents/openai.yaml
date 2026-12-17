@@ -1,7 +1,7 @@
 interface:
   display_name: "Meta Ads | LoomaScale"
   short_description: "Audit and run Meta ads"
-  default_prompt: "Use $loomascale-meta to audit wasted spend and delivery issues in my connected Meta Ads account."
+  default_prompt: "Audit wasted spend and delivery issues in my connected Meta Ads account."
 
 dependencies:
   tools:

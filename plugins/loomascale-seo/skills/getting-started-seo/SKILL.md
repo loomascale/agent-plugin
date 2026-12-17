@@ -13,9 +13,8 @@ Google Search Console and Google Analytics 4 rows with `tools_in_current_plugin:
 focused plugin normally returns `all_sources: false`. Keep in-chat tasks scoped to SEO.
 
 Proceed with an active trial, the Free plan, a paid plan or legacy access. The Free plan
-(`readOnly: true`) allows reads within a weekly task allowance, so run the snapshot without
-asking the user to pay first. For a pending trial, tell the user before the first metered
-read that it starts the trial. If a plan is required, show the returned plan link. If a
+(`readOnly: true`) allows reads within a daily task allowance, so run the snapshot without
+asking the user to pay first. If a plan is required, show the returned plan link. If a
 check fails, offer sign-in or retry.
 
 Search Console is required. For `not_connected`, offer **🔎 Connect Google Search Console**

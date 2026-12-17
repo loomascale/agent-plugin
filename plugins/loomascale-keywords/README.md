@@ -3,14 +3,16 @@
 `loomascale-keywords` is a Google Ads Keyword Planner MCP plugin for Cursor, Claude Code,
 Codex and Grok Build. It uses Keyword Planner data from your own Google Ads account,
 through LoomaScale, to find keyword ideas, check search volume and bid ranges, forecast a
-Search campaign's cost and clicks, and match keywords to your ad groups. It is read-only.
+Search campaign's cost and clicks, and match keywords to your ad groups.
+It also includes the rest of the Google Ads tools, the Meta Ads, TikTok Ads, LinkedIn Ads and
+Reddit Ads tools and the other Google sources, with Google Ads offered first when you connect.
 
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/keywords` and
 ships skills that tell the model how to use its tools.
 
 For why an assistant needs Keyword Planner data instead of guessing volumes, read [Google Ads keyword research with ChatGPT](https://loomascale.com/blog/google-ads-keyword-research-with-chatgpt).
 
-Choose the plugin’s first suggested prompt or use `$getting-started-keywords` to check your Google Ads connection and run a first keyword idea search. See the [Keyword Planner getting-started skill](skills/getting-started-keywords/SKILL.md).
+Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
 ## What it does
 
@@ -19,7 +21,8 @@ Choose the plugin’s first suggested prompt or use `$getting-started-keywords` 
 - Forecast cost, clicks, conversions and average CPC or CPA for a proposed Search campaign before you create it
 - Which of your existing ad groups each keyword belongs in, with the match type to use
 - Results narrowed by location, language and search network
-- Read-only: creates no keyword plans, adds no keywords and changes nothing in your account
+- Keyword research is read-only: it creates no keyword plans and changes nothing
+- Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads audits, GA4 and the other Google sources in the same plugin, with campaign changes applied only after your approval
 
 ## Example prompts
 
@@ -70,17 +73,24 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 
 ## Skills
 
+These are the all-in plugin's skills, shared as is.
+
 | Skill | What it covers |
 |---|---|
-| `loomascale-keywords` | Research Google Ads keywords with Keyword Planner data. |
-| `getting-started-keywords` | Check the Google Ads connection and run a first keyword idea search. |
+| [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a 30-day snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
+| [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
+| [`cross-source-insights`](skills/cross-source-insights/SKILL.md) | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP) evidence. |
+| [`loomascale`](skills/loomascale/SKILL.md) | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP). |
 
 ## What can the LoomaScale MCP server change in my accounts?
 
-Every account tool is read-only. In plain words, this plugin's MCP server:
+Depending on the connected platform and granted permissions, these tools can:
 
-- **Sends:** only a feature request you ask for, to the LoomaScale team as a text message.
-- **Does not** publish, delete, spend money, pay or change access in any account.
+- Create, update, activate, pause, and delete advertising campaigns and related resources.
+- Change advertising budgets and bidding strategies, which may affect actual advertising spend.
+- Create, modify, and publish tracking configurations.
+- Create, update, and delete supported analytics and marketing resources.
+- Publish business profile updates and replies to customer reviews.
 
 ## Questions
 
@@ -91,8 +101,7 @@ account. You need a Google Ads account, not a developer token.
 
 ### Can it add keywords or change my campaigns?
 
-No. Every tool is a read. It creates no keyword plans, adds no keywords and changes no
-campaigns, ad groups or bids. Make those changes in Google Ads or with the full plugin.
+Only after you approve. Keyword research itself is read-only and creates no keyword plans. Adding keywords, building campaigns and other Google Ads changes are previewed first and applied only after you approve them in chat; new campaigns start paused.
 
 ### How accurate are the forecasts?
 
@@ -101,7 +110,7 @@ guarantee. Search volumes are Google's rounded monthly averages.
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. The [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale) includes the same Keyword Planner tools plus campaign management and the other integrations. Use `loomascale-keywords` when you only want keyword research.
+No. `loomascale-keywords` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Keyword Planner research plus the rest of Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: Google Ads is the first source it offers to connect. Install one or the other, not both.
 
 ## How does authentication work?
 
@@ -132,6 +141,6 @@ assets/                      logo
 ```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
-[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google.
+[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit.
 [Privacy](https://loomascale.com/privacy), [terms](https://loomascale.com/terms),
 [contact](https://loomascale.com/contact). MIT licensed.

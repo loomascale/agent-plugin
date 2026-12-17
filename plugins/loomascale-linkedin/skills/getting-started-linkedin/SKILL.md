@@ -13,9 +13,8 @@ Use the LinkedIn Ads row with `tools_in_current_plugin: true`. A focused plugin 
 returns `all_sources: false`. Keep in-chat tasks scoped to LinkedIn Ads.
 
 Proceed with an active trial, the Free plan, a paid plan or legacy access. The Free plan
-(`readOnly: true`) allows reads within a weekly task allowance, so run the snapshot
-without asking the user to pay first and offer changes as recommendations only. For a
-pending trial, tell the user before the first metered read that it starts the trial. If
+(`readOnly: true`) allows reads within a daily task allowance, so run the snapshot
+without asking the user to pay first and offer changes as recommendations only. If
 a plan is required, show the returned plan link. If a check fails, offer sign-in or retry.
 
 For `not_connected`, offer **💼 Connect LinkedIn Ads** to see weekly spend and leads. Use

@@ -1,7 +1,7 @@
 interface:
   display_name: "Meta Pixel | LoomaScale"
   short_description: "Meta Pixel and CAPI checks"
-  default_prompt: "Use $loomascale-metapixel to check my Event Match Quality and whether my Conversions API events are deduplicated."
+  default_prompt: "Check my Event Match Quality and whether my Conversions API events are deduplicated."
 
 dependencies:
   tools:

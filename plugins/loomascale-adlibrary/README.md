@@ -5,12 +5,15 @@ Codex and Grok Build. It reads the public Google Ads Transparency Center, Meta A
 Library (formerly the Facebook Ad Library) and TikTok ad library through LoomaScale. Use it to find a competitor's advertiser or Facebook Page and
 list the ads they run by country and date. You can read their headlines, text, images, videos and
 calls to action, and see the reach Meta discloses for ads delivered in the EU and UK. TikTok's
-library covers ads shown in Europe only. You do not need an ad account, and the plugin is read-only.
+library covers ads shown in Europe only. You do not need an ad account.
+It also includes the Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads tools and
+the Google sources for when you connect your own accounts; nothing needs to be connected for
+public ad research.
 
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/adlibrary` and
 ships skills that tell the model how to use its tools.
 
-Choose the plugin's first suggested prompt or use `$getting-started-adlibrary` to look up one competitor's Google and Meta ads. See the [Ad Library getting-started skill](skills/getting-started-adlibrary/SKILL.md).
+Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
 ## What it does
 
@@ -21,7 +24,8 @@ Choose the plugin's first suggested prompt or use `$getting-started-adlibrary` t
 - Reads the payer, selected audience and accounts reached that Meta publishes for ads delivered in the EU and UK
 - Finds a competitor's registered TikTok advertiser, then lists its TikTok ads in a European country with video, text, dates and TikTok's audience estimate
 - Reads who paid for a TikTok ad, its landing page and the countries, ages and genders it targeted
-- Read-only public data: no budgets, spend, bids, targeting interests or conversions
+- Public library data has no budgets, spend, bids, targeting interests or conversions
+- Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads audits, GA4 and the other Google sources in the same plugin, with campaign changes applied only after your approval
 
 ## Example prompts
 
@@ -74,17 +78,24 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 
 ## Skills
 
+These are the all-in plugin's skills, shared as is.
+
 | Skill | What it covers |
 |---|---|
-| `loomascale-adlibrary` | Research competitors' public Google, Meta and TikTok ads and compare their messaging, offers and formats. |
-| `getting-started-adlibrary` | Check access and look up one competitor's Google and Meta ads. |
+| [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a 30-day snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
+| [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
+| [`cross-source-insights`](skills/cross-source-insights/SKILL.md) | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP) evidence. |
+| [`loomascale`](skills/loomascale/SKILL.md) | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP). |
 
 ## What can the LoomaScale MCP server change in my accounts?
 
-Every account tool is read-only. In plain words, this plugin's MCP server:
+Depending on the connected platform and granted permissions, these tools can:
 
-- **Sends:** only a feature request you ask for, to the LoomaScale team as a text message.
-- **Does not** publish, delete, spend money, pay or change access in any account.
+- Create, update, activate, pause, and delete advertising campaigns and related resources.
+- Change advertising budgets and bidding strategies, which may affect actual advertising spend.
+- Create, modify, and publish tracking configurations.
+- Create, update, and delete supported analytics and marketing resources.
+- Publish business profile updates and replies to customer reviews.
 
 ## Questions
 
@@ -119,12 +130,11 @@ prove a competitor is not advertising.
 
 ### Can it change my campaigns?
 
-No. Every tool is a read. To compare competitors with your own results or change your
-campaigns, use the full plugin.
+Library research only reads public data. Once you connect your own ad accounts in LoomaScale, the same plugin can audit them and change campaigns, but only after you approve each change in chat; new campaigns start paused.
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. The [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale) includes the same ad library tools plus your own accounts and the other integrations. Use `loomascale-adlibrary` when you only want competitor ad research.
+No. `loomascale-adlibrary` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): the public ad library tools plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: it needs no connected source, so you can research competitors before connecting anything. Install one or the other, not both.
 
 ## How does authentication work?
 
@@ -154,6 +164,6 @@ assets/                      logo
 ```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
-[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta or TikTok.
+[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit.
 [Privacy](https://loomascale.com/privacy), [terms](https://loomascale.com/terms),
 [contact](https://loomascale.com/contact). MIT licensed.

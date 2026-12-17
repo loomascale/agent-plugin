@@ -5,11 +5,14 @@ Build. YouTube ads run in Google Ads, so the plugin connects to your Google Ads 
 through LoomaScale. Use it to report video ad results by in-stream, in-feed and Shorts,
 see which video ads hold viewers, find spend without conversions, launch paused Demand
 Gen video campaigns, and make changes you preview and approve.
+It also includes the rest of the Google Ads tools (Search, Performance Max, Shopping), the
+Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads tools and the other Google sources, with
+Google Ads offered first when you connect.
 
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/youtube` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin's first suggested prompt or use `$getting-started-youtube` to compare two weeks of YouTube ad results. See the [YouTube Ads getting-started skill](skills/getting-started-youtube/SKILL.md).
+Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
 ## What it does
 
@@ -20,6 +23,7 @@ Choose the plugin's first suggested prompt or use `$getting-started-youtube` to 
 - Demand Gen launches: a new video campaign from videos already on YouTube, created paused until you activate it
 - Preview, then apply, status, budget, bidding, ad group targeting and YouTube channel changes you approve
 - Daily budgets above your spend cap are refused
+- Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads audits, GA4 and the other Google sources in the same plugin, with campaign changes applied only after your approval
 
 ## Example prompts
 
@@ -71,20 +75,24 @@ For Claude Code and Codex, complete browser sign-in when the client prompts you.
 
 ## Skills
 
+These are the all-in plugin's skills, shared as is.
+
 | Skill | What it covers |
 |---|---|
-| `loomascale-youtube` | Report and manage YouTube ads in the user's Google Ads accounts with LoomaScale. |
-| `getting-started-youtube` | Check the Google Ads connection and compare two weeks of YouTube ad results. |
+| [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a 30-day snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
+| [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads and Meta Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
+| [`cross-source-insights`](skills/cross-source-insights/SKILL.md) | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP) evidence. |
+| [`loomascale`](skills/loomascale/SKILL.md) | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Reddit Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP). |
 
 ## What can the LoomaScale MCP server change in my accounts?
 
-Most tools only read. The tools below change something in your accounts or send data out of LoomaScale. Each one runs only after you approve it in chat, and many show a dry run or preview first. In plain words, this plugin's MCP server can:
+Depending on the connected platform and granted permissions, these tools can:
 
-- **Send data:** only a feature request you ask for, to the LoomaScale team as a text message.
-- **Publish:** turn on Demand Gen campaigns, ad groups and ads so they start serving on YouTube.
-- **Delete:** nothing. Campaigns can be paused, not deleted.
-- **Spend money:** create Demand Gen campaigns, turn them on, and raise budgets and bids. New campaigns start paused. No tool adds a payment method, pays an invoice or buys anything.
-- **Change access:** nothing. No tool invites users, changes user roles or shares an account.
+- Create, update, activate, pause, and delete advertising campaigns and related resources.
+- Change advertising budgets and bidding strategies, which may affect actual advertising spend.
+- Create, modify, and publish tracking configurations.
+- Create, update, and delete supported analytics and marketing resources.
+- Publish business profile updates and replies to customer reviews.
 
 ## Questions
 
@@ -114,7 +122,7 @@ Studio.
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. The [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale) includes the same YouTube tools plus Search, Performance Max, Shopping, Meta Ads and the other integrations. Use `loomascale-youtube` when YouTube ads are all you work on.
+No. `loomascale-youtube` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): YouTube and Demand Gen reporting plus the rest of Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: Google Ads is the first source it offers to connect. Install one or the other, not both.
 
 ## How does authentication work?
 
@@ -145,6 +153,5 @@ assets/                      logo
 ```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
-[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google or
-YouTube. [Privacy](https://loomascale.com/privacy), [terms](https://loomascale.com/terms),
+[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit. [Privacy](https://loomascale.com/privacy), [terms](https://loomascale.com/terms),
 [contact](https://loomascale.com/contact). MIT licensed.

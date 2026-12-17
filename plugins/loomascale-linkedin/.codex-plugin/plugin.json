@@ -32,7 +32,7 @@
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
-      "Use $getting-started-linkedin to check my LinkedIn Ads connection and show what changed in spend and leads this week.",
+      "Help me get started with LinkedIn Ads: check my connection and show what changed in spend and leads this week.",
       "Which job titles and seniorities are my LinkedIn leads coming from, and which ones spend without leads?",
       "Where am I wasting money on LinkedIn Ads?"
     ],

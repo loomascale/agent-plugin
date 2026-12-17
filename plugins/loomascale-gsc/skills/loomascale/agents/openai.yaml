@@ -1,7 +1,7 @@
 interface:
   display_name: "LoomaScale integration workflows"
   short_description: "Manage ads, analyze GA4 and edit tracking settings"
-  default_prompt: "Use $loomascale to choose the relevant connected integrations, complete my marketing task and verify the result."
+  default_prompt: "Pick the right connected integrations, complete my marketing task and verify the result."
 
 dependencies:
   tools:

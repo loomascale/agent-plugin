@@ -1,7 +1,7 @@
 interface:
   display_name: "Getting started with SEO"
   short_description: "Queries closest to page one"
-  default_prompt: "Use $getting-started-seo to check my Search Console connection and find the queries closest to page one."
+  default_prompt: "Help me get started with SEO: check my Search Console connection and find the queries closest to page one."
 
 dependencies:
   tools:
