@@ -118,13 +118,14 @@ codex mcp login loomascale
 
 Grok Build: open `/plugin`, search for **LoomaScale**, and install.
 
-Hermes Agent: install the connection from the MCP catalog, then the skills from the
-plugin catalog. Hermes opens LoomaScale sign-in in your browser on first connection.
+Hermes Agent: install the plugin from the plugin catalog, then sign in. The package
+marks the LoomaScale server `trust: untrusted`, so Hermes asks before every
+write-capable call.
 
 ```text
-hermes mcp install loomascale
 hermes plugins install loomascale
 hermes plugins enable loomascale
+hermes mcp login loomascale
 ```
 
 ### How do I connect Cursor to Google Ads, Meta Ads and TikTok Ads?
@@ -149,6 +150,27 @@ Manual MCP setup connects the hosted tools; a plugin installation also includes 
 bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
 
 For Claude Code, Codex, Grok Build and Hermes Agent, complete browser sign-in when the client prompts you.
+
+### How do I connect Hermes Agent to Google Ads and Meta Ads without the plugin?
+
+Add the LoomaScale server, then sign in in your browser. No API key is needed.
+
+```text
+hermes mcp add loomascale https://api.loomascale.com/mcp --auth oauth
+hermes mcp login loomascale
+```
+
+Then set `trust: untrusted` on the server in `~/.hermes/config.yaml`, the same approval
+gate the plugin package sets, so write tools that change live campaigns, budgets and
+bids ask before they run:
+
+```yaml
+mcp_servers:
+  loomascale:
+    url: https://api.loomascale.com/mcp
+    auth: oauth
+    trust: untrusted
+```
 
 ## Skills
 
@@ -186,7 +208,8 @@ Depending on the connected platform and granted permissions, these tools can:
 
 No. You approve budget changes, status changes, activations and campaign creation
 before they run. LoomaScale checks daily budgets against the cap you set. New
-Google Ads and Meta Ads campaigns start paused.
+Google Ads and Meta Ads campaigns start paused. In Hermes Agent the server runs as
+`trust: untrusted`, so Hermes also asks before every write-capable tool call.
 
 ### Should I install this or a single-integration plugin?
 
