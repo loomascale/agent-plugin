@@ -112,7 +112,7 @@ apply only the approved change and report the returned verification result and a
 `warnings`. A dry run validates the request; Google can still refuse the real write.
 Reporting and investigations never authorize a settings change by themselves.
 Event rules affect future incoming events; they do not emit events immediately or
-rewrite historical data. A new web stream does not install a tag.
+rewrite historical data. A new web stream does not add a tag to the site.
 
 A custom dimension's or metric's parameter name and scope are fixed at creation, and
 an audience's membership conditions cannot be edited later: only its name, description
@@ -134,7 +134,7 @@ user counts for past dates too. Turning Google signals on is a privacy decision
 that the site's privacy policy and consent notice must cover; confirm the user
 wants it rather than proposing it as a fix. Google's Default Channel Group and
 system-generated annotations cannot be changed or deleted. These tools cannot
-delete properties or streams, install website tracking or publish GTM changes.
+delete properties or streams, add tracking code to a website or publish GTM changes.
 
 ## Search Console: finalized organic search evidence
 
@@ -297,8 +297,8 @@ Use `looma_list_entities(tag_manager, version)` for names, history and which ver
 Google supplies no publish timestamps in this list. `looma_list_entities(tag_manager, workspace)` names the
 container's workspaces; `looma_list_entities(tag_manager, trigger/variable)` also lists the enabled built-in
 variables.
-Configuration findings do not prove runtime firing, consent behavior, or page installation.
-A missing tag may be installed directly or in another container; variable-derived conversion
+Configuration findings do not prove runtime firing, consent behavior, or presence on the page.
+A missing tag may be hardcoded on the page or live in another container; variable-derived conversion
 IDs/labels may be unevaluable. Recommend page/runtime verification for those gaps.
 Read calls cannot edit or publish a container.
 

@@ -103,6 +103,18 @@ whose `.claude-plugin/plugin.json` sets `icon`:
 In an update to a live plugin, keep every image and font as it is in the live version, or
 remove them all.
 
+The same review refuses text anywhere in the plugin folder that reads like setup:
+- install steps or the word "install"
+- shell or package-manager commands (`npm`, `curl` and the like)
+- `$VARIABLES`, Codex `$skill` invocations included
+- settings or credentials file names such as `.mcp.json` and `config.yaml`
+- `--options`, CSS custom properties included
+- `window.*` code
+
+Keep setup steps in the repository-root README, which sits outside every plugin folder,
+and link to it without an `#install` anchor. `validate-template.mjs` warns on matches.
+Allowed: `$schema` keys and the manifests' `mcpServers` path.
+
 # Shared skills
 
 `loomascale-ga4`, `-gtm`, `-gsc`, `-gmc`, `-gbp` and `-reddit` serve every LoomaScale tool, so they ship the

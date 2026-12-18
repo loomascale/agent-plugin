@@ -100,7 +100,6 @@ matches, ambiguous identity, unavailable tools, expired references, provider fai
 and plan limits. Use the returned recovery guidance; a provider failure does not
 mean the user should reconnect an ad account. For a plan/trial refusal, relay
 its text as given. Continue useful supported research and report gaps.
-For installation and sign-in, see the [LoomaScale plugin guide](../../README.md).
 
 For a requested comparison with the user's own performance, use
 [cross-source-insights](../cross-source-insights/SKILL.md) for connected-account

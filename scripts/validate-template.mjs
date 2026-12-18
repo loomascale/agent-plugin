@@ -311,6 +311,32 @@ export async function claudeIconProblems(pluginDir) {
   return problems;
 }
 
+// Claude's directory review also refuses text that reads like setup commands: install
+// steps, package managers, $VARIABLES, settings-file names, --options and window.* code.
+// It matches words, so this mirrors it loosely and only warns.
+const COMMAND_TEXT = /\binstall\w*|\b(npm|npx|pip|pipx|brew|yarn|pnpm|curl|wget|uvx)\b|\$(?!schema\b)[A-Za-z_{][\w.{}]*|\.?mcp\.json|settings\.json|config\.yaml|CLAUDE\.md|AGENTS\.md|SessionStart|(?<![\w-])--[a-z][a-z-]+|window\.\w+/gi;
+
+export async function claudeCommandTextProblems(pluginDir) {
+  const manifestPath = path.join(pluginDir, ".claude-plugin", "plugin.json");
+  if (!(await pathExists(manifestPath))) return [];
+  const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
+  if (typeof manifest.icon !== "string") return [];
+  const problems = [];
+  for (const file of await walkFiles(pluginDir)) {
+    if (MEDIA_FILE.test(file) || path.basename(file) === ".DS_Store") continue;
+    const rel = path.relative(pluginDir, file);
+    const lines = (await fs.readFile(file, "utf8")).split("\n");
+    lines.forEach((line, index) => {
+      // Manifests must point to their MCP config; that field is required, not prose.
+      if (/^\s*"mcpServers":\s*"\.\/\.?mcp\.json"/.test(line)) return;
+      for (const match of line.match(COMMAND_TEXT) || []) {
+        problems.push(`${rel}:${index + 1} "${match}"`);
+      }
+    });
+  }
+  return problems;
+}
+
 async function validateSharedSkills() {
   const source = sourceSkillsDir();
   const stat = await fs.lstat(source).catch(() => null);
@@ -455,6 +481,9 @@ async function main() {
 
     for (const problem of await claudeIconProblems(pluginDir)) {
       addError(`${entry.name}: ${problem} (Claude directory review refuses it).`);
+    }
+    for (const problem of await claudeCommandTextProblems(pluginDir)) {
+      addWarning(`${entry.name}: ${problem} reads like a setup command to Claude's directory review.`);
     }
 
     const mcpPath = path.join(pluginDir, "mcp.json");

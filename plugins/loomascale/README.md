@@ -48,8 +48,7 @@ and metric definitions, see the [TikTok Ads reporting workflow](skills/loomascal
 
 ## How do I get started with LoomaScale?
 
-Invoke `$getting-started` in Codex or choose the full plugin’s first suggested
-prompt. In Claude Code, Cursor or Grok Build, ask “Help me get started with
+Choose the full plugin’s first suggested prompt, or ask “Help me get started with
 LoomaScale.” The [getting-started skill](skills/getting-started/SKILL.md) checks
 your connections and plan access, then looks for one finding you can act on.
 For ads, it compares the last 30 complete days with the 30 days before and
@@ -90,87 +89,17 @@ and the public library. The skill includes separate guides for
 [Meta Ads competitor research](skills/competitor-ad-research/references/meta-ads.md)
 and [TikTok Ads competitor research](skills/competitor-ad-research/references/tiktok-ads.md).
 
-In Codex, invoke `$competitor-ad-research` with the competitor and market, or ask
-the research question directly. The plugin also includes
+Ask the research question with the competitor and market. The plugin also includes
 [integration workflows](skills/loomascale/SKILL.md) for your own accounts and
 [cross-source insights](skills/cross-source-insights/SKILL.md) for performance analysis.
 
-## Install
+## How do I set up LoomaScale?
 
 You need a [LoomaScale](https://loomascale.com) account. Public competitor ad research
 does not require an ad-account connection. Connect the relevant ad account or data
-source when you want to inspect or manage your own resources.
-
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale@loomascale
-codex mcp login loomascale
-```
-
-Grok Build: open `/plugin`, search for **LoomaScale**, and install.
-
-Hermes Agent: install the plugin from the plugin catalog, then sign in. The package
-marks the LoomaScale server `trust: untrusted`, so Hermes asks before every
-write-capable call.
-
-```text
-hermes plugins install loomascale
-hermes plugins enable loomascale
-hermes mcp login loomascale
-```
-
-### How do I connect Cursor to Google Ads, Meta Ads and TikTok Ads?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key is needed. Connect your ad accounts in
-LoomaScale for account audits and campaign management; public competitor research
-needs only LoomaScale sign-in.
-
-```json
-{
-  "mcpServers": {
-    "loomascale": {
-      "url": "https://api.loomascale.com/mcp"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code, Codex, Grok Build and Hermes Agent, complete browser sign-in when the client prompts you.
-
-### How do I connect Hermes Agent to Google Ads and Meta Ads without the plugin?
-
-Add the LoomaScale server, then sign in in your browser. No API key is needed.
-
-```text
-hermes mcp add loomascale https://api.loomascale.com/mcp --auth oauth
-hermes mcp login loomascale
-```
-
-Then set `trust: untrusted` on the server in `~/.hermes/config.yaml`, the same approval
-gate the plugin package sets, so write tools that change live campaigns, budgets and
-bids ask before they run:
-
-```yaml
-mcp_servers:
-  loomascale:
-    url: https://api.loomascale.com/mcp
-    auth: oauth
-    trust: untrusted
-```
+source when you want to inspect or manage your own resources. Sign in through your
+browser when your assistant asks. Step-by-step setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor, Grok Build and Hermes Agent](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -208,41 +137,26 @@ Depending on the connected platform and granted permissions, these tools can:
 
 No. You approve budget changes, status changes, activations and campaign creation
 before they run. LoomaScale checks daily budgets against the cap you set. New
-Google Ads and Meta Ads campaigns start paused. In Hermes Agent the server runs as
-`trust: untrusted`, so Hermes also asks before every write-capable tool call.
+Google Ads and Meta Ads campaigns start paused.
 
-### Should I install this or a single-integration plugin?
+### Which plugin should I use: this one or a single-integration plugin?
 
-Install `loomascale` if you work across ads and analytics: it covers every integration on one connection. The single-integration plugins ([Meta Ads](../loomascale-meta), [Meta Pixel](../loomascale-metapixel), [TikTok Ads](../loomascale-tiktok), [Google Ads](../loomascale-tiktokpixel), [LinkedIn Ads](../loomascale-linkedin), [Reddit Ads](../loomascale-reddit), [Google Ads Keyword Planner](../loomascale-keywords), [Google and Meta Ad Library](../loomascale-adlibrary), [YouTube Ads](../loomascale-youtube), [Google Analytics 4](../loomascale-ga4), [Google Tag Manager](../loomascale-gtm), [Google Search Console](../loomascale-gsc), [SEO](../loomascale-seo), [Google Merchant Center](../loomascale-gmc), [Google Business Profile](../loomascale-gbp), [Microsoft Ads](../loomascale-msads)) are listed under one product. Meta Ads, Meta Pixel, LinkedIn Ads, SEO and Microsoft Ads expose only that product's tools, which keeps the model focused. Google Ads, TikTok Ads, Google Ads Keyword Planner, Ad Library, YouTube Ads, Google Analytics 4, Google Tag Manager, Google Search Console, Google Merchant Center, Google Business Profile and Reddit Ads carry the full LoomaScale toolset, including the write tools listed above.
+Choose `loomascale` if you work across ads and analytics: it covers every integration on one connection. The single-integration plugins ([Meta Ads](../loomascale-meta), [Meta Pixel](../loomascale-metapixel), [TikTok Ads](../loomascale-tiktok), [Google Ads](../loomascale-tiktokpixel), [LinkedIn Ads](../loomascale-linkedin), [Reddit Ads](../loomascale-reddit), [Google Ads Keyword Planner](../loomascale-keywords), [Google and Meta Ad Library](../loomascale-adlibrary), [YouTube Ads](../loomascale-youtube), [Google Analytics 4](../loomascale-ga4), [Google Tag Manager](../loomascale-gtm), [Google Search Console](../loomascale-gsc), [SEO](../loomascale-seo), [Google Merchant Center](../loomascale-gmc), [Google Business Profile](../loomascale-gbp), [Microsoft Ads](../loomascale-msads)) are listed under one product. Meta Ads, Meta Pixel, LinkedIn Ads, SEO and Microsoft Ads expose only that product's tools, which keeps the model focused. Google Ads, TikTok Ads, Google Ads Keyword Planner, Ad Library, YouTube Ads, Google Analytics 4, Google Tag Manager, Google Search Console, Google Merchant Center, Google Business Profile and Reddit Ads carry the full LoomaScale toolset, including the write tools listed above.
 
 ## How does authentication work?
 
-The plugin holds no credentials. The server uses OAuth 2.1 with PKCE and dynamic client
-registration: the client finds the authorization server from the first `401`, registers
-itself, opens the browser for consent, and stores the token.
+You sign in to LoomaScale in your browser, and nothing secret is stored in the plugin. The
+server uses OAuth 2.1 with PKCE and dynamic client registration.
 
 Network endpoints:
 
 - `https://api.loomascale.com/mcp`: MCP server (Streamable HTTP)
-- `https://api.loomascale.com/oauth/authorize`, `/oauth/token`, `/oauth/register`: OAuth 2.1 and dynamic client registration
+- `https://api.loomascale.com/oauth/`: OAuth 2.1 sign-in and dynamic client registration
 - `https://api.loomascale.com/.well-known/oauth-authorization-server` and `/.well-known/oauth-protected-resource`: discovery metadata
 - `https://loomascale.com/oauth-consent`: sign-in and consent screen
 
 Your Google, Meta, TikTok, LinkedIn and Reddit connections live in the LoomaScale dashboard, not in
 this plugin. Changes run only after you approve them.
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-plugin.json                  Hermes Agent manifest (Agent Plugins v1)
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor, Hermes Agent)
-skills/                      Agent Skills
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok or

@@ -12,31 +12,26 @@ Copy the HTML below into an inline HTML response and fill its `menu-data` as des
   :root {
     color-scheme: light dark;
     font: 100%/1.4 system-ui, sans-serif;
-    --purple: #8b5cf6;
-    --blue: #3b82f6;
-    --cyan: #06b6d4;
   }
   body { margin: 0; color: CanvasText; background: Canvas; }
-  section { --accent: var(--cyan); }
   [data-tone="lavender"] {
-    --accent: var(--purple);
     padding: .7rem .8rem;
-    border: 1px solid color-mix(in srgb, var(--accent) 22%, Canvas);
+    border: 1px solid color-mix(in srgb, #8b5cf6 22%, Canvas);
     border-radius: .8rem;
-    background: color-mix(in srgb, var(--accent) 7%, Canvas);
+    background: color-mix(in srgb, #8b5cf6 7%, Canvas);
   }
-  [data-tone="blue"] { --accent: var(--blue); }
   section + section { margin-top: 1rem; }
   .more { margin-top: .4rem; }
   h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
-  .choice + .choice { border-top: 1px solid color-mix(in srgb, var(--accent) 22%, Canvas); }
+  .choice + .choice { border-top: 1px solid color-mix(in srgb, #06b6d4 22%, Canvas); }
+  [data-tone="lavender"] .choice + .choice { border-top-color: color-mix(in srgb, #8b5cf6 22%, Canvas); }
   [data-tone="blue"] .choices { display: flex; flex-wrap: wrap; gap: .4rem; }
   [data-tone="blue"] .choice {
     max-width: 100%;
     box-sizing: border-box;
-    border: 1px solid color-mix(in srgb, var(--accent) 24%, Canvas);
+    border: 1px solid color-mix(in srgb, #3b82f6 24%, Canvas);
     border-radius: .65rem;
-    background: color-mix(in srgb, var(--accent) 7%, Canvas);
+    background: color-mix(in srgb, #3b82f6 7%, Canvas);
   }
   a, summary, .preview { display: block; padding: .4rem .55rem; color: inherit; overflow-wrap: anywhere; }
   a { text-decoration: none; }
@@ -100,7 +95,7 @@ Copy the HTML below into an inline HTML response and fill its `menu-data` as des
         text.hidden = false;
         const range = document.createRange();
         range.selectNodeContents(text);
-        const selection = window.getSelection();
+        const selection = document.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
         status.textContent = "Select and copy the question, then paste it into this chat.";

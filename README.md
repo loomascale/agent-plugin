@@ -72,7 +72,7 @@ Public records do not reveal private budgets, conversions or ROAS.
 Example: "Research example.com's Google ads in the US and compare its messaging with
 the Meta ads from the competitor's official Page. Cite examples and explain any coverage limits."
 
-See the [Google Ads and Meta Ads MCP guide](plugins/loomascale/README.md) for setup and more examples.
+See the [Google Ads and Meta Ads MCP guide](plugins/loomascale/README.md) for skills, example prompts and what the tools can change.
 
 ## Install
 
@@ -159,6 +159,37 @@ plugin folder. See the
 ### Grok Build
 
 Open `/plugin`, search for **LoomaScale**, and install.
+
+### How do I connect Hermes Agent to Google Ads and Meta Ads?
+
+Install the plugin from the Hermes plugin catalog, then sign in in your browser. The
+package marks the LoomaScale server `trust: untrusted`, so Hermes asks before every
+write-capable call.
+
+```text
+hermes plugins install loomascale
+hermes plugins enable loomascale
+hermes mcp login loomascale
+```
+
+Without the plugin, add the server and sign in. No API key is needed.
+
+```text
+hermes mcp add loomascale https://api.loomascale.com/mcp --auth oauth
+hermes mcp login loomascale
+```
+
+Then set `trust: untrusted` on the server in `~/.hermes/config.yaml`, the same approval
+gate the plugin package sets, so write tools that change live campaigns, budgets and
+bids ask before they run:
+
+```yaml
+mcp_servers:
+  loomascale:
+    url: https://api.loomascale.com/mcp
+    auth: oauth
+    trust: untrusted
+```
 
 ### ChatGPT and Claude on the web
 

@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "loomascale",
   "displayName": "LoomaScale Ads",
-  "version": "1.2.31",
+  "version": "1.2.32",
   "description": "Audit ad spend and edit campaigns in Google Ads, Meta Ads, LinkedIn Ads and TikTok Ads. Analyze GA4, Tag Manager, Search Console and competitors' ads.",
   "suggestedPrompts": [
     "Get started with LoomaScale: check my connections and show a snapshot of my last 30 days",

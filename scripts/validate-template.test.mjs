@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { claudeIconProblems, validateCursorManifest } from "./validate-template.mjs";
+import { claudeCommandTextProblems, claudeIconProblems, validateCursorManifest } from "./validate-template.mjs";
 import path from "node:path";
 
 const marketplace = () => ({
@@ -122,4 +122,15 @@ test("Claude icon: only the .claude-plugin icon field may name it", async () => 
   assert.equal(problems.length, 2);
   assert.ok(problems.some((p) => p.includes(".codex-plugin") && p.includes("logo.png")));
   assert.ok(problems.some((p) => p.includes("font.woff2")));
+});
+
+test("Claude command text: flags setup wording, allows $schema and mcpServers", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "cmd-"));
+  await mkdir(path.join(dir, ".claude-plugin"));
+  await writeFile(path.join(dir, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "x", icon: "./i.png" }));
+  await writeFile(path.join(dir, "mcp.json"), '{\n  "$schema": "https://x",\n  "mcpServers": "./mcp.json"\n}\n');
+  await writeFile(path.join(dir, "README.md"), "# x\n");
+  assert.deepEqual(await claudeCommandTextProblems(dir), []);
+  await writeFile(path.join(dir, "README.md"), "Install with npm, set $TOKEN, edit .mcp.json, pass --auth.\n");
+  assert.equal((await claudeCommandTextProblems(dir)).length, 5);
 });

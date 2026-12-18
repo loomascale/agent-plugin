@@ -81,9 +81,6 @@ None of them creates a keyword plan, a campaign or a keyword.
    only. `looma_run_diagnostic(tiktok_ads, ad_review)` explains a rejection in TikTok's words for up to 20
    ads or ad groups.
 
-For installation and sign-in, see the [LoomaScale MCP plugin setup](../../../README.md#install).
-
-
 ## How do I audit Reddit Ads performance?
 
 LoomaScale reads Reddit Ads and edits existing objects: pause or resume
@@ -142,7 +139,7 @@ made before Reddit edit access was requested is refused with a reconnect link; p
 ## How can I check Meta Pixel (Facebook Pixel) and Conversions API health?
 
 These checks read the connected Meta ad account's accessible datasets/pixels;
-they do not install pixels, send events or change tracking settings.
+they do not add pixels to a site, send events or change tracking configuration.
 
 1. Call `looma_list_entities(meta_ads, dataset)` to discover datasets/pixels, last received event
    times and custom conversion rules. Reuse the intended `dataset_id`.
