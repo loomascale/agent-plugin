@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { validateCursorManifest } from "./validate-template.mjs";
+import { claudeIconProblems, validateCursorManifest } from "./validate-template.mjs";
+import path from "node:path";
 
 const marketplace = () => ({
   name: "loomascale",
@@ -103,4 +104,22 @@ test("CLI resolves the repository from its script path", () => {
   });
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /Validation passed/);
+});
+
+test("Claude icon: only the .claude-plugin icon field may name it", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "icon-"));
+  await mkdir(path.join(dir, ".claude-plugin"));
+  await mkdir(path.join(dir, ".codex-plugin"));
+  await mkdir(path.join(dir, "assets"));
+  await writeFile(path.join(dir, "assets", "logo.png"), "");
+  await writeFile(path.join(dir, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "x", icon: "./assets/logo.png" }));
+  await writeFile(path.join(dir, "README.md"), "# x\n");
+  assert.deepEqual(await claudeIconProblems(dir), []);
+
+  await writeFile(path.join(dir, ".codex-plugin", "plugin.json"), JSON.stringify({ interface: { logo: "./assets/logo.png" } }));
+  await writeFile(path.join(dir, "assets", "font.woff2"), "");
+  const problems = await claudeIconProblems(dir);
+  assert.equal(problems.length, 2);
+  assert.ok(problems.some((p) => p.includes(".codex-plugin") && p.includes("logo.png")));
+  assert.ok(problems.some((p) => p.includes("font.woff2")));
 });

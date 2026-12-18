@@ -1,7 +1,7 @@
 {
   "name": "loomascale",
   "displayName": "Google Ads, Meta Ads & TikTok Ads MCP by LoomaScale",
-  "version": "1.2.22",
+  "version": "1.2.23",
   "description": "Google Ads, Meta Ads and TikTok Ads MCP for Cursor. Audit spend, compare video ads, read Reddit Ads reports, approve campaign changes and research competitors' Google, Meta and TikTok ads.",
   "author": {
     "name": "LoomaScale"
@@ -41,6 +41,5 @@
     "google business profile",
     "conversion tracking",
     "performance max"
-  ],
-  "logo": "assets/web-app-manifest-385x385.png"
+  ]
 }

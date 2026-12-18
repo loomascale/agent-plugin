@@ -282,6 +282,35 @@ function resolveMarketplaceSource(source, pluginRoot) {
 // host reads them: Codex through its manifest's skills path, Grok Build and Antigravity from
 // the plugin's own skills/ dir, Gemini CLI through the root skills symlink. The slice plugins
 // listed in shared-skills.mjs carry generated copies, which must match.
+// Claude's directory review refuses a plugin that ships any image or font besides its
+// listing icon, or whose text names an image or font file, the icon included. Only the
+// .claude-plugin "icon" field may point to it.
+const MEDIA_FILE = /\.(png|jpe?g|gif|webp|svg|ico|bmp|avif|woff2?|ttf|otf|eot)$/i;
+const MEDIA_REFERENCE = /[\w./-]+\.(png|jpe?g|gif|webp|svg|ico|bmp|avif|woff2?|ttf|otf|eot)\b/gi;
+
+export async function claudeIconProblems(pluginDir) {
+  const manifestPath = path.join(pluginDir, ".claude-plugin", "plugin.json");
+  if (!(await pathExists(manifestPath))) return [];
+  const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
+  if (typeof manifest.icon !== "string") return [];
+  const iconPath = path.resolve(pluginDir, manifest.icon);
+  const problems = [];
+  for (const file of await walkFiles(pluginDir)) {
+    const rel = path.relative(pluginDir, file);
+    if (path.basename(file) === ".DS_Store") continue;
+    if (MEDIA_FILE.test(file)) {
+      if (file !== iconPath) problems.push(`${rel} is an image or font other than the Claude icon`);
+      continue;
+    }
+    const text = await fs.readFile(file, "utf8");
+    for (const match of text.match(MEDIA_REFERENCE) || []) {
+      if (file === manifestPath && match === manifest.icon) continue;
+      problems.push(`${rel} names image or font "${match}"`);
+    }
+  }
+  return problems;
+}
+
 async function validateSharedSkills() {
   const source = sourceSkillsDir();
   const stat = await fs.lstat(source).catch(() => null);
@@ -423,6 +452,10 @@ async function main() {
     }
 
     await validateComponentFrontmatter(pluginDir, entry.name);
+
+    for (const problem of await claudeIconProblems(pluginDir)) {
+      addError(`${entry.name}: ${problem} (Claude directory review refuses it).`);
+    }
 
     const mcpPath = path.join(pluginDir, "mcp.json");
     if (!(await pathExists(mcpPath))) {

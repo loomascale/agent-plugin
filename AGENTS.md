@@ -85,6 +85,24 @@ Derive the lists from the endpoint's slice in the backend's `McpEndpoint.java`: 
 gmc, gbp and reddit carry the full toolset, not just their product. When a write tool is added
 to an endpoint, update that plugin's section and description in the same change.
 
+# Claude plugin directory: one image, named only by `icon`
+
+Claude's automated review refuses a new plugin that ships any image or font besides its
+listing icon, or whose text names an image or font file. That counts the icon too, and it
+counts every file in the plugin folder, the other agents' manifests included. In a plugin
+whose `.claude-plugin/plugin.json` sets `icon`:
+
+- Keep exactly one image, `assets/web-app-manifest-385x385.png`, and no fonts.
+- Only the Claude `icon` field may name it. Leave `logo`/`composerIcon` out of the Codex,
+  Cursor, Grok and Antigravity manifests, and keep image file names and remote image URLs out
+  of skills and the README (skills use emoji glyphs for provider icons).
+- `scripts/build-openai-zip.sh` adds the Codex `logo` and `composerIcon` back into the
+  OpenAI zip.
+- `validate-template.mjs` fails on a violation.
+
+In an update to a live plugin, keep every image and font as it is in the live version, or
+remove them all.
+
 # Shared skills
 
 `loomascale-ga4`, `-gtm`, `-gsc`, `-gmc`, `-gbp` and `-reddit` serve every LoomaScale tool, so they ship the

@@ -242,7 +242,6 @@ plugin.json                  Hermes Agent manifest (Agent Plugins v1)
 .mcp.json                    MCP server (Claude Code, Grok Build)
 mcp.json                     MCP server (Codex, Cursor, Hermes Agent)
 skills/                      Agent Skills
-assets/                      logo
 ```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by

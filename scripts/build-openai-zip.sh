@@ -32,6 +32,13 @@ const [id, ...files] = process.argv.slice(1);
 for (const file of files) {
   const m = JSON.parse(fs.readFileSync(file, "utf8"));
   m.name = id;
+  // Claude directory review refuses the plugin when any text other than the
+  // .claude-plugin "icon" names the icon, so the repo omits the Codex logo fields.
+  // Put them back for the OpenAI listing.
+  if (file.includes("/.codex-plugin/")) {
+    m.interface.composerIcon = "./assets/web-app-manifest-385x385.png";
+    m.interface.logo = "./assets/web-app-manifest-385x385.png";
+  }
   fs.writeFileSync(file, JSON.stringify(m, null, 2) + "\n");
 }
 ' "$APP_ID" $(find "$STAGE/$name" -maxdepth 2 -name plugin.json)

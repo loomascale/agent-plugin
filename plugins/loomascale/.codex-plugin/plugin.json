@@ -34,8 +34,6 @@
     "displayName": "Meta Ads & Google Ads | Looma",
     "shortDescription": "Google Ads, Meta, TikTok Ads",
     "developerName": "LoomaScale",
-    "composerIcon": "./assets/web-app-manifest-385x385.png",
-    "logo": "./assets/web-app-manifest-385x385.png",
     "brandColor": "#155DFC",
     "capabilities": [
       "Google Ads audit for PPC: campaigns, search terms and conversion tracking; find wasted ad spend and negative keywords",
@@ -69,5 +67,5 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale",
   "skills": "./skills/",
-  "version": "1.2.32"
+  "version": "1.2.33"
 }
