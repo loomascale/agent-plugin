@@ -11,7 +11,7 @@ On this plugin’s `loomascale-meta` connection, call `loomascale_list_data_sour
 
 Proceed with an active trial, the Free plan, a paid plan or legacy access. The Free plan (`readOnly: true`) never expires and allows reads within a daily task allowance, so run the snapshot without asking the user to pay first, and offer changes as recommendations only. With no connection, leave it pending. If a plan is required, show the returned plan link. If a check fails, offer sign-in or retry. Only start account discovery after verifying the provider connection and access. For any other state, show setup or a preview. An account cap can still allow previously used accounts.
 
-For `not_connected`, offer **♾️ Connect Meta Ads** to see weekly Facebook and Instagram ad spend and results. Use the [Meta Ads icon](https://loomascale.com/icons/meta-icon.webp) inside the button, or the glyph in text chat. Use its returned `connect_url` verbatim, falling back to `connections_url` or the [LoomaScale connections dashboard](https://loomascale.com/dashboard/connections). Use **Reconnect** for `needs_attention` and **Recheck** for an unknown or unavailable status. Let the user open the link, then offer **Recheck setup** to refresh both checks.
+For `not_connected`, offer **♾️ Connect Meta Ads** to see weekly Facebook and Instagram ad spend and results. Put the glyph inside the button. Use its returned `connect_url` verbatim, falling back to `connections_url` or the [LoomaScale connections dashboard](https://loomascale.com/dashboard/connections). Use **Reconnect** for `needs_attention` and **Recheck** for an unknown or unavailable status. Let the user open the link, then offer **Recheck setup** to refresh both checks.
 
 ## What changed in my Meta Ads?
 

@@ -11,7 +11,7 @@ Copy the HTML below into an inline HTML response and fill its `menu-data` as des
 <style>
   :root {
     color-scheme: light dark;
-    font: 100%/1.4 Inter, system-ui, sans-serif;
+    font: 100%/1.4 system-ui, sans-serif;
     --purple: #8b5cf6;
     --blue: #3b82f6;
     --cyan: #06b6d4;
@@ -46,7 +46,6 @@ Copy the HTML below into an inline HTML response and fill its `menu-data` as des
   summary::after { content: "⌄"; position: absolute; top: .4rem; right: .55rem; }
   details[open] summary::after { content: "⌃"; }
   .icon { display: inline-grid; place-content: center; width: 1.2em; margin-right: .35em; vertical-align: middle; }
-  .icon img { width: 1.1em; height: 1.1em; object-fit: contain; }
   small { display: block; margin-top: .1rem; }
   .answer { padding: 0 .7rem .65rem; }
   .answer p { margin: .2rem 0 .5rem; }
@@ -77,16 +76,10 @@ Copy the HTML below into an inline HTML response and fill its `menu-data` as des
     return node;
   }
 
-  function icon(filename, glyph) {
-    const mark = element("span");
+  function icon(glyph) {
+    const mark = element("span", glyph);
     mark.className = "icon";
     mark.setAttribute("aria-hidden", "true");
-    const img = element("img");
-    img.alt = "";
-    img.referrerPolicy = "no-referrer";
-    img.addEventListener("error", () => { mark.textContent = glyph; });
-    img.src = "https://loomascale.com/icons/" + encodeURIComponent(filename);
-    mark.append(img);
     return mark;
   }
 
@@ -130,8 +123,8 @@ Copy the HTML below into an inline HTML response and fill its `menu-data` as des
       node.classList.add("preview");
     }
     const source = element("small");
-    for (const [filename, glyph] of item.icons || []) {
-      (isLink ? face : source).append(icon(filename, glyph));
+    for (const glyph of item.icons || []) {
+      (isLink ? face : source).append(icon(glyph));
     }
     face.append(element("strong", item.label));
     if (item.hint) source.append(document.createTextNode(item.hint));

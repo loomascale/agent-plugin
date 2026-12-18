@@ -45,7 +45,7 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-linkedin",
   "skills": "./skills/",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "extensions": {
     "com.openai": {
       "review": {
