@@ -1,6 +1,6 @@
 {
   "name": "loomascale-youtube",
-  "version": "1.0.22",
+  "version": "1.0.23",
   "description": "Report and run YouTube ads through Google Ads: views, view rate, cost per view and conversions by surface, paused Demand Gen launches and approved changes. Includes the full Google Ads toolset and Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",

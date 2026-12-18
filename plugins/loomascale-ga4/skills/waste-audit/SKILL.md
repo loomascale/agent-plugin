@@ -30,7 +30,7 @@ the tracking tolerance, report a likely tracking problem and stop ranking waste
 for that scope. Use [conversion-tracking-audit](../conversion-tracking-audit/SKILL.md)
 to follow it up.
 
-## 3. Pull the evidence
+## 3. Gather the evidence
 
 | Platform | Read | Flag |
 | --- | --- | --- |

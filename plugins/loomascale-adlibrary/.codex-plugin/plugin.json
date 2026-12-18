@@ -57,5 +57,5 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-adlibrary",
   "skills": "./skills/",
-  "version": "1.0.22"
+  "version": "1.0.23"
 }

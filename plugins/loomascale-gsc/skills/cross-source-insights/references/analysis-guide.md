@@ -78,7 +78,7 @@ matching and keep that view distinct from conversion attribution.
 ## Which funnel step loses users?
 
 Use the business's observed event names and relevant page conditions to define
-ordered steps with `looma_get_insights(ga4, funnel)`. Fetch event/custom-definition context
+ordered steps with `looma_get_insights(ga4, funnel)`. Read event and custom-definition context
 when needed. State the counting unit and funnel mode when exposed by the tool;
 do not invent an open-funnel argument. Separate event totals are not an ordered
 funnel and must not be presented as one. Prioritize drop-offs with both sufficient
@@ -175,7 +175,7 @@ analysis changes nothing in GTM; draft fixes and publishing follow the
 - "Show Google Ads impression share lost to rank by device." Use a single-source
   analysis. Ground the resource, metrics and segment fields with
   `looma_search_reference(google_ads, query_fields)` before deciding whether that combination is
-  supported by `looma_run_query(google_ads)`; do not pull GA4 just to add another source.
+  supported by `looma_run_query(google_ads)`; answer from Google Ads alone and leave GA4 out.
 - "Organic clicks fell, but leads did not. Which pages matter?" Align finalized
   GSC page changes with GA4 organic landing-page outcomes and disclose unmatched URLs.
 - "Our Shopping products stopped selling." Check GMC health and current issues,

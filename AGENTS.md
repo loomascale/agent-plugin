@@ -112,7 +112,9 @@ The same review refuses text anywhere in the plugin folder that reads like setup
 - `window.*` code
 
 Keep setup steps in the repository-root README, which sits outside every plugin folder,
-and link to it without an `#install` anchor. `validate-template.mjs` warns on matches.
+and link to it without an `#install` anchor. The check also reads plain verbs as install
+steps: "pull", "add" and "fetch" next to a product name ("pull GA4 to add a source")
+were enough to flag a skill. `validate-template.mjs` warns on matches.
 Allowed: `$schema` keys and the manifests' `mcpServers` path.
 
 # Shared skills
