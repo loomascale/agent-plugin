@@ -35,7 +35,7 @@
       "See which ad groups track with each pixel and which event they optimize for",
       "Compare reported conversions and cost per conversion with the events the pixel received",
       "Pixel checks are read-only: they install nothing and send no events",
-      "TikTok Ads, Google Ads, Meta Ads, LinkedIn Ads and Reddit Ads audits, with campaign changes applied only after your approval",
+      "TikTok Ads, Google Ads, Meta Ads, LinkedIn Ads and Reddit Ads audits, with campaign changes only on your approval",
       "Competitor ad research in Google Ads Transparency Center, Meta Ad Library and TikTok ad library",
       "GA4, Google Tag Manager, Search Console, Merchant Center and Business Profile tools in the same plugin"
     ],
