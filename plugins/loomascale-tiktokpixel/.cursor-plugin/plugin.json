@@ -1,8 +1,8 @@
 {
   "name": "loomascale-tiktokpixel",
-  "displayName": "TikTok Pixel MCP by LoomaScale",
+  "displayName": "Google Ads MCP by LoomaScale",
   "version": "1.0.18",
-  "description": "TikTok Pixel MCP for Cursor: pixel and Events API event counts, attributed events, pixel-to-ad-group mapping and TikTok's tracking diagnostics. Includes TikTok Ads campaign tools and Google Ads, Meta, LinkedIn and Reddit Ads tools.",
+  "description": "Google Ads MCP for Cursor: find wasted spend in search terms, add negative keywords, audit conversion tracking, research keywords with Keyword Planner, launch paused campaigns and apply approved changes. Includes Meta, TikTok, LinkedIn and Reddit Ads tools.",
   "author": {
     "name": "LoomaScale"
   },
@@ -10,14 +10,14 @@
   "repository": "https://github.com/loomascale/agent-plugin",
   "license": "MIT",
   "keywords": [
-    "tiktok pixel",
-    "tiktok pixel mcp",
+    "google ads",
+    "google ads mcp",
     "cursor",
     "mcp",
-    "tiktok events api",
-    "conversion tracking",
-    "pixel diagnostics",
-    "tiktok ads mcp"
+    "ppc",
+    "negative keywords",
+    "google keyword planner",
+    "performance max"
   ],
   "logo": "assets/web-app-manifest-385x385.png"
 }

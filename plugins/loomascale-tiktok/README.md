@@ -18,7 +18,7 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - Video creative analysis: hook rate, hold rate and completion rate by ad, video or Smart+ creative
 - Audience breakdowns by age, gender, country, placement, platform, language, network or interest
 - Delivery diagnosis: TikTok's ad group diagnostics, ad review reasons and creative fatigue (where TikTok enables it)
-- TikTok Pixel event counts, browser and server, for up to 30 days (read-only; the [TikTok Pixel plugin](../loomascale-tiktokpixel) offers the same tools with pixel health as its starting point)
+- TikTok Pixel event counts, browser and server, for up to 30 days (read-only)
 - Competitor research in TikTok's public ad library: find an advertiser and list the ads it showed in a European country (no TikTok connection needed for these lookups)
 - Preview, then apply, status, budget, bid, targeting, schedule and name changes you approve
 - Create paused Upgraded Smart+ website campaigns, ad groups and ads from your creative library

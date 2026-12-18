@@ -124,18 +124,18 @@
     {
       "name": "loomascale-tiktokpixel",
       "source": "./plugins/loomascale-tiktokpixel",
-      "description": "Check TikTok Pixel and Events API health: browser vs server event counts, attributed events and TikTok's tracking diagnostics. Includes TikTok Ads campaign tools and Google Ads, Meta, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "description": "Audit and manage Google Ads: wasted spend, search terms and negative keywords, conversion tracking, Keyword Planner research, paused campaign launches and approved changes. Includes Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
       "version": "1.0.18",
       "category": "productivity",
       "keywords": [
-        "tiktok pixel",
-        "tiktok pixel mcp",
-        "tiktok events api",
-        "events api",
-        "pixel diagnostics",
+        "google ads",
+        "google ads mcp",
+        "ppc",
+        "wasted ad spend",
+        "negative keywords",
         "conversion tracking",
-        "tiktok events manager",
-        "server-side tracking"
+        "google keyword planner",
+        "performance max"
       ]
     },
     {

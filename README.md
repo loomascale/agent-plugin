@@ -14,7 +14,7 @@ checked against a daily spend cap you set.
 ## Which LoomaScale MCP plugin should I install?
 
 Install `loomascale` for Google Ads, Meta Ads and the other supported integrations
-through one MCP connection. Choose a focused plugin when you only need Meta Ads, Meta Pixel and Conversions API checks, TikTok Ads, TikTok Pixel and Events API checks, LinkedIn Ads, Reddit Ads, Microsoft Ads (early access), YouTube ads, Google Ads
+through one MCP connection. Choose a focused plugin when you want Google Ads first in setup, or only need Meta Ads, Meta Pixel and Conversions API checks, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads (early access), YouTube ads, Google Ads
 keyword research, competitor ad research, Google Analytics 4, Google Tag Manager, Google Search Console, SEO across Search Console and GA4, Google Merchant Center, or Google Business Profile.
 The table links to each plugin's setup and examples.
 
@@ -24,7 +24,7 @@ The table links to each plugin's setup and examples.
 | [Meta Ads MCP (`loomascale-meta`)](plugins/loomascale-meta) | `https://api.loomascale.com/mcp/meta` | Facebook and Instagram ad audits, delivery and Meta Pixel diagnosis, Meta Ad Library research, approved campaign changes |
 | [Meta Pixel MCP (`loomascale-metapixel`)](plugins/loomascale-metapixel) | `https://api.loomascale.com/mcp/metapixel` | Read-only Meta Pixel and Conversions API checks: event counts by browser and server, Event Match Quality and Meta's suggested fixes |
 | [TikTok Ads MCP (`loomascale-tiktok`)](plugins/loomascale-tiktok) | `https://api.loomascale.com/mcp/tiktok` | TikTok Ads audits, video creative and audience analysis, delivery and ad review diagnosis, previewed changes and paused Smart+ campaigns first, plus Google Ads, Meta, LinkedIn and Reddit Ads tools |
-| [TikTok Pixel MCP (`loomascale-tiktokpixel`)](plugins/loomascale-tiktokpixel) | `https://api.loomascale.com/mcp/tiktokpixel` | TikTok Pixel and Events API checks first: event counts by browser and server, attributed events and TikTok's tracking diagnostics, plus TikTok, Google Ads, Meta, LinkedIn and Reddit Ads tools |
+| [Google Ads MCP (`loomascale-tiktokpixel`)](plugins/loomascale-tiktokpixel) | `https://api.loomascale.com/mcp/tiktokpixel` | Google Ads first: wasted spend in search terms, negative keywords, conversion tracking audits, Keyword Planner research, paused campaign launches and approved changes, plus Meta, TikTok, LinkedIn and Reddit Ads tools |
 | [Reddit Ads MCP (`loomascale-reddit`)](plugins/loomascale-reddit) | `https://api.loomascale.com/mcp/reddit` | Reddit Ads reports by campaign, subreddit and keyword, ad rejections, Reddit Pixel event checks and approved budget, bid and targeting changes first, plus Google Ads, Meta, TikTok and LinkedIn Ads tools |
 | [Microsoft Ads MCP (`loomascale-msads`)](plugins/loomascale-msads) | `https://api.loomascale.com/mcp/msads` | Read-only Microsoft Ads (Bing Ads) reports, search terms, placements, UET and conversion goal checks, and keyword research; early access |
 | [LinkedIn Ads MCP (`loomascale-linkedin`)](plugins/loomascale-linkedin) | `https://api.loomascale.com/mcp/linkedin` | LinkedIn Ads reports, leads by job title, seniority and industry, waste audits and previewed campaign changes |

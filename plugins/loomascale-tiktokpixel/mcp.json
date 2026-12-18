@@ -2,7 +2,20 @@
   "mcpServers": {
     "loomascale-tiktokpixel": {
       "type": "streamable-http",
-      "url": "https://api.loomascale.com/mcp/tiktokpixel"
+      "url": "https://api.loomascale.com/mcp/tiktokpixel",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.loomascale.com/oauth/authorize",
+            "tokenUrl": "https://api.loomascale.com/oauth/token",
+            "registrationUrl": "https://api.loomascale.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -31,7 +31,7 @@
     "meta ad library"
   ],
   "interface": {
-    "displayName": "Meta Ads & Google Ads | LoomaS",
+    "displayName": "Meta Ads & Google Ads | Looma",
     "shortDescription": "Google Ads, Meta, TikTok Ads",
     "developerName": "LoomaScale",
     "composerIcon": "./assets/web-app-manifest-385x385.png",
@@ -69,5 +69,5 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale",
   "skills": "./skills/",
-  "version": "1.2.29"
+  "version": "1.2.30"
 }
