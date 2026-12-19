@@ -11,6 +11,16 @@ findings in identifiable ad-library records and explain the coverage of the samp
 Public libraries do not expose a competitor's private campaign configuration or
 conversion performance.
 
+## Where does the ad data come from?
+
+The ad records come from SearchApi (searchapi.io), a third-party search data
+provider, through LoomaScale's own SearchApi account. LoomaScale does not call a
+Google, Meta or TikTok API for this research, and the user connects no Google, Meta or
+TikTok account and supplies no key. SearchApi returns what Google's Ads Transparency
+Center, Meta's Ad Library and TikTok's Commercial Content Library publish. When
+presenting findings, name SearchApi as the source along with the library link of each
+example.
+
 ## What should be researched?
 
 Reuse the competitors, platforms, market and research question already supplied.

@@ -68,5 +68,5 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-ga4",
   "skills": "./skills/",
-  "version": "1.0.33"
+  "version": "1.0.34"
 }

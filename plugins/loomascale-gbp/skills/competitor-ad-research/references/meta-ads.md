@@ -1,7 +1,8 @@
 # Meta Ads competitor research
 
 Research public Meta Ad Library ads across Facebook and Instagram using the advertiser
-Page identity. A public library record is separate from an ad in a managed account.
+Page identity. The records are retrieved through SearchApi (searchapi.io), a
+third-party search data provider. A public library record is separate from an ad in a managed account.
 
 ## How is the advertiser Page found?
 

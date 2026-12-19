@@ -2,7 +2,7 @@
 
 `loomascale-adlibrary` is a competitor ad research MCP plugin for Cursor, Claude Code,
 Codex and Grok Build. It reads the public Google Ads Transparency Center, Meta Ad
-Library (formerly the Facebook Ad Library) and TikTok ad library through LoomaScale. Use it to find a competitor's advertiser or Facebook Page and
+Library (formerly the Facebook Ad Library) and TikTok ad library through LoomaScale, which retrieves them from SearchApi (searchapi.io). Use it to find a competitor's advertiser or Facebook Page and
 list the ads they run by country and date. You can read their headlines, text, images, videos and
 calls to action, and see the reach Meta discloses for ads delivered in the EU and UK. TikTok's
 library covers ads shown in Europe only. You do not need an ad account.
@@ -109,8 +109,10 @@ LoomaScale allowance, and it never counts toward the ad-account allowance.
 
 From Google's public [Ads Transparency Center](https://adstransparency.google.com/),
 Meta's public [Ad Library](https://www.facebook.com/ads/library/) and TikTok's public
-[Commercial Content Library](https://library.tiktok.com/), retrieved through a
-search data provider. The tools show what those libraries publish for a country and date
+[Commercial Content Library](https://library.tiktok.com/), retrieved through
+SearchApi (searchapi.io), a third-party search data provider, with LoomaScale's own
+SearchApi account. LoomaScale does not call Google, Meta or TikTok APIs for these
+lookups, and you connect no account with them. The tools show what those libraries publish for a country and date
 range; coverage and retention follow Google's, Meta's and TikTok's own rules.
 
 ### Which countries does the TikTok ad library cover?

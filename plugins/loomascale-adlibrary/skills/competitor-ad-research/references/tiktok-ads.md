@@ -2,7 +2,9 @@
 
 Research public TikTok ad library (Commercial Content Library) ads using the
 advertiser's registered identity. A public library record is separate from an ad in a
-managed TikTok Ads account, and none of these calls needs a TikTok connection.
+managed TikTok Ads account, and none of these calls needs a TikTok connection. The
+records are retrieved through SearchApi (searchapi.io), a third-party search data
+provider.
 
 ## Which markets does the library cover?
 

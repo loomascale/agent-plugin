@@ -82,6 +82,13 @@ Compare public ad creatives, messaging, offers, calls to action and disclosed la
 pages. Results include source links, dates and coverage limits. Sign in to LoomaScale;
 you do not need to connect your own ad account.
 
+### Where does the competitor ad data come from?
+
+LoomaScale retrieves these public ad records from SearchApi (searchapi.io), a
+third-party search data provider, through LoomaScale's own SearchApi account. It does
+not call Google, Meta or TikTok APIs for this research, and you connect no Google, Meta
+or TikTok account. The records reflect what each public library publishes.
+
 Public ad records do not reveal private campaign budgets, conversions or ROAS.
 Available tools and historical coverage depend on the client's current connection
 and the public library. The skill includes separate guides for

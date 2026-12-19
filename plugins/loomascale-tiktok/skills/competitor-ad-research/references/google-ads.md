@@ -1,6 +1,7 @@
 # Google Ads competitor research
 
-Use Google's public Ads Transparency Center through the available LoomaScale tools.
+Research ads published in Google's public Ads Transparency Center, retrieved through
+SearchApi (searchapi.io), a third-party search data provider.
 These records describe public creatives, not a competitor's private Google Ads account.
 
 ## How is the advertiser identified?

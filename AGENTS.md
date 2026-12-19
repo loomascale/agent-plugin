@@ -117,6 +117,17 @@ steps: "pull", "add" and "fetch" next to a product name ("pull GA4 to add a sour
 were enough to flag a skill. `validate-template.mjs` warns on matches.
 Allowed: `$schema` keys and the manifests' `mcpServers` path.
 
+# Claude plugin directory: name the ad-library data source
+
+Claude's review refuses a server that serves another company's branded API with
+LoomaScale's credentials unless the listing names the party it relays to. The Google,
+Meta and TikTok ad-library tools get their data from SearchApi (searchapi.io) under
+LoomaScale's key (`SearchApi*Client.java` in the backend), not from Google, Meta or
+TikTok APIs. Wherever a skill, README or description claims competitor or ad-library
+research, say the records are sourced from SearchApi and that the user connects no
+Google, Meta or TikTok account for it. If the backend changes provider, change the name
+everywhere in the same change.
+
 # Shared skills
 
 `loomascale-ga4`, `-gtm`, `-gsc`, `-gmc`, `-gbp` and `-reddit` serve every LoomaScale tool, so they ship the
