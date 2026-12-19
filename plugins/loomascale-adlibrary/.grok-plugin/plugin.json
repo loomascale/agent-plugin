@@ -1,6 +1,6 @@
 {
   "name": "loomascale-adlibrary",
-  "version": "1.0.24",
+  "version": "1.0.25",
   "description": "Research competitors' public Google, Facebook, Instagram and TikTok ads in the Google Ads Transparency Center, Meta Ad Library and TikTok ad library, sourced from SearchApi (searchapi.io). No ad account needed. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads account tools once you connect an account. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",

@@ -36,8 +36,8 @@ for (const file of files) {
   // .claude-plugin "icon" names the icon, so the repo omits the Codex logo fields.
   // Put them back for the OpenAI listing.
   if (file.includes("/.codex-plugin/")) {
-    m.interface.composerIcon = "./assets/web-app-manifest-385x385.png";
-    m.interface.logo = "./assets/web-app-manifest-385x385.png";
+    m.interface.composerIcon = "./.claude-plugin/icon.png";
+    m.interface.logo = "./.claude-plugin/icon.png";
   }
   fs.writeFileSync(file, JSON.stringify(m, null, 2) + "\n");
 }
