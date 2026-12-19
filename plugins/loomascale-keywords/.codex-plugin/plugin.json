@@ -55,5 +55,5 @@
   "mcpServers": "./mcp.json",
   "name": "loomascale-keywords",
   "skills": "./skills/",
-  "version": "1.0.25"
+  "version": "1.0.26"
 }

@@ -1,6 +1,6 @@
 {
   "name": "loomascale-tiktok",
-  "version": "1.0.27",
+  "version": "1.0.28",
   "description": "Audit TikTok Ads spend, video creatives and audiences, diagnose delivery and ad review, and preview budget or bid changes for your approval. Includes Google Ads, Meta, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",

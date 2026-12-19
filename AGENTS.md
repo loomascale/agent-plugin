@@ -92,7 +92,7 @@ listing icon, or whose text names an image or font file. That counts the icon to
 counts every file in the plugin folder, the other agents' manifests included. In a plugin
 whose `.claude-plugin/plugin.json` sets `icon`:
 
-- Keep exactly one image, `.claude-plugin/icon.png`, the path the directory loads the listing icon from, and no fonts.
+- Keep exactly one image, `assets/icon.png` (512×512 PNG; the live 385px icon did not render in the listing), and no fonts.
 - Only the Claude `icon` field may name it. Leave `logo`/`composerIcon` out of the Codex,
   Cursor, Grok and Antigravity manifests, and keep image file names and remote image URLs out
   of skills and the README (skills use emoji glyphs for provider icons).
