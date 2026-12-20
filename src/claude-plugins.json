@@ -10,7 +10,7 @@
     {
       "id": "loomascale-google-ads",
       "integration": "Google Ads",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Google Ads connected. No API key or Google Ads developer token is needed.",
       "description": "Audit and manage Google Ads in Claude with LoomaScale: wasted spend, search terms and negative keywords, conversion tracking, impression share, Keyword Planner research, and paused Search, Performance Max, Shopping and Demand Gen launches.",
       "keywords": [
