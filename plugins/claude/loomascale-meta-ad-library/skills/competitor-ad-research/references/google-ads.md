@@ -15,7 +15,7 @@ For a company name, call `looma_search_ad_library(google_ads, advertisers)` with
 guessed IDs. Distinguish advertiser registration country from the market researched.
 Clarify genuinely ambiguous candidates. Select one advertiser with `advertiser_id`
 when the research is about that entity's ads rather than every ad associated with
-a website. Pass `query` or `advertiser_id`, not both. The latter accepts a public
+a website. Give `query` or `advertiser_id`, not both. The latter accepts a public
 AR identifier or a Transparency Center advertiser URL, not a Google Ads customer ID.
 
 ## How are creatives and copy read?
@@ -32,10 +32,10 @@ It takes no `country` argument. Preserve each pair: a creative ID alone is not t
 complete lookup. Review returned `variants`, `regions`, `found`, `coverage` and
 `warnings`; rendered variants are examples, not a complete responsive-ad asset list.
 
-Continue a listing by passing `nextCursor` as `cursor`, with the same effective
+Continue a listing by giving `nextCursor` as `cursor`, with the same effective
 selector and filters. Use the dates returned by the previous call so relative
 defaults cannot change across days. An expired or unavailable continuation limits
-coverage; report it rather than guessing a new provider token.
+coverage; report it rather than guessing a new cursor.
 
 ## How should the evidence be interpreted?
 

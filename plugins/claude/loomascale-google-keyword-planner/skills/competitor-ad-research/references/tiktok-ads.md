@@ -53,7 +53,7 @@ when the library shows any; it is often null because the message is in the video
 video link does not reveal what is said or shown: describe a creative only after
 viewing it. Media links are signed and expire within hours, so cite `libraryUrl`.
 Review `effectiveQuery`, `scope`, `coverage` and `warnings` before comparing results.
-Pass the returned `nextCursor` as `cursor` unchanged; other arguments can be omitted
+Give the returned `nextCursor` as `cursor` unchanged; other arguments can be omitted
 when continuing.
 
 ## When are ad details useful?

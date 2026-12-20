@@ -45,7 +45,7 @@ Compare against data, not against a remembered previous run.
 | Budget running out or unspent | `looma_run_diagnostic(google_ads, pacing)`, `looma_run_diagnostic(meta_ads, pacing)`; month-to-date daily spend | Forecast misses the monthly budget by more than the pacing tolerance |
 | Disapproved or limited ads | `looma_list_entities(google_ads, ad)`, `looma_run_diagnostic(meta_ads, delivery_issues)`, `looma_run_diagnostic(tiktok_ads, ad_review)` | A serving ad became disapproved or limited |
 | Billing | `looma_run_diagnostic(google_ads, billing)` | A payment problem or an account budget near its end |
-| Creative fatigue (weekly) | `looma_get_insights(meta_ads, performance)` at ad level, `looma_run_diagnostic(tiktok_ads, creative_fatigue)` | Last 2 weeks against the 2 before pass the fatigue levels |
+| Creative fatigue (weekly) | `looma_get_insights(meta_ads, performance)` at ad level, `looma_run_diagnostic(tiktok_ads, creative_fatigue)` | Last 2 weeks against the 2 before cross the fatigue levels |
 | Tracking configuration (weekly) | `looma_run_diagnostic(tag_manager, tracking_audit)`, `looma_get_insights(ga4, conversions)` | A new high-severity finding, or a key event that stopped |
 
 Run only the checks the user asked for. A daily run should stay short: the first

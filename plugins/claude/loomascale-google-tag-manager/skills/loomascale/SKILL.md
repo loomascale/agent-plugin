@@ -149,7 +149,7 @@ Read only the guide needed for the task:
 
 ## Resolve accounts once and carry their IDs forward
 
-Pass the discovered target as `account_id` on every subsequent call. Preserve IDs
+Give the discovered target as `account_id` on every subsequent call. Preserve IDs
 as strings.
 
 | Integration | What `account_id` holds |

@@ -6,7 +6,7 @@ Calls are written `tool(platform, selector)` as defined in the [LoomaScale skill
 
 ## Business Profile: resolve the location first
 
-A location is named by its numeric Business Profile location ID, passed as
+A location is named by its numeric Business Profile location ID, given as
 `account_id`. It can be omitted when the login reaches exactly one location. Never substitute a Google Ads customer ID, a GA4
 property ID, a Merchant Center account ID or a Maps place ID.
 
@@ -62,7 +62,7 @@ are not market search volume and not a ranking position.
 
 `looma_list_entities(business_profile, review)` (`account_id` for the location, `cursor`, `limit`; `order_by` in `params_json`) reads one
 location, or up to 50 locations of one account (`looma_guide` shows how to
-pass several). `order_by` is `updateTime desc` (default), `rating desc` or
+give several). `order_by` is `updateTime desc` (default), `rating desc` or
 `rating`. Each review has an ID, a 1–5 rating, the comment, the reviewer's display name,
 created and updated times, and the owner reply with its time when one exists. For a single
 location Google may also supply `averageRating` and `totalReviewCount`; when they are

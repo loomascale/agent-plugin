@@ -18,7 +18,7 @@ Reuse the accounts, dates and goal already agreed in the conversation. Otherwise
 list accounts (`looma_list_accounts(google_ads)`, `looma_list_accounts(meta_ads)`,
 `looma_list_accounts(tiktok_ads)`, `looma_list_accounts(linkedin_ads)`, `looma_list_accounts(reddit_ads)`)
 and ask only when several unrelated accounts are reachable. Default window: the
-last 30 complete days ending yesterday. Pass the explicit account ID as
+last 30 complete days ending yesterday. Give the explicit account ID as
 `account_id` on every call.
 
 ## 2. Check tracking before calling anything waste

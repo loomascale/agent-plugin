@@ -16,7 +16,7 @@ arguments, paging and the change rules.
 Reuse a location verified in the conversation. Otherwise call `looma_list_entities(business_profile, location)`
 (`looma_list_accounts(business_profile)` first when several accounts are reachable). With several
 locations, ask which one to audit, or audit up to five the user names and report
-each separately. Pass the numeric location ID as `account_id` on every call.
+each separately. Give the numeric location ID as `account_id` on every call.
 
 ## 2. Read the current profile
 

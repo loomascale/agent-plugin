@@ -56,7 +56,7 @@ If Business Profile is not connected in `looma_get_workspace`, answer from the o
   `looma_list_accounts(reddit_ads)` and
   `looma_list_accounts(ga4)`; use `looma_list_accounts(search_console)`, `looma_list_accounts(merchant_center)`,
   `looma_list_accounts(tag_manager)` or `looma_list_entities(business_profile, location)` when their evidence is relevant and
-  available. Pass the explicit account, property, site, container or location ID as `account_id` on subsequent reads. Google manager accounts
+  available. Give the explicit account, property, site, container or location ID as `account_id` on subsequent reads. Google manager accounts
   contain client accounts; query the relevant client.
   Respect dashboard resource switches.
 - Before comparing GA4 with ads, call `looma_get_entity(ga4, property)` for time zone and
@@ -82,7 +82,7 @@ Prefer a typed read when it answers the question. Before **every** `looma_run_qu
 complete this preflight; never send a speculative query to discover the schema:
 
 1. `looma_run_query(google_ads)` takes `query` (one GAQL SELECT string) and
-   `account_id`. Do not pass SQL-style `fields`, `resource`, `filters`,
+   `account_id`. Do not give SQL-style `fields`, `resource`, `filters`,
    `date_range` or `gaql` arguments to this tool.
 2. Call `looma_search_reference(google_ads, query_fields)` with the intended `FROM` resource as `parent` before
    constructing the query. It takes `resource` in `params_json` and optional

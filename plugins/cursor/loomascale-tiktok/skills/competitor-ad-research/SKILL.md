@@ -62,7 +62,7 @@ payer, the landing page and the targeting.
 
 Stop once the requested question has enough supporting examples. For an exhaustive
 inventory, follow available continuations or explain the remaining coverage and
-limits. Pass cursors and Meta ad references unchanged; never reconstruct them from
+limits. Give cursors and Meta ad references unchanged; never reconstruct them from
 an ID. A partial page or unavailable continuation cannot establish an account total.
 
 Keep each example's advertiser, public ad ID, stable library link, observed dates,

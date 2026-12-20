@@ -3,7 +3,7 @@
 Use this guide for Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads,
 LinkedIn Ads and Reddit Ads.
 For connected-account work, resolve the account with `looma_list_accounts(platform)`
-and pass it as `account_id`. For public competitor ads, follow
+and give it as `account_id`. For public competitor ads, follow
 [competitor ad research](../../competitor-ad-research/SKILL.md): it uses public
 advertiser/Page IDs and does not require access to the competitor's ad account.
 Calls are written `tool(platform, selector)` as defined in the
@@ -47,14 +47,14 @@ None of them creates a keyword plan, a campaign or a keyword.
    figures. Call it once per budget to compare scenarios and present the result
    as an estimate, not a guarantee.
 4. Place new keywords into existing ad groups with `looma_research_keywords(google_ads, ad_group_themes)`:
-   pass the keywords and the candidate ad group IDs, review the suggested ad
+   give the keywords and the candidate ad group IDs, review the suggested ad
    group and match type for each keyword, then add approved ones with
    `looma_create_entity(google_ads, keyword)`. Unusable ad groups are not enabled or sit in a removed
    campaign; unmatched keywords may need a new ad group.
 
 ## How do I audit TikTok Ads performance?
 
-1. Find the ad account with `looma_list_accounts(tiktok_ads)` and pass it as
+1. Find the ad account with `looma_list_accounts(tiktok_ads)` and give it as
    `account_id`. Use `looma_get_insights(tiktok_ads, performance)`
    to compare spend, conversions and cost per conversion by campaign, ad group or
    ad over the requested dates. For purchase ROAS, request `complete_payment_roas`
@@ -89,9 +89,9 @@ LoomaScale reads Reddit Ads and edits existing objects: pause or resume
 (`looma_update_entity`). Call a write with `dry_run: true`, show the user the preview, and
 repeat it without `dry_run` only after they approve. It creates and deletes nothing on
 Reddit: give those as recommendations the user makes in Reddit Ads Manager. A connection
-made before Reddit edit access was requested is refused with a reconnect link; pass it on.
+made before Reddit edit access was requested is refused with a reconnect link; show it to the user.
 
-1. Find the ad account with `looma_list_accounts(reddit_ads)` and pass it as
+1. Find the ad account with `looma_list_accounts(reddit_ads)` and give it as
    `account_id`. Call `looma_get_insights(reddit_ads, performance)` with `since` and `until`
    (YYYY-MM-DD, inclusive, in the account's time zone) and `level` CAMPAIGN,
    AD_GROUP or AD. Rows carry ids only: join names from `looma_list_entities(reddit_ads, campaign)`,
@@ -255,12 +255,12 @@ TikTok Ads changes are limited to existing objects: `looma_set_status(tiktok_ads
 DISABLED; it cannot delete), `looma_update_budget(tiktok_ads, campaign/adgroup)` (the amount only; the budget
 stays daily or lifetime, and an object with no budget of its own is refused),
 `looma_update_entity(tiktok_ads, bidding)` (only the bid the ad group's strategy already uses),
-`looma_update_entity(tiktok_ads, campaign/adgroup/ad)`, `looma_update_entity(tiktok_ads, adgroup_targeting)` (each list passed replaces
+`looma_update_entity(tiktok_ads, campaign/adgroup/ad)`, `looma_update_entity(tiktok_ads, adgroup_targeting)` (each list given replaces
 the ad group's list for that criterion, so read it with `looma_list_entities(tiktok_ads, adgroup)` first
-and pass the full list; omitted criteria stay as they are),
+and give the full list; omitted criteria stay as they are),
 `looma_update_entity(tiktok_ads, adgroup_schedule)` (start, end, open-ended or not, and dayparting;
 times are UTC) and `looma_set_status(tiktok_ads, creative)` (enable or pause single creatives
-inside an Upgraded Smart+ ad, by the `adMaterialIds` from the `MATERIAL` report, passed as `entity_ids`).
+inside an Upgraded Smart+ ad, by the `adMaterialIds` from the `MATERIAL` report, given as `entity_ids`).
 Call each with `dry_run:true`, show the proposed change, and
 repeat without it after approval. They work on manual, Smart+ and Upgraded Smart+
 campaigns; an Upgraded Smart+ ad is addressed by its `smartPlusAdId`.

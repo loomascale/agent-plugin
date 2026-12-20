@@ -29,7 +29,7 @@ Google Ads customer IDs, GA4 property IDs, and Merchant Center account IDs are d
 ## GA4: traffic, attribution, funnels, or now
 
 Call `looma_get_entity(ga4, property)` with `account_id` for the property's time zone and currency;
-report dates use that zone. Pass `sections` in `params_json` on the same call for attribution, data retention,
+report dates use that zone. Give `sections` in `params_json` on the same call for attribution, data retention,
 reporting identity, Google signals and user-provided data settings; each section returns its own
 status. Read `looma_list_entities(ga4, property_annotation)` before explaining a change, and
 `looma_list_entities(ga4, change_event)` to see who changed which setting and when.
@@ -83,7 +83,7 @@ returned by a tool or the [LoomaScale connections dashboard](https://loomascale.
 An edit-role refusal requires changing the login's property access in Google Analytics.
 
 Read `looma_get_entity(ga4, tracking_configuration)` with the verified `account_id` to inspect
-current settings and discover key event, stream and rule IDs. Pass the stream ID as `parent_id` to
+current settings and discover key event, stream and rule IDs. Give the stream ID as `parent_id` to
 inspect one web stream fully; preserve section errors and incomplete coverage.
 
 | Requested change | Tools |
@@ -120,7 +120,7 @@ and event trigger can. Never archive and recreate an audience to change its cond
 unless the user asks for exactly that, because the new audience starts empty and
 linked ad platforms lose the old one. Archiving a custom definition or an audience
 cannot be undone with these tools. Ask the user whether ads personalization should be
-on before creating a Google Ads link, and pass `ads_personalization_enabled`
+on before creating a Google Ads link, and give `ads_personalization_enabled`
 explicitly in `settings`. Linking does not import key events into Google Ads as conversions; that is
 a separate Google Ads change. An attribution change affects reports and the
 conversions GA4 exports to linked Google Ads accounts.
@@ -197,7 +197,7 @@ on `product_view` for affected products. Health accepts, in `params_json`, optio
 `SHOPPING_ADS` or `FREE_LISTINGS` and a two-letter `country` such as `US`. Keep destination/country
 counts separate: health totals sum those rows and do not establish a unique product count.
 
-Pass disapproval MCQL as `query` with the verified `account_id`:
+Give disapproval MCQL as `query` with the verified `account_id`:
 
 ```sql
 SELECT id, offer_id, title, aggregated_reporting_context_status, item_issues FROM product_view WHERE aggregated_reporting_context_status = 'NOT_ELIGIBLE_OR_DISAPPROVED' LIMIT 50
@@ -236,14 +236,14 @@ Read before writing, and name the account explicitly when the login reaches more
 3. Website → `looma_update_entity(merchant_center, homepage)` with `uri`: the default call is a dry run that reports the
    current site and claim; call again with `confirm: true` only after the user confirmed the
    exact URL. Then `looma_update_entity(merchant_center, homepage_claim)` (default `overwrite:false`); a verification refusal
-   means the site must be verified for that Google login first. Pass `overwrite:true` only
+   means the site must be verified for that Google login first. Give `overwrite:true` only
    when the user explicitly asked to move the claim from their other Merchant Center account;
    that call is a dry run, and `overwrite:true` + `"confirm": true` takes the claim only after the
    user approved it. `looma_update_entity(merchant_center, autofeed_settings)` is a dry run too until `"confirm": true`.
 4. Feeds → `looma_list_entities(merchant_center, data_source)` shows every source with `input` (API, FILE, UI, AUTOFEED),
    `writable` and `fetchable`; the calls below name the source in `entity_id`. `looma_update_entity(merchant_center, data_source)` changes a fetched file's or Google
    Sheet's schedule and URL (`fetch_*` arguments) and any source's `display_name`; a fetch
-   login (username/password) is set in Merchant Center, never passed here;
+   sign-in for a fetched file is set in Merchant Center, not through these tools;
    `looma_create_entity(merchant_center, data_source_fetch)` is "Fetch now" for fetched sources; `looma_get_entity(merchant_center, data_source)` shows the
    latest processed file and its row issues afterwards. Feed rules, labels, countries and
    destinations are not changed by any tool.
@@ -265,7 +265,7 @@ Read before writing, and name the account explicitly when the login reaches more
 6. Shipping (`looma_get_entity(merchant_center, shipping_settings)`) and return policies (`looma_list_entities(merchant_center, return_policy)`)
    are read-only; changes are made in Merchant Center.
 
-Nothing deletes a product, feed, policy or claim. No tool takes or shows a feed password.
+Nothing deletes a product, feed, policy or claim. No tool takes or shows a feed's sign-in details.
 
 ## Tag Manager: published configuration and unpublished work
 

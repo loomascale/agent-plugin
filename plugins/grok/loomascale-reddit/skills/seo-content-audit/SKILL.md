@@ -15,7 +15,7 @@ Defaults are in [thresholds.md](references/thresholds.md).
 
 Resolve the property with `looma_list_accounts(search_console)` and the GA4 property with
 `looma_list_accounts(ga4)`; ask when several unrelated sites are reachable. Ask
-for the brand name and pass it in `exclude_queries_containing` (in `params_json`): brand queries
+for the brand name and put it in `exclude_queries_containing` (in `params_json`): brand queries
 rank first anyway and are not opportunities. Search Console's last two or three
 days are partial; the tools default to a 28-day window ending three days ago.
 

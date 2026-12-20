@@ -14,7 +14,7 @@ selector. Resolve its brand or official social profile instead of treating a dom
 text search as proof of ownership.
 
 Reuse a known public Page ID, or the numeric `view_all_page_id` in an Ad Library
-advertiser link. Do not pass a vanity username, Instagram handle or `act_...` account
+advertiser link. Do not give a vanity username, Instagram handle or `act_...` account
 ID to the ad listing. Keep regional Pages and unrelated namesakes separately attributed.
 
 ## How are ads and creatives read?
@@ -36,13 +36,13 @@ Do not add unsupported `ad_type` or `languages` arguments.
 The listing already includes copy, CTAs, destinations, cards and available media.
 Preserve carousel order and each card's text, image/video and destination. Keep
 dynamic placeholders such as `{{product.name}}` intact. Review `effectiveQuery`,
-`scope`, `coverage`, `warnings` and truncation before comparing results. Pass the
+`scope`, `coverage`, `warnings` and truncation before comparing results. Give the
 returned `nextCursor` as `cursor` unchanged; other arguments can be omitted when
 continuing this Meta search.
 
 ## When are ad details useful?
 
-Call `looma_search_ad_library(meta_ads, ad)` only when regional transparency is relevant, passing
+Call `looma_search_ad_library(meta_ads, ad)` only when regional transparency is relevant, giving
 a returned `adReference` unchanged as `ad_id`. It accepts neither a raw
 archive ID nor a public link. Do not decode or fabricate the reference. The creative
 is already in the listing; this is not a required second call to read its copy.

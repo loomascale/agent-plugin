@@ -11,7 +11,7 @@ Verified against the LoomaScale MCP operation catalog on 2026-12-12. Treat these
 | Which GA4, GTM, GSC, GMC resources exist? | `looma_list_accounts(ga4)`, `looma_list_accounts(tag_manager)`, `looma_list_accounts(search_console)`, `looma_list_accounts(merchant_center)` |
 | Which Meta datasets exist? | `looma_list_entities(meta_ads, dataset)` |
 
-Pass the explicit account or property ID as `account_id` on data reads. Filter out manager-only accounts and disabled/test accounts unless relevant.
+Give the explicit account or property ID as `account_id` on data reads. Filter out manager-only accounts and disabled/test accounts unless relevant.
 
 ## Baseline / comparisons
 
@@ -24,7 +24,7 @@ Pass the explicit account or property ID as `account_id` on data reads. Filter o
 | Reddit Ads | `looma_get_insights(reddit_ads, performance)`, `looma_list_entities(reddit_ads, campaign)`, `looma_list_entities(reddit_ads, ad_group)` | Campaign/ad group/ad; community, keyword, interest, geography, placement and day/hour breakdowns; cursor pages |
 | GA4 | `looma_get_insights(ga4, standard)`, `looma_get_insights(ga4, conversions)`, `looma_get_insights(ga4, funnel)` | Date-range comparisons, traffic/event/funnel breakdowns |
 
-For Google Ads custom reporting, use `looma_run_query(google_ads)` (GAQL); inspect fields with `looma_search_reference(google_ads, query_fields)`, passing the `FROM` resource as `parent` (for example `campaign`), when uncertain. Prefer typed tools. `looma_get_insights(google_ads, account_comparison)` and `looma_get_insights(meta_ads, account_comparison)` cover **up to 25 accounts per call** and flag truncation/skips; they do not prove that all reachable accounts were read.
+For Google Ads custom reporting, use `looma_run_query(google_ads)` (GAQL); inspect fields with `looma_search_reference(google_ads, query_fields)`, giving the `FROM` resource as `parent` (for example `campaign`), when uncertain. Prefer typed tools. `looma_get_insights(google_ads, account_comparison)` and `looma_get_insights(meta_ads, account_comparison)` cover **up to 25 accounts per call** and flag truncation/skips; they do not prove that all reachable accounts were read.
 
 ## Investigation / evidence
 
