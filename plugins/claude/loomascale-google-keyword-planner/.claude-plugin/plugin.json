@@ -1,9 +1,9 @@
 {
   "name": "loomascale-google-keyword-planner",
   "icon": "./.claude-plugin/icon.png",
-  "displayName": "Google Keyword Planner by LoomaScale",
-  "version": "1.0.0",
-  "description": "Research keywords with Google Keyword Planner in Claude with LoomaScale: keyword ideas from seeds or a website, monthly search volume, competition, bid ranges, campaign forecasts and ad group fit. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "displayName": "Google Keyword Planner Research by LoomaScale",
+  "version": "1.0.1",
+  "description": "Research keywords with Google Keyword Planner in Claude with LoomaScale: keyword ideas from seeds or a website, monthly search volume, competition, bid ranges, campaign forecasts and ad group fit. The same connection also reads and, after your approval, changes Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, GA4, Search Console, Tag Manager, Merchant Center and Business Profile. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",
     "url": "https://loomascale.com"

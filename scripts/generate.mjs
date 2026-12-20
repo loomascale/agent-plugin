@@ -227,6 +227,12 @@ function claudeSubPluginReadme(entry, config, allInReadme) {
   return lines.join("\n");
 }
 
+// The sub-plugin's own lead, the full toolset it shares with the all-in plugin (the directory
+// refuses a listing that "says less than the product does"), then the write disclosure.
+export function claudeSubPluginDescription(entry, config) {
+  return [entry.description, config.scope, config.disclosure].filter(Boolean).join(" ");
+}
+
 // Plugins listed under overlapping search terms link to each other, so their listings point
 // readers to the closest one instead of competing silently.
 function relatedLine(entry, config) {
@@ -252,9 +258,9 @@ function claudeSubPluginFiles() {
     const manifest = {
       name: entry.id,
       icon: "./.claude-plugin/icon.png",
-      displayName: `${entry.integration} by LoomaScale`,
+      displayName: entry.displayName ?? `${entry.integration} by LoomaScale`,
       version: entry.version,
-      description: `${entry.description} ${config.disclosure}`,
+      description: claudeSubPluginDescription(entry, config),
       author: allIn.author,
       homepage: allIn.homepage,
       privacyPolicyUrl: allIn.privacyPolicyUrl,

@@ -4,12 +4,13 @@
     "url": "https://api.loomascale.com/mcp"
   },
   "disclosure": "After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "scope": "The same connection also reads and, after your approval, changes Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, GA4, Search Console, Tag Manager, Merchant Center and Business Profile.",
   "toolset": "The full LoomaScale toolset on the same connection: Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, Google Analytics 4, Search Console, Tag Manager, Merchant Center and Business Profile, with changes applied only after your approval",
   "plugins": [
     {
       "id": "loomascale-google-ads",
       "integration": "Google Ads",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Google Ads connected. No API key or Google Ads developer token is needed.",
       "description": "Audit and manage Google Ads in Claude with LoomaScale: wasted spend, search terms and negative keywords, conversion tracking, impression share, Keyword Planner research, and paused Search, Performance Max, Shopping and Demand Gen launches.",
       "keywords": [
@@ -49,7 +50,7 @@
     {
       "id": "loomascale-google-business-profile",
       "integration": "Google Business Profile",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Google Business Profile connected. No API key is needed.",
       "description": "Manage Google Business Profile (formerly Google My Business) in Claude with LoomaScale: local SEO performance on Search and Maps, Google reviews with replies you approve, listing audits and profile updates.",
       "keywords": [
@@ -82,7 +83,7 @@
     {
       "id": "loomascale-google-analytics",
       "integration": "Google Analytics",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Google Analytics connected. No API key is needed.",
       "description": "Analyze Google Analytics 4 (GA4) in Claude with LoomaScale: traffic, conversions, revenue and funnels, with key event, custom dimension, audience and Google Ads link changes applied after a dry run and your approval.",
       "keywords": [
@@ -117,7 +118,7 @@
     {
       "id": "loomascale-google-search-console",
       "integration": "Google Search Console",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Google Search Console connected. No API key, service account or Google Cloud project is needed.",
       "description": "Analyze Google Search Console in Claude with LoomaScale: clicks, impressions, CTR and positions by query and page, keyword opportunities, URL indexing inspection and sitemap status, with sitemap changes on request.",
       "keywords": [
@@ -153,7 +154,7 @@
     {
       "id": "loomascale-google-tag-manager",
       "integration": "Google Tag Manager",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Google Tag Manager connected. No API key is needed.",
       "description": "Audit and edit Google Tag Manager (GTM) in Claude with LoomaScale: paused tags, missing triggers, duplicate Google tags and consent settings, with GA4 and Google Ads tags edited in a workspace and published only after you confirm.",
       "keywords": [
@@ -186,7 +187,7 @@
     {
       "id": "loomascale-meta-ad-library",
       "integration": "Meta Ad Library",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "adLibrary": true,
       "need": "You need a [LoomaScale](https://loomascale.com) account on a trial or a paid plan; the Free plan does not include competitor ad research ([plans](https://loomascale.com/pricing)). No ad account needs to be connected.",
       "description": "Research competitors' Facebook and Instagram ads from the Meta Ad Library in Claude with LoomaScale, plus their Google and TikTok ads. Public ad records are sourced from SearchApi; no Meta, Google or TikTok account is needed for them.",
@@ -222,7 +223,7 @@
     {
       "id": "loomascale-facebook-ad-library",
       "integration": "Facebook Ad Library",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "adLibrary": true,
       "need": "You need a [LoomaScale](https://loomascale.com) account on a trial or a paid plan; the Free plan does not include competitor ad research ([plans](https://loomascale.com/pricing)). No ad account needs to be connected.",
       "description": "Search the Facebook Ad Library in Claude with LoomaScale: competitors' Facebook and Instagram ads with copy, creatives and calls to action, plus their Google and TikTok ads. Public ad records are sourced from SearchApi; no Facebook account is needed.",
@@ -256,7 +257,7 @@
     {
       "id": "loomascale-seo",
       "integration": "SEO",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Google Search Console connected. Connect Google Analytics 4 as well for the conversion questions. No API key is needed.",
       "description": "Improve SEO in Claude with LoomaScale, from your own Google Search Console and GA4 data: queries closest to page one, low-CTR titles, lost clicks, indexing and sitemaps, and which organic pages convert.",
       "keywords": [
@@ -291,7 +292,7 @@
     {
       "id": "loomascale-meta-ads",
       "integration": "Meta Ads",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Meta Ads connected. No API key or Meta app is needed.",
       "description": "Audit and manage Meta Ads (Facebook and Instagram) in Claude with LoomaScale: spend, results, CPA and ROAS, wasted ad sets, delivery issues, creative fatigue and Meta Pixel health, with campaign changes applied after your approval.",
       "keywords": [
@@ -329,7 +330,7 @@
     {
       "id": "loomascale-google-merchant-center",
       "integration": "Google Merchant Center",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Google Merchant Center connected. No API key is needed.",
       "description": "Fix Google Merchant Center in Claude with LoomaScale: product disapprovals, account issues, feed processing errors and Google Shopping clicks by product, with product and feed changes made on request.",
       "keywords": [
@@ -360,7 +361,7 @@
     {
       "id": "loomascale-google-keyword-planner",
       "integration": "Google Keyword Planner",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Google Ads connected. No API key or developer token is needed.",
       "description": "Research keywords with Google Keyword Planner in Claude with LoomaScale: keyword ideas from seeds or a website, monthly search volume, competition, bid ranges, campaign forecasts and ad group fit.",
       "keywords": [
@@ -390,12 +391,13 @@
       "related": [
         "loomascale-google-ads",
         "loomascale-youtube-ads"
-      ]
+      ],
+      "displayName": "Google Keyword Planner Research by LoomaScale"
     },
     {
       "id": "loomascale-facebook-ads",
       "integration": "Facebook Ads",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Meta Ads connected. No API key or Meta app is needed.",
       "description": "Audit and manage Facebook Ads in Claude with LoomaScale: spend, results, CPA and ROAS by campaign and placement, wasted ad sets, delivery issues and creative fatigue, with changes applied after your approval.",
       "keywords": [
@@ -431,7 +433,7 @@
     {
       "id": "loomascale-tiktok-ads",
       "integration": "TikTok Ads",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with TikTok Ads connected. No API key is needed.",
       "description": "Audit and manage TikTok Ads in Claude with LoomaScale: spend and cost per conversion, video hook and hold rates, audience breakdowns and delivery diagnostics, with budget, bid and status changes previewed for approval.",
       "keywords": [
@@ -464,7 +466,7 @@
     {
       "id": "loomascale-reddit-ads",
       "integration": "Reddit Ads",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Reddit Ads connected. No API key is needed.",
       "description": "Audit Reddit Ads in Claude with LoomaScale: spend, conversions and ROAS by campaign, subreddit and keyword, ad rejections and Reddit Pixel events, with budget, bid and targeting edits applied after your approval.",
       "keywords": [
@@ -494,7 +496,7 @@
     {
       "id": "loomascale-microsoft-ads",
       "integration": "Microsoft Ads",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Microsoft Ads connected. No API key, developer token or Microsoft Entra app is needed.",
       "description": "Analyze Microsoft Ads (Bing Ads) in Claude with LoomaScale, in early access: spend, conversions, CPA and ROAS, search terms and negative keywords, UET tag and conversion goal checks, and Microsoft keyword research.",
       "keywords": [
@@ -520,12 +522,13 @@
         "Compare my Microsoft Ads campaigns over the last 30 days by spend, conversions, cost per conversion and impression share.",
         "Which search terms in my Microsoft Ads account spent money without conversions in the last 30 days?",
         "Are my UET tag and conversion goals in Microsoft Ads recording conversions?"
-      ]
+      ],
+      "displayName": "Microsoft Ads Reports by LoomaScale"
     },
     {
       "id": "loomascale-youtube-ads",
       "integration": "YouTube Ads",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Google Ads connected. There is no separate YouTube connection. No API key or Google Ads developer token is needed.",
       "description": "Analyze and manage YouTube Ads in Claude with LoomaScale: views, view rate and cost per view, Demand Gen results by in-stream, in-feed and Shorts, watch-through rates, and paused Demand Gen launches.",
       "keywords": [
@@ -559,7 +562,7 @@
     {
       "id": "loomascale-linkedin-ads",
       "integration": "LinkedIn Ads",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with LinkedIn Ads connected. No API key or LinkedIn developer app is needed.",
       "description": "Analyze LinkedIn Ads in Claude with LoomaScale: leads, conversions and cost per lead, results by job title, seniority and industry, and waste audits, with status, budget and bidding changes previewed for approval.",
       "keywords": [
@@ -589,7 +592,7 @@
     {
       "id": "loomascale-instagram-ads",
       "integration": "Instagram Ads",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Meta Ads connected; Instagram ads run through your Meta ad account. No API key or Meta app is needed.",
       "description": "Audit and manage Instagram Ads in Claude with LoomaScale: spend, results and CPA by placement, including Feed, Stories and Reels, creative fatigue and delivery issues, with campaign changes applied after your approval.",
       "keywords": [
@@ -624,7 +627,7 @@
     {
       "id": "loomascale-meta-pixel",
       "integration": "Meta Pixel",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Meta Ads connected. No API key, access token or Meta app is needed.",
       "description": "Check your Meta Pixel (Facebook Pixel) and Conversions API in Claude with LoomaScale: browser and server event counts, Event Match Quality, deduplication and Meta's dataset diagnostics with suggested fixes.",
       "keywords": [

@@ -32,6 +32,15 @@ the slice plugins and endpoints.
   "Name could be a brand's own; maker not clear" (Dec 20 2026): a name that holds a brand must
   say who makes it ("<Brand> Reports by <Your name>"), and one refusal makes the directory refuse
   every other plugin from the organization automatically until it is cleared.
+  The check is not consistent: it passed "Google Ads by LoomaScale" but refused "Google Keyword
+  Planner by LoomaScale" and "Microsoft Ads by LoomaScale", so those two set `displayName` in
+  `src/claude-plugins.json` with a noun from its example ("... Research/Reports by LoomaScale").
+- Each description carries `scope` (the full toolset) before the disclosure: the directory refused
+  "Facebook Ads" with "Listing says less than the product does".
+- Don't submit the ad-library plugins (`loomascale-meta-ad-library`,
+  `loomascale-facebook-ad-library`) to the directory: refused with "Main purpose is a platform's
+  content scraped on vendor servers" (SearchApi), and while one plugin stands refused the
+  directory refuses all the others.
 - Name each sub-plugin after the integration's highest-volume search term (Google Ads Keyword
   Planner, US). The "Ads Manager" terms rank higher for Meta, Facebook and TikTok but are the
   platforms' own product names, so they stay in descriptions and keywords, not in `displayName`.
