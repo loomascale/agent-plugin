@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Bumps the patch version of every plugin manifest under src/*/ (plugin.json and
-// .antigravity-plugin / .claude-plugin / .codex-plugin / .cursor-plugin / .grok-plugin), plus the per-plugin
-// entries in .claude-plugin/marketplace.json and the root gemini-extension.json, then regenerates
+// .antigravity-plugin / .claude-plugin / .codex-plugin / .cursor-plugin / .grok-plugin), every
+// Claude sub-plugin in src/claude-plugins.json, the per-plugin entries in
+// .claude-plugin/marketplace.json and the root gemini-extension.json, then regenerates
 // plugins/. Each file is bumped from its own current version (manifests are allowed to drift),
 // and only the version string is rewritten so formatting stays intact.
 import fs from "node:fs";
@@ -21,6 +22,7 @@ for (const plugin of fs.readdirSync(path.join(root, "src"), { withFileTypes: tru
     if (fs.existsSync(file)) files.push(file);
   }
 }
+files.push(path.join(root, "src", "claude-plugins.json"));
 files.push(path.join(root, ".claude-plugin", "marketplace.json"));
 files.push(path.join(root, "gemini-extension.json"));
 

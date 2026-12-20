@@ -1,17 +1,14 @@
-# SEO MCP plugin by LoomaScale
+# SEO MCP plugin for Claude by LoomaScale
 
-`loomascale-seo` is an SEO MCP plugin, an SEO tool inside Cursor, Claude Code, Codex and
-Grok Build. It answers SEO questions from your own Google Search Console data, plus Google Analytics 4
-(GA4) when you connect it, through LoomaScale. Use it to find the queries closest to page
-one, explain organic traffic drops, check indexing and sitemaps, and see which pages that
-rank actually convert.
+Improve your SEO from Claude with your own Google Search Console and GA4 data: which queries are closest to the top, which pages lost clicks, and which organic traffic converts.
 
-The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/seo` and
-ships skills that tell the model how to use its tools.
+`loomascale-seo` connects Claude to the LoomaScale MCP server at `https://api.loomascale.com/mcp`, the same
+server and skills as the all-in LoomaScale plugin, listed under SEO.
 
-Choose the plugin's first suggested prompt or ask “Help me get started with LoomaScale” to see the queries closest to page one. See the [SEO getting-started skill](skills/getting-started-seo/SKILL.md).
+Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to check your
+connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
-## What can the SEO MCP plugin do?
+## What can the SEO plugin do?
 
 - Ranks queries in positions 4 to 20 by the clicks a top-3 position would add, with brand terms excluded
 - Finds page-one queries and pages whose titles earn fewer clicks than their position should
@@ -19,7 +16,8 @@ Choose the plugin's first suggested prompt or ask “Help me get started with Lo
 - Inspects a URL's stored index status, the canonical Google chose and its last crawl
 - Reports sitemap processing and errors, and submits or removes a sitemap when you ask
 - With GA4 connected: organic sessions, engagement and key events by landing page
-- Never edits your website or GA4 settings, and cannot request indexing (Google has no API for it)
+- Cannot request indexing (Google has no API for it) and never edits your website
+- The full LoomaScale toolset on the same connection: Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, Google Analytics 4, Search Console, Tag Manager, Merchant Center and Business Profile, with changes applied only after your approval
 
 ## Example prompts
 
@@ -27,81 +25,67 @@ Choose the plugin's first suggested prompt or ask “Help me get started with Lo
 - "Which of my pages lost the most Google clicks this month, and why?"
 - "Which pages get organic traffic from Google but no conversions in GA4?"
 
-## How do I set up the SEO MCP plugin?
+## How do I set up the SEO plugin?
 
-You need a [LoomaScale](https://loomascale.com) account with Google Search Console
-connected. Connect Google Analytics 4 as well for the conversion questions.
+You need a [LoomaScale](https://loomascale.com) account with Google Search Console connected. Connect Google Analytics 4 as well for the conversion questions. No API key is needed.
 
-Sign in through your browser when your assistant asks; no API key, service account or Google Cloud project is needed.
-Step-by-step setup is in the
-[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
+Sign in through your browser when Claude asks. Step-by-step setup is in the
+[LoomaScale setup guide for Claude Code](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
 | Skill | What it covers |
 |---|---|
-| `loomascale-seo` | SEO answers from the user's Search Console and GA4 data with LoomaScale. |
-| `getting-started-seo` | Check the connections and show the queries closest to page one. |
+| [`getting-started`](skills/getting-started/SKILL.md) | Check connections and plan access, see a 30-day snapshot and choose a single-source audit, a cross-source comparison or public competitor research. |
+| [`competitor-ad-research`](skills/competitor-ad-research/SKILL.md) | Analyze competitors' public Google Ads, Meta Ads and TikTok Ads creatives, messaging, offers, calls to action and disclosed landing pages, with source links and coverage limits. |
+| `cross-source-insights` | Explain marketing performance using relevant connected Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP) evidence. |
+| `loomascale` | Work with connected LoomaScale integrations for Google Ads, Meta Ads (Facebook Ads and Instagram Ads), TikTok Ads, LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Search Console (GSC), Google Merchant Center (GMC) and Google Business Profile (GBP). |
+| [`ads-performance-audit`](skills/ads-performance-audit/SKILL.md) | Run a six-stage, read-only audit of connected ad accounts and tracking, with ranked findings and a prioritized action plan. Use it for a full review; the skills below each do one job. |
+| [`waste-audit`](skills/waste-audit/SKILL.md) | Find wasted ad spend in Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads, ranked by money at risk, with a negative keyword list and match types for Google Ads. |
+| [`performance-review`](skills/performance-review/SKILL.md) | Compare this week with last week, run a morning check of yesterday against the seven-day average, and compare ad platform conversions with Google Analytics 4. |
+| [`budget-pacing`](skills/budget-pacing/SKILL.md) | Check month-to-date spend against your monthly budget, forecast month-end spend and model a budget shift between channels. |
+| [`creative-performance`](skills/creative-performance/SKILL.md) | Detect ad fatigue, rank creative tests and formats by cost per acquisition (CPA) or return on ad spend (ROAS), and draft new ad variations from the winners. |
+| [`conversion-tracking-audit`](skills/conversion-tracking-audit/SKILL.md) | Reconcile ad clicks and conversions with Google Analytics 4 (GA4) sessions and key events, check Google Tag Manager tags and Meta, TikTok and Reddit pixels, and find landing pages that fail to convert. |
+| [`seo-content-audit`](skills/seo-content-audit/SKILL.md) | Classify pages with Google Search Console and GA4 data as growing, decaying or stuck on page two, and rank what to update first. |
+| [`scheduled-checks`](skills/scheduled-checks/SKILL.md) | Run a recurring check for spend spikes, stalled delivery and stopped conversions, and report only when something is wrong. |
+| [`gbp-profile-audit`](skills/gbp-profile-audit/SKILL.md) | Audit a Google Business Profile location for missing or outdated details and rank what to complete first. Read-only until you approve a change. |
+| [`gbp-review-management`](skills/gbp-review-management/SKILL.md) | Analyze Google reviews, draft a personal reply to each and publish a reply only after you approve its exact text. |
+| [`gbp-local-seo-report`](skills/gbp-local-seo-report/SKILL.md) | Compare Google Search and Maps impressions, calls, direction requests and website clicks period over period, with the search keywords that showed your profile. |
 
 ## What can the LoomaScale MCP server change in my accounts?
 
-Most tools only read. The tools below change something in your accounts or send data out of LoomaScale. Each one runs only after you approve it in chat, and many show a dry run or preview first. In plain words, this plugin's MCP server can:
+Depending on the connected platform and granted permissions, these tools can:
 
-- **Send data:** submit a sitemap to Google Search Console; send a feature request you ask for to the LoomaScale team as a text message.
-- **Publish:** nothing beyond the sitemap submission above. GA4 tools here only read.
-- **Delete:** delete a sitemap from Search Console.
-- **Spend money:** nothing. No tool spends, adds a payment method or pays anything.
-- **Change access:** add or remove a property in your Google login's Search Console list. It does not verify ownership, invite users or change user roles.
+- Create, update, activate, pause, and delete advertising campaigns and related resources.
+- Change advertising budgets and bidding strategies, which may affect actual advertising spend.
+- Create, modify, and publish tracking configurations.
+- Create, update, and delete supported analytics and marketing resources.
+- Publish business profile updates and replies to customer reviews.
 
-## Questions
+## Which LoomaScale plugin should I use in Claude?
 
-### What is a striking-distance keyword?
+Every LoomaScale plugin for Claude connects to the same server with the same skills; each is
+listed under the integration it leads with. Use this one if SEO is what you came for,
+or the all-in LoomaScale plugin. One is enough: both reach every connected integration.
 
-A striking-distance keyword is a query your site already ranks for at an average position
-of about 4 to 20, with real impressions. Moving it into the top 3 usually adds more clicks
-than chasing a new keyword. The plugin ranks these queries by the extra clicks a top-3
-position would bring, using Search Console's own impressions and typical click-through
-rates by position.
-
-### Why do Search Console clicks and GA4 sessions differ?
-
-A Search Console click is counted by Google when someone clicks your result. A GA4 session
-is counted only if your analytics tag loads and the visitor allows it, and GA4's organic
-channel also includes other search engines. The plugin shows both and compares pages by
-rank and ratio, not by total. See how Google
-[counts clicks, impressions and position](https://support.google.com/webmasters/answer/7042828).
-
-### Can it request indexing or change my site?
-
-No. Google offers no public API to request indexing of normal pages, so the plugin reports
-the stored index status and points you to URL Inspection in Search Console. It never
-edits your website or GA4 settings. Its only changes are Search Console sitemaps and
-properties, and only when you ask.
-
-### Do I need this if I already use `loomascale-gsc`, `loomascale-ga4` or `loomascale`?
-
-Not necessarily. The [Google Search Console plugin](../loomascale-gsc) covers Search Console
-alone, the [Google Analytics 4 plugin](../loomascale-ga4) covers GA4 alone, including its
-configuration, and the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale)
-covers everything. Use `loomascale-seo` when you want both SEO sources in one assistant,
-without ad platforms or GA4 configuration tools.
+Related LoomaScale plugins for Claude: [Google Search Console](../loomascale-google-search-console).
 
 ## How does authentication work?
 
-The plugin holds no credentials. The server uses OAuth 2.1 with PKCE and dynamic client
-registration: the client finds the authorization server from the first `401`, registers
-itself, opens the browser for consent, and stores the token.
+You sign in to LoomaScale in your browser, and nothing secret is stored in the plugin. The
+server uses OAuth 2.1 with PKCE and dynamic client registration.
 
 Network endpoints:
 
-- `https://api.loomascale.com/mcp/seo`: MCP server (Streamable HTTP)
-- `https://api.loomascale.com/oauth/authorize`, `/oauth/token`, `/oauth/register`: OAuth 2.1 and dynamic client registration
+- `https://api.loomascale.com/mcp`: MCP server (Streamable HTTP)
+- `https://api.loomascale.com/oauth/`: OAuth 2.1 sign-in and dynamic client registration
 - `https://api.loomascale.com/.well-known/oauth-authorization-server` and `/.well-known/oauth-protected-resource`: discovery metadata
 - `https://loomascale.com/oauth-consent`: sign-in and consent screen
 
-Your Search Console and GA4 connections live in the LoomaScale dashboard, not in this plugin.
+Your Google, Meta, TikTok, LinkedIn and Reddit connections live in the LoomaScale dashboard, not in
+this plugin. Changes run only after you approve them.
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
-[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google.
-[Privacy](https://loomascale.com/privacy), [terms](https://loomascale.com/terms),
-[contact](https://loomascale.com/contact). MIT licensed.
+[LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok,
+LinkedIn, Reddit or Microsoft. [Privacy](https://loomascale.com/privacy), [terms](https://loomascale.com/terms),
+[contact](https://loomascale.com/contact). MIT licensed; see [third-party notices](https://github.com/loomascale/agent-plugin/blob/main/THIRD_PARTY_NOTICES.md).

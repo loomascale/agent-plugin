@@ -41,10 +41,10 @@
       "category": "Productivity"
     },
     {
-      "name": "loomascale-tiktokpixel",
+      "name": "loomascale-tiktok",
       "source": {
         "source": "local",
-        "path": "./plugins/codex/loomascale-tiktokpixel"
+        "path": "./plugins/codex/loomascale-tiktok"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -53,10 +53,10 @@
       "category": "Productivity"
     },
     {
-      "name": "loomascale-tiktok",
+      "name": "loomascale-tiktokpixel",
       "source": {
         "source": "local",
-        "path": "./plugins/codex/loomascale-tiktok"
+        "path": "./plugins/codex/loomascale-tiktokpixel"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "loomascale-gtm": {
-      "type": "http",
-      "url": "https://api.loomascale.com/mcp/gtm"
-    }
-  }
-}

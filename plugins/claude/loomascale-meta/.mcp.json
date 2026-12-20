@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "loomascale-meta": {
-      "type": "http",
-      "url": "https://api.loomascale.com/mcp/meta"
-    }
-  }
-}

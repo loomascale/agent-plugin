@@ -88,250 +88,163 @@
       "displayName": "Google Ads, Meta Ads & TikTok Ads MCP by LoomaScale"
     },
     {
-      "name": "loomascale-meta",
-      "source": "./plugins/claude/loomascale-meta",
-      "description": "Audit Meta Ads (Facebook and Instagram) spend, delivery and creatives, research the Ad Library, and change campaigns only on request. After your approval its tools can send customer lists, turn ads on, delete objects and change ad spend.",
-      "version": "1.0.27",
-      "category": "productivity",
-      "keywords": [
-        "meta ads",
-        "facebook ads",
-        "instagram ads",
-        "meta ads mcp",
-        "facebook ads audit",
-        "meta pixel",
-        "meta ad library",
-        "creative fatigue"
-      ]
-    },
-    {
-      "name": "loomascale-metapixel",
-      "source": "./plugins/claude/loomascale-metapixel",
-      "description": "Check Meta Pixel and Conversions API health: which pixels fire, browser vs server event counts, Event Match Quality and Meta's fixes. Read-only.",
-      "version": "1.0.25",
-      "category": "productivity",
-      "keywords": [
-        "meta pixel",
-        "meta pixel mcp",
-        "conversions api",
-        "capi",
-        "event match quality",
-        "facebook pixel",
-        "conversion tracking",
-        "meta events manager"
-      ]
-    },
-    {
-      "name": "loomascale-tiktokpixel",
-      "source": "./plugins/claude/loomascale-tiktokpixel",
-      "description": "Audit and manage Google Ads: wasted spend, search terms and negative keywords, conversion tracking, Keyword Planner research, paused campaign launches and approved changes. Includes Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
-      "version": "1.0.26",
+      "name": "loomascale-google-ads",
+      "source": "./plugins/claude/loomascale-google-ads",
+      "description": "Audit and manage Google Ads in Claude with LoomaScale: wasted spend, search terms and negative keywords, conversion tracking, impression share, Keyword Planner research, and paused Search, Performance Max, Shopping and Demand Gen launches. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
       "category": "productivity",
       "keywords": [
         "google ads",
         "google ads mcp",
+        "google ads audit",
+        "google adwords",
+        "adwords",
         "ppc",
-        "wasted ad spend",
+        "paid search",
         "negative keywords",
-        "conversion tracking",
-        "google keyword planner",
-        "performance max"
+        "performance max",
+        "google ads manager"
       ]
     },
     {
-      "name": "loomascale-tiktok",
-      "source": "./plugins/claude/loomascale-tiktok",
-      "description": "Audit TikTok Ads spend, video creatives and audiences, diagnose delivery and ad review, and preview budget or bid changes for your approval. Includes Google Ads, Meta, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
-      "version": "1.0.28",
+      "name": "loomascale-google-business-profile",
+      "source": "./plugins/claude/loomascale-google-business-profile",
+      "description": "Manage Google Business Profile (formerly Google My Business) in Claude with LoomaScale: local SEO performance on Search and Maps, Google reviews with replies you approve, listing audits and profile updates. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
       "category": "productivity",
       "keywords": [
-        "tiktok ads",
-        "tiktok ads mcp",
-        "tiktok ads audit",
-        "smart+ campaigns",
-        "video creative performance",
-        "creative fatigue",
-        "tiktok pixel",
-        "ad review"
+        "google business profile",
+        "google my business",
+        "gmb",
+        "google business",
+        "local seo",
+        "google reviews",
+        "review management",
+        "google maps"
       ]
     },
     {
-      "name": "loomascale-reddit",
-      "source": "./plugins/claude/loomascale-reddit",
-      "description": "Review Reddit Ads spend and conversions by campaign, ad group, ad, subreddit and keyword, and check that your Reddit Pixel receives events. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
-      "version": "1.0.25",
+      "name": "loomascale-google-analytics",
+      "source": "./plugins/claude/loomascale-google-analytics",
+      "description": "Analyze Google Analytics 4 (GA4) in Claude with LoomaScale: traffic, conversions, revenue and funnels, with key event, custom dimension, audience and Google Ads link changes applied after a dry run and your approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
       "category": "productivity",
       "keywords": [
-        "reddit ads",
-        "reddit ads mcp",
-        "reddit ads audit",
-        "subreddit targeting",
-        "keyword targeting",
-        "reddit pixel",
-        "ad rejections"
-      ]
-    },
-    {
-      "name": "loomascale-msads",
-      "source": "./plugins/claude/loomascale-msads",
-      "description": "Read-only Microsoft Ads (Bing Ads) analysis: campaign and keyword reports, search terms, placements, UET and conversion goal checks, and keyword research. Early access.",
-      "version": "1.0.26",
-      "category": "productivity",
-      "keywords": [
-        "microsoft ads",
-        "microsoft ads mcp",
-        "bing ads",
-        "bing ads mcp",
-        "microsoft ads audit",
-        "search terms",
-        "uet tag",
-        "keyword research"
-      ]
-    },
-    {
-      "name": "loomascale-linkedin",
-      "source": "./plugins/claude/loomascale-linkedin",
-      "description": "Audit and manage LinkedIn Ads: campaign and creative reports, leads by job title, seniority and industry, wasted spend, and previewed changes you approve. After your approval its tools can turn ads on and change ad spend; they cannot delete.",
-      "version": "1.0.25",
-      "category": "productivity",
-      "keywords": [
-        "linkedin ads",
-        "linkedin ads mcp",
-        "linkedin ads audit",
-        "b2b advertising",
-        "cost per lead",
-        "lead gen forms",
-        "linkedin demographics",
-        "wasted ad spend"
-      ]
-    },
-    {
-      "name": "loomascale-keywords",
-      "source": "./plugins/claude/loomascale-keywords",
-      "description": "Research Google Ads keywords with Keyword Planner data: new keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit. Includes the full Google Ads toolset and Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
-      "version": "1.0.26",
-      "category": "productivity",
-      "keywords": [
-        "google keyword planner",
-        "google ads keyword planner",
-        "keyword planner mcp",
-        "google ads keyword research",
-        "keyword ideas",
-        "search volume",
-        "keyword forecast",
-        "cpc estimates",
-        "ad group themes"
-      ]
-    },
-    {
-      "name": "loomascale-adlibrary",
-      "source": "./plugins/claude/loomascale-adlibrary",
-      "description": "Research competitors' public Google, Facebook, Instagram and TikTok ads in the Google Ads Transparency Center, Meta Ad Library and TikTok ad library, sourced from SearchApi (searchapi.io). No ad account needed. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads account tools once you connect an account. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
-      "version": "1.0.26",
-      "category": "productivity",
-      "keywords": [
-        "google ads transparency center",
-        "meta ad library",
-        "facebook ad library",
-        "tiktok ad library",
-        "tiktok ads",
-        "competitor ads",
-        "competitor ad research",
-        "ad library mcp",
-        "ad spy",
-        "competitor analysis"
-      ]
-    },
-    {
-      "name": "loomascale-youtube",
-      "source": "./plugins/claude/loomascale-youtube",
-      "description": "Report and run YouTube ads through Google Ads: views, view rate, cost per view and conversions by surface, paused Demand Gen launches and approved changes. Includes the full Google Ads toolset and Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
-      "version": "1.0.26",
-      "category": "productivity",
-      "keywords": [
-        "youtube ads",
-        "youtube ads mcp",
-        "google ads video",
-        "demand gen",
-        "youtube shorts ads",
-        "cost per view",
-        "view rate",
-        "wasted ad spend"
-      ]
-    },
-    {
-      "name": "loomascale-ga4",
-      "source": "./plugins/claude/loomascale-ga4",
-      "description": "Analyze Google Analytics 4 traffic, conversions, revenue and funnels. Change key events, custom dimensions, audiences and Google Ads links after a dry run and your approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
-      "version": "1.0.32",
-      "category": "productivity",
-      "keywords": [
-        "google analytics 4",
         "google analytics",
+        "google analytics 4",
         "ga4",
-        "ga4 reports",
+        "ga4 mcp",
         "website analytics",
-        "traffic analysis",
-        "traffic sources",
-        "landing pages"
+        "funnel analysis",
+        "key events",
+        "marketing analytics"
       ]
     },
     {
-      "name": "loomascale-gtm",
-      "source": "./plugins/claude/loomascale-gtm",
-      "description": "Audit Google Tag Manager conversion tracking, draft workspace fixes, and publish only a container version you confirm. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
-      "version": "1.0.28",
+      "name": "loomascale-google-search-console",
+      "source": "./plugins/claude/loomascale-google-search-console",
+      "description": "Analyze Google Search Console in Claude with LoomaScale: clicks, impressions, CTR and positions by query and page, keyword opportunities, URL indexing inspection and sitemap status, with sitemap changes on request. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "google search console",
+        "search console",
+        "gsc",
+        "seo",
+        "google webmaster tools",
+        "url inspection",
+        "sitemap",
+        "organic traffic"
+      ]
+    },
+    {
+      "name": "loomascale-google-tag-manager",
+      "source": "./plugins/claude/loomascale-google-tag-manager",
+      "description": "Audit and edit Google Tag Manager (GTM) in Claude with LoomaScale: paused tags, missing triggers, duplicate Google tags and consent settings, with GA4 and Google Ads tags edited in a workspace and published only after you confirm. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
       "category": "productivity",
       "keywords": [
         "google tag manager",
         "gtm",
         "tag manager",
         "conversion tracking",
-        "gtm audit",
-        "tracking audit",
         "ga4 tags",
-        "google ads conversion tracking"
+        "google ads conversion tag",
+        "tracking audit"
       ]
     },
     {
-      "name": "loomascale-gsc",
-      "source": "./plugins/claude/loomascale-gsc",
-      "description": "Google Search Console SEO analysis: compare organic traffic, find keyword opportunities and low-CTR pages, check indexing, and submit sitemaps on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
-      "version": "1.0.28",
+      "name": "loomascale-meta-ad-library",
+      "source": "./plugins/claude/loomascale-meta-ad-library",
+      "description": "Research competitors' Facebook and Instagram ads from the Meta Ad Library in Claude with LoomaScale, plus their Google and TikTok ads. Public ad records are sourced from SearchApi; no Meta, Google or TikTok account is needed for them. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
       "category": "productivity",
       "keywords": [
-        "google search console",
-        "search console",
-        "gsc",
-        "seo analysis",
-        "seo reports",
-        "organic traffic",
-        "organic traffic drop",
-        "search queries"
+        "meta ad library",
+        "meta ads library",
+        "facebook ad library",
+        "ad library",
+        "competitor ads",
+        "competitor ad research",
+        "google ads transparency center",
+        "tiktok ad library"
+      ]
+    },
+    {
+      "name": "loomascale-facebook-ad-library",
+      "source": "./plugins/claude/loomascale-facebook-ad-library",
+      "description": "Search the Facebook Ad Library in Claude with LoomaScale: competitors' Facebook and Instagram ads with copy, creatives and calls to action, plus their Google and TikTok ads. Public ad records are sourced from SearchApi; no Facebook account is needed. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "facebook ad library",
+        "facebook ads library",
+        "meta ad library",
+        "facebook ads",
+        "competitor ads",
+        "competitor ad research",
+        "instagram ads"
       ]
     },
     {
       "name": "loomascale-seo",
       "source": "./plugins/claude/loomascale-seo",
-      "description": "SEO with your own Google Search Console and GA4 data: queries near page one, pages losing clicks, indexing, sitemaps and organic conversions. After your approval its tools can submit or delete sitemaps and add or remove Search Console properties.",
-      "version": "1.0.25",
+      "description": "Improve SEO in Claude with LoomaScale, from your own Google Search Console and GA4 data: queries closest to page one, low-CTR titles, lost clicks, indexing and sitemaps, and which organic pages convert. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
       "category": "productivity",
       "keywords": [
         "seo",
-        "seo tool",
-        "seo mcp",
+        "seo tools",
         "seo audit",
         "google search console",
-        "google analytics 4",
+        "keyword rankings",
         "organic traffic",
-        "keyword opportunities"
+        "technical seo",
+        "ga4"
       ]
     },
     {
-      "name": "loomascale-gmc",
-      "source": "./plugins/claude/loomascale-gmc",
-      "description": "Fix Google Merchant Center product disapprovals and feed errors, review Shopping performance, and update product data on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
-      "version": "1.0.28",
+      "name": "loomascale-meta-ads",
+      "source": "./plugins/claude/loomascale-meta-ads",
+      "description": "Audit and manage Meta Ads (Facebook and Instagram) in Claude with LoomaScale: spend, results, CPA and ROAS, wasted ad sets, delivery issues, creative fatigue and Meta Pixel health, with campaign changes applied after your approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "meta ads",
+        "meta ads manager",
+        "facebook ads",
+        "instagram ads",
+        "meta ads mcp",
+        "meta pixel",
+        "creative fatigue",
+        "meta ads audit"
+      ]
+    },
+    {
+      "name": "loomascale-google-merchant-center",
+      "source": "./plugins/claude/loomascale-google-merchant-center",
+      "description": "Fix Google Merchant Center in Claude with LoomaScale: product disapprovals, account issues, feed processing errors and Google Shopping clicks by product, with product and feed changes made on request. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
       "category": "productivity",
       "keywords": [
         "google merchant center",
@@ -339,26 +252,156 @@
         "gmc",
         "google shopping",
         "product feed",
-        "product feed diagnostics",
-        "disapproved products",
-        "feed errors"
+        "product disapprovals",
+        "shopping ads",
+        "free listings"
       ]
     },
     {
-      "name": "loomascale-gbp",
-      "source": "./plugins/claude/loomascale-gbp",
-      "description": "Manage Google Business Profile: analyze local SEO performance, reply to Google reviews and update business listings after your approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
-      "version": "1.0.26",
+      "name": "loomascale-google-keyword-planner",
+      "source": "./plugins/claude/loomascale-google-keyword-planner",
+      "description": "Research keywords with Google Keyword Planner in Claude with LoomaScale: keyword ideas from seeds or a website, monthly search volume, competition, bid ranges, campaign forecasts and ad group fit. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
       "category": "productivity",
       "keywords": [
-        "google business profile",
-        "google my business",
-        "gbp",
-        "local seo",
-        "google maps seo",
-        "google reviews",
-        "review management",
-        "business listing"
+        "google keyword planner",
+        "keyword planner",
+        "keyword research",
+        "search volume",
+        "keyword ideas",
+        "google ads keyword planner",
+        "keyword forecast",
+        "ppc keywords"
+      ]
+    },
+    {
+      "name": "loomascale-facebook-ads",
+      "source": "./plugins/claude/loomascale-facebook-ads",
+      "description": "Audit and manage Facebook Ads in Claude with LoomaScale: spend, results, CPA and ROAS by campaign and placement, wasted ad sets, delivery issues and creative fatigue, with changes applied after your approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "facebook ads",
+        "facebook ads manager",
+        "facebook advertising",
+        "meta ads",
+        "facebook ads audit",
+        "facebook pixel",
+        "facebook ad campaigns"
+      ]
+    },
+    {
+      "name": "loomascale-tiktok-ads",
+      "source": "./plugins/claude/loomascale-tiktok-ads",
+      "description": "Audit and manage TikTok Ads in Claude with LoomaScale: spend and cost per conversion, video hook and hold rates, audience breakdowns and delivery diagnostics, with budget, bid and status changes previewed for approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "tiktok ads",
+        "tiktok ads manager",
+        "tiktok ads mcp",
+        "tiktok ads audit",
+        "tiktok advertising",
+        "tiktok creative analytics",
+        "smart+",
+        "tiktok pixel"
+      ]
+    },
+    {
+      "name": "loomascale-reddit-ads",
+      "source": "./plugins/claude/loomascale-reddit-ads",
+      "description": "Audit Reddit Ads in Claude with LoomaScale: spend, conversions and ROAS by campaign, subreddit and keyword, ad rejections and Reddit Pixel events, with budget, bid and targeting edits applied after your approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "reddit ads",
+        "reddit advertising",
+        "reddit ads mcp",
+        "reddit ads manager",
+        "subreddit targeting",
+        "reddit pixel",
+        "reddit ads audit"
+      ]
+    },
+    {
+      "name": "loomascale-microsoft-ads",
+      "source": "./plugins/claude/loomascale-microsoft-ads",
+      "description": "Analyze Microsoft Ads (Bing Ads) in Claude with LoomaScale, in early access: spend, conversions, CPA and ROAS, search terms and negative keywords, UET tag and conversion goal checks, and Microsoft keyword research. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "microsoft ads",
+        "microsoft advertising",
+        "bing ads",
+        "bing ads mcp",
+        "search terms",
+        "negative keywords",
+        "uet tag",
+        "ppc"
+      ]
+    },
+    {
+      "name": "loomascale-youtube-ads",
+      "source": "./plugins/claude/loomascale-youtube-ads",
+      "description": "Analyze and manage YouTube Ads in Claude with LoomaScale: views, view rate and cost per view, Demand Gen results by in-stream, in-feed and Shorts, watch-through rates, and paused Demand Gen launches. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "youtube ads",
+        "youtube advertising",
+        "youtube ads mcp",
+        "demand gen",
+        "video ads",
+        "youtube shorts ads",
+        "view rate"
+      ]
+    },
+    {
+      "name": "loomascale-linkedin-ads",
+      "source": "./plugins/claude/loomascale-linkedin-ads",
+      "description": "Analyze LinkedIn Ads in Claude with LoomaScale: leads, conversions and cost per lead, results by job title, seniority and industry, and waste audits, with status, budget and bidding changes previewed for approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "linkedin ads",
+        "linkedin advertising",
+        "linkedin ads mcp",
+        "linkedin campaign manager",
+        "b2b ads",
+        "cost per lead",
+        "linkedin lead gen"
+      ]
+    },
+    {
+      "name": "loomascale-instagram-ads",
+      "source": "./plugins/claude/loomascale-instagram-ads",
+      "description": "Audit and manage Instagram Ads in Claude with LoomaScale: spend, results and CPA by placement, including Feed, Stories and Reels, creative fatigue and delivery issues, with campaign changes applied after your approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "instagram ads",
+        "instagram advertising",
+        "instagram ads manager",
+        "meta ads",
+        "instagram reels ads",
+        "instagram stories ads",
+        "creative fatigue"
+      ]
+    },
+    {
+      "name": "loomascale-meta-pixel",
+      "source": "./plugins/claude/loomascale-meta-pixel",
+      "description": "Check your Meta Pixel (Facebook Pixel) and Conversions API in Claude with LoomaScale: browser and server event counts, Event Match Quality, deduplication and Meta's dataset diagnostics with suggested fixes. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "meta pixel",
+        "facebook pixel",
+        "conversions api",
+        "capi",
+        "event match quality",
+        "pixel tracking",
+        "meta ads tracking"
       ]
     }
   ]

@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "loomascale-seo": {
+    "loomascale": {
       "type": "http",
-      "url": "https://api.loomascale.com/mcp/seo"
+      "url": "https://api.loomascale.com/mcp"
     }
   }
 }

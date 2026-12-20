@@ -389,6 +389,9 @@ async function validateStoreMarketplace(file, store, sourceOf) {
     }
     if (store !== "claude") continue;
     const claudeManifest = JSON.parse(await fs.readFile(path.join(pluginDir, STORES.claude.manifest), "utf8"));
+    if (entry.name !== SOURCE_PLUGIN && (entry.description !== claudeManifest.description || entry.version !== claudeManifest.version)) {
+      addError(`${file}: "${entry.name}" description or version differs from its generated manifest (src/claude-plugins.json).`);
+    }
     if (claudeManifest.icon !== "./.claude-plugin/icon.png") {
       addError(`${entry.name}: Claude "icon" must be "./.claude-plugin/icon.png", where the directory finds listing icons.`);
     }

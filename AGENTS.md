@@ -16,6 +16,26 @@ folder gets the plugin's one source image at the path its `icon` names, and no o
 - A file a new client needs goes into `src/<name>/` and the client's entry in `STORES` in
   `scripts/generate.mjs`.
 
+# Claude sub-plugins: one per integration, one server
+
+Claude lists the all-in `loomascale` plugin plus one plugin per integration
+(`loomascale-google-ads`, `loomascale-meta-ads`, ...), the way Markifact does. They are
+Claude-only: the `src/loomascale-*` slices have no `.claude-plugin/`, and the other clients keep
+the slice plugins and endpoints.
+
+- Every sub-plugin is defined in `src/claude-plugins.json` and connects to the all-in server
+  `https://api.loomascale.com/mcp` (the `ALL` endpoint, every tool) with the all-in skills.
+  `generate.mjs` writes each `plugins/claude/<id>/`: manifest with `displayName`
+  "`{integration} | LoomaScale`", icon, `.mcp.json` and a README rendered from the entry plus
+  the all-in README's Skills, change-disclosure and authentication sections.
+- Name each sub-plugin after the integration's highest-volume search term (Google Ads Keyword
+  Planner, US). The "Ads Manager" terms rank higher for Meta, Facebook and TikTok but are the
+  platforms' own product names, so they stay in descriptions and keywords, not in `displayName`.
+- Bullets describe the full toolset: no "read-only" or "only Meta" claims about the whole
+  plugin. Its description ends with the all-in disclosure (`disclosure` in the file).
+- Add a sub-plugin to `src/claude-plugins.json`, then copy its id, description and version into
+  `.claude-plugin/marketplace.json`; `validate-template.mjs` fails when they differ.
+
 # OpenAI plugin manifest limits
 
 The OpenAI plugin portal (platform.openai.com -> Plugins) validates every
@@ -100,7 +120,8 @@ listing, in plain words, what that endpoint's tools can send, publish, delete, s
 change access to, and the `.claude-plugin` / `.grok-plugin` descriptions and
 `.claude-plugin/marketplace.json` end with an "After your approval its tools can ..." clause.
 Derive the lists from the endpoint's slice in the backend's `McpEndpoint.java`: ga4, gtm, gsc,
-gmc, gbp and reddit carry the full toolset, not just their product. When a write tool is added
+gmc, gbp and reddit carry the full toolset, not just their product, and every Claude
+sub-plugin uses the all-in `/mcp`, so it carries the all-in list. When a write tool is added
 to an endpoint, update that plugin's section and description in the same change.
 
 # Claude plugin directory: one image, named only by `icon`

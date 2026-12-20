@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "loomascale-gbp": {
-      "type": "http",
-      "url": "https://api.loomascale.com/mcp/gbp"
-    }
-  }
-}

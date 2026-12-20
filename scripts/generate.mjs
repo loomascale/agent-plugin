@@ -162,18 +162,124 @@ export function expectedFiles() {
       }
     }
   }
+  for (const [rel, content] of claudeSubPluginFiles()) files.set(rel, content);
   files.set(".agents/plugins/marketplace.json", Buffer.from(codexMarketplace(), "utf8"));
   return files;
 }
 
-// Codex reads .agents/plugins/marketplace.json; it lists the same plugins as the Claude
-// marketplace, pointing at the Codex folders.
+// Claude sub-plugins: one Claude-only plugin per integration, all on the all-in server, built
+// from src/claude-plugins.json. Each folder holds its manifest, icon, .mcp.json, the all-in
+// skills and a README rendered from the entry and the all-in README's shared sections.
+export const CLAUDE_PLUGINS_FILE = path.join(srcRoot, "claude-plugins.json");
+
+function readmeSection(readme, heading) {
+  const start = readme.indexOf(`\n${heading}\n`);
+  if (start === -1) throw new Error(`src/${SOURCE_PLUGIN}/README.md has no "${heading}" section`);
+  const next = readme.indexOf("\n## ", start + heading.length + 2);
+  return readme.slice(start + 1, next === -1 ? readme.length : next + 1).trimEnd();
+}
+
+function claudeSubPluginReadme(entry, config, allInReadme) {
+  const name = `${entry.integration} plugin`;
+  const lines = [
+    `# ${entry.integration} MCP plugin for Claude by LoomaScale`,
+    "",
+    entry.intro,
+    "",
+    `\`${entry.id}\` connects Claude to the LoomaScale MCP server at \`${config.server.url}\`, the same`,
+    "server and skills as the all-in LoomaScale plugin, listed under " + entry.integration + ".",
+    "",
+    "Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to check your",
+    "connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).",
+    "",
+    `## What can the ${name} do?`,
+    "",
+    ...entry.bullets.map((bullet) => `- ${bullet}`),
+    `- ${config.toolset}`,
+    "",
+    "## Example prompts",
+    "",
+    ...entry.prompts.map((prompt) => `- "${prompt}"`),
+    "",
+    `## How do I set up the ${name}?`,
+    "",
+    entry.need,
+    "",
+    "Sign in through your browser when Claude asks. Step-by-step setup is in the",
+    "[LoomaScale setup guide for Claude Code](https://github.com/loomascale/agent-plugin).",
+    "",
+    readmeSection(allInReadme, "## Skills"),
+    "",
+    readmeSection(allInReadme, "## What can the LoomaScale MCP server change in my accounts?"),
+    "",
+    `## Which LoomaScale plugin should I use in Claude?`,
+    "",
+    "Every LoomaScale plugin for Claude connects to the same server with the same skills; each is",
+    `listed under the integration it leads with. Use this one if ${entry.integration} is what you came for,`,
+    "or the all-in LoomaScale plugin. One is enough: both reach every connected integration.",
+    ...relatedLine(entry, config),
+    "",
+    readmeSection(allInReadme, "## How does authentication work?")
+      .replace("not affiliated with or endorsed by Google, Meta, TikTok or\nLinkedIn.", "not affiliated with or endorsed by Google, Meta, TikTok,\nLinkedIn, Reddit or Microsoft.")
+      .replace(/\[third-party notices\]\([^)]*\)/, "[third-party notices](https://github.com/loomascale/agent-plugin/blob/main/THIRD_PARTY_NOTICES.md)"),
+    "",
+  ];
+  return lines.join("\n");
+}
+
+// Plugins listed under overlapping search terms link to each other, so their listings point
+// readers to the closest one instead of competing silently.
+function relatedLine(entry, config) {
+  if (!entry.related?.length) return [];
+  const links = entry.related.map((id) => {
+    const other = config.plugins.find((plugin) => plugin.id === id);
+    if (!other) throw new Error(`src/claude-plugins.json: ${entry.id} names unknown related plugin ${id}`);
+    return `[${other.integration}](../${id})`;
+  });
+  return ["", `Related LoomaScale plugins for Claude: ${links.join(", ")}.`];
+}
+
+function claudeSubPluginFiles() {
+  const files = new Map();
+  if (!fs.existsSync(CLAUDE_PLUGINS_FILE)) return files;
+  const config = JSON.parse(fs.readFileSync(CLAUDE_PLUGINS_FILE, "utf8"));
+  const allIn = JSON.parse(fs.readFileSync(path.join(srcRoot, SOURCE_PLUGIN, STORES.claude.manifest), "utf8"));
+  const allInReadme = fs.readFileSync(path.join(srcRoot, SOURCE_PLUGIN, "README.md"), "utf8");
+  const icon = fs.readFileSync(path.join(srcRoot, SOURCE_PLUGIN, "assets", "icon.png"));
+  const skills = skillsFor(SOURCE_PLUGIN);
+  for (const entry of config.plugins) {
+    const out = `plugins/claude/${entry.id}`;
+    const manifest = {
+      name: entry.id,
+      icon: "./.claude-plugin/icon.png",
+      displayName: `${entry.integration} | LoomaScale`,
+      version: entry.version,
+      description: `${entry.description} ${config.disclosure}`,
+      author: allIn.author,
+      homepage: allIn.homepage,
+      privacyPolicyUrl: allIn.privacyPolicyUrl,
+      repository: allIn.repository,
+      license: allIn.license,
+      keywords: entry.keywords,
+    };
+    const mcp = { mcpServers: { [config.server.name]: { type: "http", url: config.server.url } } };
+    files.set(`${out}/.claude-plugin/plugin.json`, Buffer.from(JSON.stringify(manifest, null, 2) + "\n", "utf8"));
+    files.set(`${out}/.claude-plugin/icon.png`, icon);
+    files.set(`${out}/.mcp.json`, Buffer.from(JSON.stringify(mcp, null, 2) + "\n", "utf8"));
+    files.set(`${out}/README.md`, Buffer.from(claudeSubPluginReadme(entry, config, allInReadme), "utf8"));
+    for (const [rel, content] of skills) files.set(`${out}/skills/${rel}`, content);
+  }
+  return files;
+}
+
+// Codex reads .agents/plugins/marketplace.json; it lists the plugins with a Codex manifest, in
+// the Cursor marketplace's order, pointing at the Codex folders.
 function codexMarketplace() {
-  const claude = JSON.parse(fs.readFileSync(path.join(repoRoot, ".claude-plugin", "marketplace.json"), "utf8"));
+  const cursor = JSON.parse(fs.readFileSync(path.join(repoRoot, ".cursor-plugin", "marketplace.json"), "utf8"));
   const marketplace = {
-    name: claude.name,
+    name: cursor.name,
     interface: { displayName: "LoomaScale" },
-    plugins: claude.plugins
+    plugins: cursor.plugins
       .filter((entry) => fs.existsSync(path.join(srcRoot, entry.name, STORES.codex.manifest)))
       .map((entry) => ({
         name: entry.name,

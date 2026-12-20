@@ -94,6 +94,36 @@ Then run `/mcp`, pick the server, and finish sign-in in the browser. Guides:
 [Connect Claude Code to Google Ads](https://loomascale.com/connect-claude-code-to-google-ads),
 [Connect Claude Code to Meta Ads](https://loomascale.com/connect-claude-code-to-meta-ads).
 
+#### Which LoomaScale plugins can I install in Claude Code?
+
+Claude Code lists the all-in `loomascale` plugin and one plugin per integration. All of them
+connect to the same server, `https://api.loomascale.com/mcp`, with the same skills, so one is
+enough. Install the one named after the integration you work in, for example
+`/plugin install loomascale-google-ads@loomascale`. The focused plugins in the table at the top
+are for Codex, Cursor and Grok Build.
+
+| Integration | Claude plugin |
+|---|---|
+| Google Ads | `loomascale-google-ads` |
+| Google Business Profile | `loomascale-google-business-profile` |
+| Google Analytics | `loomascale-google-analytics` |
+| Google Search Console | `loomascale-google-search-console` |
+| Google Tag Manager | `loomascale-google-tag-manager` |
+| Meta Ad Library | `loomascale-meta-ad-library` |
+| Facebook Ad Library | `loomascale-facebook-ad-library` |
+| SEO | `loomascale-seo` |
+| Meta Ads | `loomascale-meta-ads` |
+| Google Merchant Center | `loomascale-google-merchant-center` |
+| Google Keyword Planner | `loomascale-google-keyword-planner` |
+| Facebook Ads | `loomascale-facebook-ads` |
+| TikTok Ads | `loomascale-tiktok-ads` |
+| Reddit Ads | `loomascale-reddit-ads` |
+| Microsoft Ads | `loomascale-microsoft-ads` |
+| YouTube Ads | `loomascale-youtube-ads` |
+| LinkedIn Ads | `loomascale-linkedin-ads` |
+| Instagram Ads | `loomascale-instagram-ads` |
+| Meta Pixel | `loomascale-meta-pixel` |
+
 ### Codex
 
 ```text

@@ -1,8 +1,9 @@
 {
   "name": "loomascale-seo",
   "icon": "./.claude-plugin/icon.png",
-  "version": "1.0.25",
-  "description": "SEO with your own Google Search Console and GA4 data: queries near page one, pages losing clicks, indexing, sitemaps and organic conversions. After your approval its tools can submit or delete sitemaps and add or remove Search Console properties.",
+  "displayName": "SEO | LoomaScale",
+  "version": "1.0.0",
+  "description": "Improve SEO in Claude with LoomaScale, from your own Google Search Console and GA4 data: queries closest to page one, low-CTR titles, lost clicks, indexing and sitemaps, and which organic pages convert. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",
     "url": "https://loomascale.com"
@@ -13,14 +14,12 @@
   "license": "MIT",
   "keywords": [
     "seo",
-    "seo tool",
-    "seo mcp",
+    "seo tools",
     "seo audit",
     "google search console",
-    "search console mcp",
-    "google analytics 4",
+    "keyword rankings",
     "organic traffic",
-    "keyword opportunities",
-    "technical seo"
+    "technical seo",
+    "ga4"
   ]
 }
