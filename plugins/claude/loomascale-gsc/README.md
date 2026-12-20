@@ -10,9 +10,9 @@ other Google sources, with Search Console offered first when you connect.
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/gsc` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
+Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
-## What it does
+## What can the Google Search Console (GSC) MCP plugin do?
 
 - Google Search Console property discovery with access and verification status
 - SEO reports: clicks, impressions, CTR and average keyword position by query, page, country, device and date
@@ -32,46 +32,13 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - "Is my homepage indexed in Google? Check its canonical URL and my sitemap errors in Search Console."
 - "Resubmit my sitemap in Search Console now that its errors are fixed."
 
-## Install
+## How do I set up the Google Search Console (GSC) MCP plugin?
 
 You need a [LoomaScale](https://loomascale.com) account with Google Search Console connected.
 
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale-gsc@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale-gsc@loomascale
-codex mcp login loomascale-gsc
-```
-
-### How do I connect Cursor to Google Search Console?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key is needed; connect Google Search Console in
-the LoomaScale dashboard to access your own properties.
-
-```json
-{
-  "mcpServers": {
-    "loomascale-gsc": {
-      "url": "https://api.loomascale.com/mcp/gsc"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code and Codex, complete browser sign-in when the client prompts you.
+Sign in through your browser when your assistant asks; no API key is needed. Step-by-step
+setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -109,7 +76,7 @@ No. Google has no public API to request indexing of a normal page. The plugin ca
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. `loomascale-gsc` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Search Console plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, GA4 and the other Google sources. The difference is setup: Search Console is the first source it offers to connect. Install one or the other, not both.
+No. `loomascale-gsc` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Search Console plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, GA4 and the other Google sources. The difference is setup: Search Console is the first source it offers to connect. Use one or the other, not both.
 
 ## How does authentication work?
 
@@ -126,19 +93,6 @@ Network endpoints:
 
 Your Google, Meta, TikTok, LinkedIn and Reddit connections live in the LoomaScale dashboard, not in
 this plugin. Changes run only after you approve them.
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor)
-skills/                      Agent Skills
-assets/                      logo
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta or

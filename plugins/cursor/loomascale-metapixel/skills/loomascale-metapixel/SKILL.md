@@ -1,6 +1,6 @@
 ---
 name: loomascale-metapixel
-description: Check the Meta Pixel and Conversions API of the user's connected Meta ad accounts with LoomaScale. Use for whether a pixel (dataset) fires, browser versus server event counts, Event Match Quality, match key and CAPI coverage, deduplication, Meta's dataset diagnostics, custom conversions, which ad sets optimize for a pixel event, and conversion drops that may be tracking problems. Read-only. Do not invoke for changing campaigns, installing the pixel, Google Analytics or other ad platforms.
+description: Check the Meta Pixel and Conversions API of the user's connected Meta ad accounts with LoomaScale. Use for whether a pixel (dataset) fires, browser versus server event counts, Event Match Quality, match key and CAPI coverage, deduplication, Meta's dataset diagnostics, custom conversions, which ad sets optimize for a pixel event, and conversion drops that may be tracking problems. Read-only. Do not invoke for changing campaigns, setting up the pixel, Google Analytics or other ad platforms.
 ---
 
 # Meta Pixel and Conversions API with LoomaScale
@@ -37,7 +37,7 @@ deduplication without over-claiming.
 
 ## Stay read-only
 
-No tool here changes Meta, installs a pixel or sends events. Give fixes as steps for the
+No tool here changes Meta, adds a pixel or sends events. Give fixes as steps for the
 user's website, tag manager or Meta Events Manager. For changes to campaigns, say they
 need the Meta Ads or full LoomaScale plugin.
 

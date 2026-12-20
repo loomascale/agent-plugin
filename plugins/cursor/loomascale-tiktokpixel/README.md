@@ -11,9 +11,9 @@ Google sources, with Google Ads offered first when you connect.
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/tiktokpixel` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
+Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
-## What it does
+## What can the Google Ads MCP plugin do?
 
 - Wasted spend: campaigns, ad groups, ads, keywords and search terms ranked by spend without conversions
 - Search terms: the queries that triggered your ads, the keyword each matched and whether it is already excluded; negative keywords and brand exclusions added on approval
@@ -32,46 +32,13 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - "Is my Google Ads conversion tracking set up right? Check for duplicate, idle or misconfigured conversion actions."
 - "Which of my Google Ads campaigns are losing search impression share to budget or rank?"
 
-## Install
+## How do I set up the Google Ads MCP plugin?
 
 You need a [LoomaScale](https://loomascale.com) account with Google Ads connected.
 
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale-tiktokpixel@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale-tiktokpixel@loomascale
-codex mcp login loomascale-tiktokpixel
-```
-
-### How do I connect Cursor to Google Ads?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key or Google Ads developer token is needed;
-connect Google Ads in the LoomaScale dashboard to access your own accounts.
-
-```json
-{
-  "mcpServers": {
-    "loomascale-tiktokpixel": {
-      "url": "https://api.loomascale.com/mcp/tiktokpixel"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code and Codex, complete browser sign-in when the client prompts you.
+Sign in through your browser when your assistant asks; no API key or Google Ads developer token is needed.
+Step-by-step setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -115,21 +82,21 @@ in LoomaScale are refused.
 Yes. It lists every account you reach through a manager account and works in any of them
 by id or name. Manager accounts hold no campaigns themselves.
 
-### Can it install the Google tag or pay my invoices?
+### Can it add the Google tag to my site or pay my invoices?
 
-No. Tags are installed on your website or through Google Tag Manager, and billing is
+No. Tags go on your website directly or through Google Tag Manager, and billing is
 handled in Google Ads. The assistant can audit your Tag Manager container and check your
 billing setup.
 
 ### Why is the plugin named `loomascale-tiktokpixel`?
 
 The name was set when the plugin was listed as TikTok Pixel, and plugin names cannot change
-in the directories. It is now the Google Ads plugin; installs and the MCP endpoint keep
+in the directories. It is now the Google Ads plugin; existing setups and the MCP endpoint keep
 working under the same name.
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. `loomascale-tiktokpixel` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Google Ads, Keyword Planner, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: Google Ads is the first source it offers to connect. Install one or the other, not both.
+No. `loomascale-tiktokpixel` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Google Ads, Keyword Planner, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: Google Ads is the first source it offers to connect. Use one or the other, not both.
 
 ## How does authentication work?
 
@@ -145,19 +112,6 @@ Network endpoints:
 - `https://loomascale.com/oauth-consent`: sign-in and consent screen
 
 Your Google Ads connection lives in the LoomaScale dashboard, not in this plugin.
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor)
-skills/                      Agent Skills
-assets/                      logo
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit.

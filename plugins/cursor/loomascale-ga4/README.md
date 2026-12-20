@@ -10,9 +10,9 @@ other Google sources, with GA4 offered first when you connect.
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/ga4` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
+Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
-## What it does
+## What can the Google Analytics 4 (GA4) MCP plugin do?
 
 - Google Analytics 4 account and property discovery
 - Website traffic, source/medium, channels, users, sessions and engagement reports
@@ -32,46 +32,13 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - "Compare my GA4 traffic sources, key events and revenue for the last 30 complete days with the previous 30."
 - "Preview marking generate_lead as a GA4 key event counted once per session. Show a dry run for approval; do not apply it."
 
-## Install
+## How do I set up the Google Analytics 4 (GA4) MCP plugin?
 
 You need a [LoomaScale](https://loomascale.com) account with Google Analytics connected.
 
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale-ga4@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale-ga4@loomascale
-codex mcp login loomascale-ga4
-```
-
-### How do I connect Cursor to Google Analytics 4?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key is needed; connect Google Analytics 4 in
-the LoomaScale dashboard to access your own properties.
-
-```json
-{
-  "mcpServers": {
-    "loomascale-ga4": {
-      "url": "https://api.loomascale.com/mcp/ga4"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code and Codex, complete browser sign-in when the client prompts you.
+Sign in through your browser when your assistant asks; no API key is needed. Step-by-step
+setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -101,11 +68,11 @@ Depending on the connected platform and granted permissions, these tools can:
 
 ### Can it change my GA4 settings without asking?
 
-No. Reports never change settings. Key event, event rule, enhanced measurement, data redaction, web stream, custom dimension, custom metric, audience, Google Ads link, attribution, channel group, annotation, calculated metric, data retention, reporting identity and Google signals changes start with a dry run that shows the exact change, and apply only after you approve it. It can archive a custom dimension, custom metric or audience, remove a Google Ads link, and delete a channel group, annotation or calculated metric when you ask. It cannot install tags or delete properties or data streams. The one change that removes collected data is a shorter data retention period, which makes Google delete older user-level and event-level data; the dry run says so before you approve.
+No. Reports never change settings. Key event, event rule, enhanced measurement, data redaction, web stream, custom dimension, custom metric, audience, Google Ads link, attribution, channel group, annotation, calculated metric, data retention, reporting identity and Google signals changes start with a dry run that shows the exact change, and apply only after you approve it. It can archive a custom dimension, custom metric or audience, remove a Google Ads link, and delete a channel group, annotation or calculated metric when you ask. It cannot add tags to your site or delete properties or data streams. The one change that removes collected data is a shorter data retention period, which makes Google delete older user-level and event-level data; the dry run says so before you approve.
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. `loomascale-ga4` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): GA4 plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and the other Google sources. The difference is setup: GA4 is the first source it offers to connect. Install one or the other, not both.
+No. `loomascale-ga4` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): GA4 plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and the other Google sources. The difference is setup: GA4 is the first source it offers to connect. Use one or the other, not both.
 
 ## How does authentication work?
 
@@ -122,19 +89,6 @@ Network endpoints:
 
 Your Google, Meta, TikTok, LinkedIn and Reddit connections live in the LoomaScale dashboard, not in
 this plugin. Changes run only after you approve them.
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor)
-skills/                      Agent Skills
-assets/                      logo
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta or

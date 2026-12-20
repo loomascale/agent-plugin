@@ -8,9 +8,9 @@ ads in the Meta Ad Library, and make campaign changes you approve.
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/meta` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin’s first suggested prompt or use `$getting-started-meta` to compare two weeks of Facebook and Instagram ad spend and results. See the [Meta Ads getting-started skill](skills/getting-started-meta/SKILL.md).
+Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to compare two weeks of Facebook and Instagram ad spend and results. See the [Meta Ads getting-started skill](skills/getting-started-meta/SKILL.md).
 
-## What it does
+## What can the Meta Ads (Facebook and Instagram Ads) MCP plugin do?
 
 - Meta Ads performance: spend, results, CPA and ROAS by campaign, ad set, ad, placement, age or gender
 - Wasted spend: ad sets and ads spending without results
@@ -28,46 +28,13 @@ Choose the plugin’s first suggested prompt or use `$getting-started-meta` to c
 - "Why did my Facebook ads CPA go up this week? Compare it with last week by campaign and placement."
 - "Show my competitor's active Facebook and Instagram ads from the Meta Ad Library."
 
-## Install
+## How do I set up the Meta Ads (Facebook and Instagram Ads) MCP plugin?
 
 You need a [LoomaScale](https://loomascale.com) account with Meta Ads connected.
 
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale-meta@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale-meta@loomascale
-codex mcp login loomascale-meta
-```
-
-### How do I connect Cursor to Meta Ads?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key is needed; connect Meta Ads in the
-LoomaScale dashboard to access your own ad accounts.
-
-```json
-{
-  "mcpServers": {
-    "loomascale-meta": {
-      "url": "https://api.loomascale.com/mcp/meta"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code and Codex, complete browser sign-in when the client prompts you.
+Sign in through your browser when your assistant asks; no API key is needed. Step-by-step
+setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -117,19 +84,6 @@ Network endpoints:
 
 Your Meta, Google, TikTok, LinkedIn and Reddit connections live in the LoomaScale dashboard, not in
 this plugin. Changes run only after you approve them.
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor)
-skills/                      Agent Skills
-assets/                      logo
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Meta, Google or

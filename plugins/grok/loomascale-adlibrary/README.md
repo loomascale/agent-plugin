@@ -13,9 +13,9 @@ public ad research.
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/adlibrary` and
 ships skills that tell the model how to use its tools.
 
-Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
+Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
-## What it does
+## What can the Google, Meta and TikTok Ad Library MCP plugin do?
 
 - Finds a competitor's Google Ads advertiser or Facebook Page by brand, company or Page name
 - Lists the Google ads associated with a competitor website or advertiser for a country and date range, with format and first and last shown dates
@@ -34,47 +34,15 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - "Compare the offers and calls to action in the Meta ads of my two main competitors in Germany."
 - "Which TikTok ads did Gymshark show in Germany this year, and which reached the largest audience?"
 
-## Install
+## How do I set up the Google, Meta and TikTok Ad Library MCP plugin?
 
 You need a [LoomaScale](https://loomascale.com) account on a trial or a paid plan; the
 Free plan does not include competitor ad research ([plans](https://loomascale.com/pricing)).
 No ad account needs to be connected.
 
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale-adlibrary@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale-adlibrary@loomascale
-codex mcp login loomascale-adlibrary
-```
-
-### How do I connect Cursor to the Google, Meta and TikTok ad libraries?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key, Meta app or developer token is needed.
-
-```json
-{
-  "mcpServers": {
-    "loomascale-adlibrary": {
-      "url": "https://api.loomascale.com/mcp/adlibrary"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code and Codex, complete browser sign-in when the client prompts you.
+Sign in through your browser when your assistant asks; no API key, Meta app or developer token is needed.
+Step-by-step setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -136,7 +104,7 @@ Library research only reads public data. Once you connect your own ad accounts i
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. `loomascale-adlibrary` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): the public ad library tools plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: it needs no connected source, so you can research competitors before connecting anything. Install one or the other, not both.
+No. `loomascale-adlibrary` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): the public ad library tools plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: it needs no connected source, so you can research competitors before connecting anything. Use one or the other, not both.
 
 ## How does authentication work?
 
@@ -151,19 +119,6 @@ Network endpoints:
 - `https://api.loomascale.com/oauth/authorize`, `/oauth/token`, `/oauth/register`: OAuth 2.1 and dynamic client registration
 - `https://api.loomascale.com/.well-known/oauth-authorization-server` and `/.well-known/oauth-protected-resource`: discovery metadata
 - `https://loomascale.com/oauth-consent`: sign-in and consent screen
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor)
-skills/                      Agent Skills
-assets/                      logo
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit.

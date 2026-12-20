@@ -9,9 +9,9 @@ rank actually convert.
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/seo` and
 ships skills that tell the model how to use its tools.
 
-Choose the plugin's first suggested prompt or use `$getting-started-seo` to see the queries closest to page one. See the [SEO getting-started skill](skills/getting-started-seo/SKILL.md).
+Choose the plugin's first suggested prompt or ask “Help me get started with LoomaScale” to see the queries closest to page one. See the [SEO getting-started skill](skills/getting-started-seo/SKILL.md).
 
-## What it does
+## What can the SEO MCP plugin do?
 
 - Ranks queries in positions 4 to 20 by the clicks a top-3 position would add, with brand terms excluded
 - Finds page-one queries and pages whose titles earn fewer clicks than their position should
@@ -27,47 +27,14 @@ Choose the plugin's first suggested prompt or use `$getting-started-seo` to see 
 - "Which of my pages lost the most Google clicks this month, and why?"
 - "Which pages get organic traffic from Google but no conversions in GA4?"
 
-## Install
+## How do I set up the SEO MCP plugin?
 
 You need a [LoomaScale](https://loomascale.com) account with Google Search Console
 connected. Connect Google Analytics 4 as well for the conversion questions.
 
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale-seo@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale-seo@loomascale
-codex mcp login loomascale-seo
-```
-
-### How do I connect Cursor to my SEO data?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key, service account or Google Cloud project is
-needed; connect Search Console and GA4 in the LoomaScale dashboard.
-
-```json
-{
-  "mcpServers": {
-    "loomascale-seo": {
-      "url": "https://api.loomascale.com/mcp/seo"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code and Codex, complete browser sign-in when the client prompts you.
+Sign in through your browser when your assistant asks; no API key, service account or Google Cloud project is needed.
+Step-by-step setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -133,19 +100,6 @@ Network endpoints:
 - `https://loomascale.com/oauth-consent`: sign-in and consent screen
 
 Your Search Console and GA4 connections live in the LoomaScale dashboard, not in this plugin.
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor)
-skills/                      Agent Skills
-assets/                      logo
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google.

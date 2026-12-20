@@ -13,7 +13,7 @@ Microsoft Ads tools are not listed after you sign in, ask for access through
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/msads` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin's first suggested prompt or use `$getting-started-msads` to compare two weeks of Microsoft Ads spend and conversions. See the [Microsoft Ads getting-started skill](skills/getting-started-msads/SKILL.md).
+Choose the plugin's first suggested prompt or ask “Help me get started with LoomaScale” to compare two weeks of Microsoft Ads spend and conversions. See the [Microsoft Ads getting-started skill](skills/getting-started-msads/SKILL.md).
 
 ## What can the Microsoft Ads MCP plugin do?
 
@@ -32,46 +32,13 @@ Choose the plugin's first suggested prompt or use `$getting-started-msads` to co
 - "Are my UET tag and conversion goals in Microsoft Ads recording conversions?"
 - "Find Microsoft Ads keyword ideas for 'running shoes' in the United States with monthly search volume."
 
-## How do I install the Microsoft Ads MCP plugin?
+## How do I set up the Microsoft Ads MCP plugin?
 
 You need a [LoomaScale](https://loomascale.com) account with Microsoft Ads connected.
 
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale-msads@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale-msads@loomascale
-codex mcp login loomascale-msads
-```
-
-### How do I connect Cursor to Microsoft Ads?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key, developer token or Microsoft Entra app is
-needed; connect Microsoft Ads in the LoomaScale dashboard to access your own ad accounts.
-
-```json
-{
-  "mcpServers": {
-    "loomascale-msads": {
-      "url": "https://api.loomascale.com/mcp/msads"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code and Codex, complete browser sign-in when the client prompts you.
+Sign in through your browser when your assistant asks; no API key, developer token or Microsoft Entra app is needed.
+Step-by-step setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -132,19 +99,6 @@ Network endpoints:
 
 Your Microsoft, Google and Meta connections live in the LoomaScale dashboard, not in
 this plugin. Nothing in Microsoft Advertising is changed.
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor)
-skills/                      Agent Skills
-assets/                      logo
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Microsoft,

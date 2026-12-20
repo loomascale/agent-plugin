@@ -12,9 +12,9 @@ ships skills that tell the model how to use its tools.
 
 For why an assistant needs Keyword Planner data instead of guessing volumes, read [Google Ads keyword research with ChatGPT](https://loomascale.com/blog/google-ads-keyword-research-with-chatgpt).
 
-Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
+Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
-## What it does
+## What can the Google Ads Keyword Planner MCP plugin do?
 
 - Keyword ideas from seed keywords, a landing page or a whole website, with average monthly searches, competition and top-of-page bid ranges
 - Search volume, monthly trend, competition and bid ranges for a keyword list you already have, up to 10,000 keywords per call
@@ -30,46 +30,13 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - "How seasonal are these keywords over the last four years: ski rental, snowboard lessons, lift tickets?"
 - "Forecast cost and clicks next month for my keyword list with Maximize Clicks and a $20 daily budget."
 
-## Install
+## How do I set up the Google Ads Keyword Planner MCP plugin?
 
 You need a [LoomaScale](https://loomascale.com) account with Google Ads connected.
 
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale-keywords@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale-keywords@loomascale
-codex mcp login loomascale-keywords
-```
-
-### How do I connect Cursor to Google Ads Keyword Planner?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key or developer token is needed; connect Google
-Ads in the LoomaScale dashboard to use your own account.
-
-```json
-{
-  "mcpServers": {
-    "loomascale-keywords": {
-      "url": "https://api.loomascale.com/mcp/keywords"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code and Codex, complete browser sign-in when the client prompts you.
+Sign in through your browser when your assistant asks; no API key or developer token is needed.
+Step-by-step setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -110,7 +77,7 @@ guarantee. Search volumes are Google's rounded monthly averages.
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. `loomascale-keywords` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Keyword Planner research plus the rest of Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: Google Ads is the first source it offers to connect. Install one or the other, not both.
+No. `loomascale-keywords` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Keyword Planner research plus the rest of Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: Google Ads is the first source it offers to connect. Use one or the other, not both.
 
 ## How does authentication work?
 
@@ -126,19 +93,6 @@ Network endpoints:
 - `https://loomascale.com/oauth-consent`: sign-in and consent screen
 
 Your Google Ads connection lives in the LoomaScale dashboard, not in this plugin.
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor)
-skills/                      Agent Skills
-assets/                      logo
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit.

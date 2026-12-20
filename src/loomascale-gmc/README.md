@@ -10,9 +10,9 @@ other Google sources, with Merchant Center offered first when you connect.
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/gmc` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
+Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
-## What it does
+## What can the Google Merchant Center (GMC) MCP plugin do?
 
 - Merchant Center diagnostics: account issues and product disapprovals by destination and country
 - Disapproved, pending and active products with Google's item issues and help links
@@ -30,46 +30,13 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - "Audit my Merchant Center product feeds for processing errors and failed fetches. Don't change anything."
 - "Which products get the most clicks from Google Shopping ads and free listings in my Merchant Center account?"
 
-## Install
+## How do I set up the Google Merchant Center (GMC) MCP plugin?
 
 You need a [LoomaScale](https://loomascale.com) account with Google Merchant Center connected.
 
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale-gmc@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale-gmc@loomascale
-codex mcp login loomascale-gmc
-```
-
-### How do I connect Cursor to Google Merchant Center?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key is needed; connect Google Merchant Center in
-the LoomaScale dashboard to access your own accounts.
-
-```json
-{
-  "mcpServers": {
-    "loomascale-gmc": {
-      "url": "https://api.loomascale.com/mcp/gmc"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code and Codex, complete browser sign-in when the client prompts you.
+Sign in through your browser when your assistant asks; no API key is needed. Step-by-step
+setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -103,7 +70,7 @@ No. Diagnostics and performance reports are read-only. Product, feed and account
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. `loomascale-gmc` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Merchant Center plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, GA4 and the other Google sources. The difference is setup: Merchant Center is the first source it offers to connect. Install one or the other, not both.
+No. `loomascale-gmc` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Merchant Center plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, GA4 and the other Google sources. The difference is setup: Merchant Center is the first source it offers to connect. Use one or the other, not both.
 
 ## How does authentication work?
 
@@ -120,19 +87,6 @@ Network endpoints:
 
 Your Google, Meta, TikTok, LinkedIn and Reddit connections live in the LoomaScale dashboard, not in
 this plugin. Changes run only after you approve them.
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor)
-skills/                      Agent Skills
-assets/                      logo
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta or

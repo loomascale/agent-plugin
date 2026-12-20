@@ -21,7 +21,7 @@ references; keep them in step.
 
 ## How can I check Meta Pixel and Conversions API health?
 
-These checks read the account's datasets. They do not install pixels, send
+These checks read the account's datasets. They do not add pixels, send
 events or change tracking settings.
 
 1. `meta_list_datasets` finds datasets/pixels, last received event times and

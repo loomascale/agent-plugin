@@ -11,9 +11,9 @@ and the other Google sources, with Business Profile offered first when you conne
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/gbp` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
+Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
-## What it does
+## What can the Google Business Profile (GBP) MCP plugin do?
 
 - Google Business Profile (GBP, formerly Google My Business or GMB): accounts, locations and full profile details
 - Local SEO performance: Google Search and Maps impressions, calls, direction requests and website clicks by day
@@ -32,48 +32,14 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - "Show my recent Google reviews that have no owner reply and draft a reply to each. Don't publish anything until I approve."
 - "Compare my Google Business Profile impressions, calls and direction requests for the last 30 days with the 30 days before."
 
-## Install
+## How do I set up the Google Business Profile (GBP) MCP plugin?
 
 You need a [LoomaScale](https://loomascale.com) account with Google Business Profile
 connected.
 
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale-gbp@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale-gbp@loomascale
-codex mcp login loomascale-gbp
-```
-
-### How do I connect Cursor to Google Business Profile?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key is needed; connect Google Business Profile in
-the [LoomaScale dashboard](https://loomascale.com/dashboard/connections?source=business_profile)
-to access your own locations.
-
-```json
-{
-  "mcpServers": {
-    "loomascale-gbp": {
-      "url": "https://api.loomascale.com/mcp/gbp"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code and Codex, complete browser sign-in when the client prompts you.
+Sign in through your browser when your assistant asks; no API key is needed. Step-by-step
+setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -123,7 +89,7 @@ It does not create, verify or delete locations, change the business name or addr
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. `loomascale-gbp` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Business Profile plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: Business Profile is the first source it offers to connect. Install one or the other, not both. For organic search results of your website rather than your business listing, use the [Google Search Console plugin](../loomascale-gsc) or the [SEO plugin](../loomascale-seo).
+No. `loomascale-gbp` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Business Profile plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: Business Profile is the first source it offers to connect. Use one or the other, not both. For organic search results of your website rather than your business listing, use the [Google Search Console plugin](../loomascale-gsc) or the [SEO plugin](../loomascale-seo).
 
 ## How does authentication work?
 
@@ -140,19 +106,6 @@ Network endpoints:
 
 Your Google, Meta, TikTok, LinkedIn and Reddit connections live in the LoomaScale dashboard, not in
 this plugin. Changes run only after you approve them.
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor)
-skills/                      Agent Skills
-assets/                      logo
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta or

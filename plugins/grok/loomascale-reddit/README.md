@@ -11,7 +11,7 @@ Google sources, with Reddit Ads offered first when you connect.
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/reddit` and
 ships skills that tell the model how to use its tools safely.
 
-Choose the plugin’s first suggested prompt or use `$getting-started` to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
+Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
 ## What can the Reddit Ads MCP plugin do?
 
@@ -29,46 +29,13 @@ Choose the plugin’s first suggested prompt or use `$getting-started` to check 
 - "Which subreddits and keywords in my Reddit campaigns cost the most per conversion?"
 - "Is my Reddit Pixel receiving Purchase and Lead events?"
 
-## How do I install the Reddit Ads MCP plugin?
+## How do I set up the Reddit Ads MCP plugin?
 
 You need a [LoomaScale](https://loomascale.com) account with Reddit Ads connected.
 
-Claude Code:
-
-```text
-/plugin marketplace add loomascale/agent-plugin
-/plugin install loomascale-reddit@loomascale
-```
-
-Codex CLI:
-
-```text
-codex plugin marketplace add loomascale/agent-plugin
-codex plugin add loomascale-reddit@loomascale
-codex mcp login loomascale-reddit
-```
-
-### How do I connect Cursor to Reddit Ads?
-
-Create or merge this configuration in your project's `.cursor/mcp.json`, or use
-`~/.cursor/mcp.json` for access across projects. Complete LoomaScale sign-in in your
-browser when Cursor prompts you. No API key is needed; connect Reddit Ads in the
-LoomaScale dashboard to access your own ad accounts.
-
-```json
-{
-  "mcpServers": {
-    "loomascale-reddit": {
-      "url": "https://api.loomascale.com/mcp/reddit"
-    }
-  }
-}
-```
-
-Manual MCP setup connects the hosted tools; a plugin installation also includes the
-bundled workflow skills. See the [official Cursor MCP setup guide](https://cursor.com/docs/mcp).
-
-For Claude Code and Codex, complete browser sign-in when the client prompts you.
+Sign in through your browser when your assistant asks; no API key is needed. Step-by-step
+setup is in the
+[LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
 ## Skills
 
@@ -107,7 +74,7 @@ Reddit attributes delivery to them. It does not list every community an ad was s
 
 ### Do I need this if I already use the `loomascale` plugin?
 
-No. `loomascale-reddit` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Reddit Ads plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, GA4 and the other Google sources. The difference is setup: Reddit Ads is the first source it offers to connect. Install one or the other, not both.
+No. `loomascale-reddit` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Reddit Ads plus Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, GA4 and the other Google sources. The difference is setup: Reddit Ads is the first source it offers to connect. Use one or the other, not both.
 
 ## How does authentication work?
 
@@ -124,19 +91,6 @@ Network endpoints:
 
 Your Reddit, Google, Meta and other connections live in the LoomaScale dashboard, not in
 this plugin. Changes run only after you approve them.
-
-## Files
-
-```text
-.claude-plugin/plugin.json   Claude Code manifest
-.grok-plugin/plugin.json     Grok Build manifest
-.codex-plugin/plugin.json    Codex manifest
-.cursor-plugin/plugin.json   Cursor manifest
-.mcp.json                    MCP server (Claude Code, Grok Build)
-mcp.json                     MCP server (Codex, Cursor)
-skills/                      Agent Skills
-assets/                      logo
-```
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Reddit, Google
