@@ -13,7 +13,7 @@ Flag levels and sample minimums are in [thresholds.md](references/thresholds.md)
 The user's targets replace the defaults.
 
 Pick the workflow from the request. Reuse accounts, dates and the business goal
-from the conversation; pass explicit account IDs as `account_id`.
+from the conversation; set `account_id` to the account ID in every call.
 
 ## Reports to read
 

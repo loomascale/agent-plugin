@@ -2,7 +2,7 @@
 
 Use the [integration guide](../../loomascale/SKILL.md#resolve-accounts-once-and-carry-their-ids-forward) to discover accessible reporting accounts in the requested scope. Resolve one target per source for the 30-day report.
 
-Compare the 30 complete calendar days ending yesterday in the source’s reporting time zone with the immediately preceding 30 days. Pass explicit inclusive dates as `since` and `until`. Shift both windows back together when the source requires finalized data, and label the actual dates.
+Compare the 30 complete calendar days ending yesterday in the source’s reporting time zone with the immediately preceding 30 days. Set `since` and `until` to the inclusive dates. Shift both windows back together when the source requires finalized data, and label the actual dates.
 
 ## Which sources go into the snapshot?
 
