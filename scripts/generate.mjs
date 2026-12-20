@@ -1,0 +1,233 @@
+#!/usr/bin/env node
+// Generates one folder per store and plugin, plugins/<store>/<plugin>/, from src/<plugin>/.
+//
+// src/<plugin>/ holds every store's manifest side by side, plus README.md, assets/ and, for
+// the all-in plugin and the plugins with their own skills, skills/. Each store reviews the
+// whole plugin folder it installs, so a generated folder carries only that store's manifest,
+// its MCP config, the README, the skills and the images its manifest names. Nothing has to be
+// stripped or added back before a submission.
+//
+// Shared skills: the full-toolset plugins in SHARED_SKILL_PLUGINS serve every LoomaScale tool,
+// so they ship the all-in plugin's skills (src/loomascale/skills, the one source of truth)
+// instead of their own. The copies are real files, because marketplaces copy the plugin folder
+// on install and a link out of it would not survive. The one change from the source is each
+// skill's agents/openai.yaml MCP dependency, which names the plugin's own server and URL.
+//
+// Also generated: .agents/plugins/marketplace.json (Codex), from .claude-plugin/marketplace.json.
+//
+// Run `node scripts/generate.mjs` (or `make generate`) after any change under src/ or to the
+// marketplaces. `--check` fails when the generated files are out of date.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const scriptPath = fileURLToPath(import.meta.url);
+export const repoRoot = path.resolve(path.dirname(scriptPath), "..");
+export const srcRoot = path.join(repoRoot, "src");
+export const outRoot = path.join(repoRoot, "plugins");
+export const SOURCE_PLUGIN = "loomascale";
+export const SHARED_SKILL_PLUGINS = [
+  "loomascale-ga4",
+  "loomascale-gtm",
+  "loomascale-gsc",
+  "loomascale-gmc",
+  "loomascale-gbp",
+  "loomascale-reddit",
+  "loomascale-tiktok",
+  "loomascale-tiktokpixel",
+  "loomascale-keywords",
+  "loomascale-youtube",
+  "loomascale-adlibrary",
+];
+
+// Per store: the manifest that decides whether a plugin ships there, and the files copied
+// from src/<plugin>/. skills/ always goes along; images only as described in imagesFor().
+export const STORES = {
+  claude: { manifest: ".claude-plugin/plugin.json", files: [".mcp.json", "README.md"] },
+  codex: { manifest: ".codex-plugin/plugin.json", files: ["mcp.json", "README.md"] },
+  cursor: { manifest: ".cursor-plugin/plugin.json", files: ["mcp.json", "README.md"] },
+  grok: { manifest: ".grok-plugin/plugin.json", files: [".mcp.json", "README.md"] },
+  antigravity: { manifest: ".antigravity-plugin/plugin.json", files: ["mcp_config.json", "README.md"] },
+  "agent-plugins": { manifest: "plugin.json", files: ["mcp.json", "README.md"] },
+};
+
+const IGNORED = new Set([".DS_Store"]);
+const IMAGE = /\.(png|jpe?g|gif|webp|svg|ico)$/i;
+
+function walk(dir, base = dir) {
+  if (!fs.existsSync(dir)) return [];
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (IGNORED.has(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walk(full, base));
+    else if (entry.isFile()) out.push(path.relative(base, full));
+  }
+  return out.sort();
+}
+
+export function sourcePlugins() {
+  return fs.readdirSync(srcRoot, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+}
+
+export function sourceSkillsDir() {
+  return path.join(srcRoot, SOURCE_PLUGIN, "skills");
+}
+
+// The plugin's MCP server, from its mcp.json: { name, url }.
+function mcpServer(plugin) {
+  const config = JSON.parse(fs.readFileSync(path.join(srcRoot, plugin, "mcp.json"), "utf8"));
+  const entries = Object.entries(config.mcpServers ?? {});
+  if (entries.length !== 1) throw new Error(`src/${plugin}/mcp.json must declare exactly one MCP server`);
+  const [name, server] = entries[0];
+  return { name, url: server.url };
+}
+
+// Points an agents/openai.yaml MCP dependency at the given server; only `value` and `url`
+// lines change, so formatting stays as in the source.
+function retarget(yaml, server) {
+  return yaml
+    .replace(/^(\s*value:\s*)"loomascale"[ \t]*$/m, `$1"${server.name}"`)
+    .replace(/^(\s*url:\s*)"https:\/\/api\.loomascale\.com\/mcp"[ \t]*$/m, `$1"${server.url}"`);
+}
+
+// The plugin's skills: relative path (under skills/) -> Buffer.
+function skillsFor(plugin) {
+  const files = new Map();
+  if (SHARED_SKILL_PLUGINS.includes(plugin)) {
+    const server = mcpServer(plugin);
+    for (const rel of walk(sourceSkillsDir())) {
+      let content = fs.readFileSync(path.join(sourceSkillsDir(), rel));
+      if (path.basename(rel) === "openai.yaml" && path.basename(path.dirname(rel)) === "agents") {
+        content = Buffer.from(retarget(content.toString("utf8"), server), "utf8");
+      }
+      files.set(rel, content);
+    }
+  } else {
+    const dir = path.join(srcRoot, plugin, "skills");
+    for (const rel of walk(dir)) files.set(rel, fs.readFileSync(path.join(dir, rel)));
+  }
+  return files;
+}
+
+// Images for one store: path in the generated folder -> source file.
+// src/<plugin>/assets/ holds one image, icon.png. Claude's directory review refuses any image
+// besides the listing icon, so the Claude folder gets it only at the path its "icon" field names
+// (./.claude-plugin/icon.png, where the directory finds listing icons); every other store gets
+// the assets/ files its manifest names.
+function imagesFor(plugin, store, manifestText, manifest) {
+  const sourceImages = walk(path.join(srcRoot, plugin, "assets")).filter((rel) => IMAGE.test(rel));
+  if (sourceImages.length > 1) {
+    throw new Error(`src/${plugin}/assets must hold one image (Claude refuses any other), found ${sourceImages.join(", ")}`);
+  }
+  const images = new Map();
+  if (store === "claude") {
+    if (typeof manifest.icon !== "string") return images;
+    if (sourceImages.length !== 1) throw new Error(`src/${plugin}/assets/icon.png is missing (needed by the Claude icon)`);
+    images.set(path.posix.normalize(manifest.icon), path.join(srcRoot, plugin, "assets", sourceImages[0]));
+    return images;
+  }
+  for (const rel of sourceImages) {
+    const target = `assets/${rel}`;
+    if (manifestText.includes(`"./${target}"`) || manifestText.includes(`"${target}"`)) {
+      images.set(target, path.join(srcRoot, plugin, "assets", rel));
+    }
+  }
+  return images;
+}
+
+// Every generated file: path relative to the repo root -> Buffer.
+export function expectedFiles() {
+  const files = new Map();
+  for (const plugin of sourcePlugins()) {
+    const src = path.join(srcRoot, plugin);
+    const skills = skillsFor(plugin);
+    for (const [store, spec] of Object.entries(STORES)) {
+      const manifestPath = path.join(src, spec.manifest);
+      if (!fs.existsSync(manifestPath)) continue;
+      const out = `plugins/${store}/${plugin}`;
+      const manifestText = fs.readFileSync(manifestPath, "utf8");
+      files.set(`${out}/${spec.manifest}`, Buffer.from(manifestText, "utf8"));
+      for (const rel of spec.files) {
+        const file = path.join(src, rel);
+        if (!fs.existsSync(file)) throw new Error(`src/${plugin}/${rel} is missing (needed by ${store})`);
+        files.set(`${out}/${rel}`, fs.readFileSync(file));
+      }
+      for (const [rel, content] of skills) files.set(`${out}/skills/${rel}`, content);
+      for (const [rel, file] of imagesFor(plugin, store, manifestText, JSON.parse(manifestText))) {
+        files.set(`${out}/${rel}`, fs.readFileSync(file));
+      }
+    }
+  }
+  files.set(".agents/plugins/marketplace.json", Buffer.from(codexMarketplace(), "utf8"));
+  return files;
+}
+
+// Codex reads .agents/plugins/marketplace.json; it lists the same plugins as the Claude
+// marketplace, pointing at the Codex folders.
+function codexMarketplace() {
+  const claude = JSON.parse(fs.readFileSync(path.join(repoRoot, ".claude-plugin", "marketplace.json"), "utf8"));
+  const marketplace = {
+    name: claude.name,
+    interface: { displayName: "LoomaScale" },
+    plugins: claude.plugins
+      .filter((entry) => fs.existsSync(path.join(srcRoot, entry.name, STORES.codex.manifest)))
+      .map((entry) => ({
+        name: entry.name,
+        source: { source: "local", path: `./plugins/codex/${entry.name}` },
+        policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" },
+        category: "Productivity",
+      })),
+  };
+  return JSON.stringify(marketplace, null, 2) + "\n";
+}
+
+function actualFiles() {
+  const files = new Map();
+  for (const rel of walk(outRoot)) files.set(`plugins/${rel}`, fs.readFileSync(path.join(outRoot, rel)));
+  const codex = path.join(repoRoot, ".agents", "plugins", "marketplace.json");
+  if (fs.existsSync(codex)) files.set(".agents/plugins/marketplace.json", fs.readFileSync(codex));
+  return files;
+}
+
+// Differences between the generated files on disk and what they should be; empty when in sync.
+export function drift() {
+  const expected = expectedFiles();
+  const actual = actualFiles();
+  const problems = [];
+  for (const rel of actual.keys()) if (!expected.has(rel)) problems.push(`${rel} is not generated from src/`);
+  for (const [rel, content] of expected) {
+    if (!actual.has(rel)) problems.push(`${rel} is missing`);
+    else if (!actual.get(rel).equals(content)) problems.push(`${rel} differs from src/`);
+  }
+  return problems;
+}
+
+export function generate() {
+  const expected = expectedFiles();
+  fs.rmSync(outRoot, { recursive: true, force: true });
+  for (const [rel, content] of expected) {
+    const file = path.join(repoRoot, rel);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content);
+  }
+  return expected.size;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === scriptPath) {
+  if (process.argv.includes("--check")) {
+    const problems = drift();
+    if (problems.length) {
+      console.error("Generated files are out of date; run `node scripts/generate.mjs`:");
+      for (const problem of problems.slice(0, 50)) console.error(`- ${problem}`);
+      if (problems.length > 50) console.error(`- ... and ${problems.length - 50} more`);
+      process.exit(1);
+    }
+    console.log("Generated files are up to date.");
+  } else {
+    console.log(`Wrote ${generate()} files under plugins/ and .agents/.`);
+  }
+}

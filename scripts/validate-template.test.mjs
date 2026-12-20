@@ -26,7 +26,7 @@ test("accepts supported discovery fields in the plugin manifest", () => {
     homepage: "https://loomascale.com",
     repository: "https://github.com/loomascale/agent-plugin",
     license: "MIT",
-    logo: "assets/web-app-manifest-385x385.png",
+    logo: "./assets/logo.png",
     keywords: ["google ads mcp", "meta ads mcp"],
     category: "Marketing",
     tags: ["mcp", "ppc"],
@@ -106,12 +106,23 @@ test("CLI resolves the repository from its script path", () => {
   assert.match(result.stdout, /Validation passed/);
 });
 
+// PNG signature plus an IHDR chunk header: enough for the icon size check.
+function pngHeader(width, height) {
+  const buffer = Buffer.alloc(24);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(buffer, 0);
+  buffer.writeUInt32BE(13, 8);
+  buffer.write("IHDR", 12, "latin1");
+  buffer.writeUInt32BE(width, 16);
+  buffer.writeUInt32BE(height, 20);
+  return buffer;
+}
+
 test("Claude icon: only the .claude-plugin icon field may name it", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "icon-"));
   await mkdir(path.join(dir, ".claude-plugin"));
   await mkdir(path.join(dir, ".codex-plugin"));
   await mkdir(path.join(dir, "assets"));
-  await writeFile(path.join(dir, "assets", "logo.png"), "");
+  await writeFile(path.join(dir, "assets", "logo.png"), pngHeader(512, 512));
   await writeFile(path.join(dir, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "x", icon: "./assets/logo.png" }));
   await writeFile(path.join(dir, "README.md"), "# x\n");
   assert.deepEqual(await claudeIconProblems(dir), []);
@@ -124,6 +135,25 @@ test("Claude icon: only the .claude-plugin icon field may name it", async () => 
   assert.ok(problems.some((p) => p.includes("font.woff2")));
 });
 
+test("Claude icon: must be a square PNG of at least 512px", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "icon-size-"));
+  await mkdir(path.join(dir, ".claude-plugin"));
+  await writeFile(path.join(dir, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "x", icon: "./.claude-plugin/icon.png" }));
+  const iconPath = path.join(dir, ".claude-plugin", "icon.png");
+  for (const [bytes, expected] of [
+    [pngHeader(512, 512), null],
+    [pngHeader(1024, 1024), null],
+    [pngHeader(385, 385), "385x385"],
+    [pngHeader(512, 400), "512x400"],
+    [Buffer.from("not an image"), "not a PNG"],
+  ]) {
+    await writeFile(iconPath, bytes);
+    const problems = await claudeIconProblems(dir);
+    if (expected) assert.ok(problems.some((p) => p.includes(expected)), `${expected}: ${problems}`);
+    else assert.deepEqual(problems, []);
+  }
+});
+
 test("Claude command text: flags setup wording, allows $schema and mcpServers", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "cmd-"));
   await mkdir(path.join(dir, ".claude-plugin"));
@@ -133,4 +163,21 @@ test("Claude command text: flags setup wording, allows $schema and mcpServers", 
   assert.deepEqual(await claudeCommandTextProblems(dir), []);
   await writeFile(path.join(dir, "README.md"), "Install with npm, set $TOKEN, edit .mcp.json, pass --auth.\n");
   assert.equal((await claudeCommandTextProblems(dir)).length, 5);
+});
+
+test("generated client folders are up to date and hold only their own client's files", async () => {
+  const { drift, expectedFiles, STORES } = await import("./generate.mjs");
+  assert.deepEqual(drift(), []);
+  const manifests = Object.values(STORES).map((store) => store.manifest);
+  for (const rel of expectedFiles().keys()) {
+    const match = rel.match(/^plugins\/([^/]+)\/[^/]+\/(.+)$/);
+    if (!match) continue;
+    const [, store, file] = match;
+    for (const manifest of manifests) {
+      if (manifest !== STORES[store].manifest) assert.notEqual(file, manifest, `${rel} belongs to another client`);
+    }
+    if (store === "claude" && /\.(png|jpe?g|svg|webp|gif|ico)$/i.test(file)) {
+      assert.equal(file, ".claude-plugin/icon.png", `${rel} is not the Claude icon`);
+    }
+  }
 });

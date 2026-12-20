@@ -1,0 +1,212 @@
+{
+  "name": "loomascale",
+  "interface": {
+    "displayName": "LoomaScale"
+  },
+  "plugins": [
+    {
+      "name": "loomascale",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-meta",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-meta"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-metapixel",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-metapixel"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-tiktokpixel",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-tiktokpixel"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-tiktok",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-tiktok"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-reddit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-reddit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-msads",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-msads"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-linkedin",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-linkedin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-keywords",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-keywords"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-adlibrary",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-adlibrary"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-youtube",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-youtube"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-ga4",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-ga4"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-gtm",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-gtm"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-gsc",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-gsc"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-seo",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-seo"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-gmc",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-gmc"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "loomascale-gbp",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/loomascale-gbp"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

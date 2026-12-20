@@ -4,7 +4,7 @@ The analysis method in these skills (workflow order, default thresholds and repo
 structure) is adapted from the Supermetrics MCP skills, which are MIT licensed:
 `waste-audit`, `performance-review`, `budget-pacing`, `creative-performance`,
 `conversion-tracking-audit`, `scheduled-checks` and `seo-content-audit` under
-`plugins/loomascale/skills/` and their generated copies. The skills were rewritten
+`src/loomascale/skills/` and their generated copies. The skills were rewritten
 for the LoomaScale MCP tools. LoomaScale is not affiliated with or endorsed by
 Supermetrics.
 

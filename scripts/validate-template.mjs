@@ -6,7 +6,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
-import { SHARED_SKILL_PLUGINS, SOURCE_PLUGIN, skillDrift, sourceSkillsDir } from "./shared-skills.mjs";
+import { SOURCE_PLUGIN, STORES, drift, sourceSkillsDir } from "./generate.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const repoRoot = path.resolve(path.dirname(scriptPath), "..");
@@ -278,13 +278,10 @@ function resolveMarketplaceSource(source, pluginRoot) {
   return `${normalizedRoot}/${normalizedSource}`;
 }
 
-// The all-in plugin's skills stay a real directory at plugins/loomascale/skills, where every
-// host reads them: Codex through its manifest's skills path, Grok Build and Antigravity from
-// the plugin's own skills/ dir, Gemini CLI through the root skills symlink. The slice plugins
-// listed in shared-skills.mjs carry generated copies, which must match.
 // Claude's directory review refuses a plugin that ships any image or font besides its
 // listing icon, or whose text names an image or font file, the icon included. Only the
 // .claude-plugin "icon" field may point to it.
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const MEDIA_FILE = /\.(png|jpe?g|gif|webp|svg|ico|bmp|avif|woff2?|ttf|otf|eot)$/i;
 const MEDIA_REFERENCE = /[\w./-]+\.(png|jpe?g|gif|webp|svg|ico|bmp|avif|woff2?|ttf|otf|eot)\b/gi;
 
@@ -295,6 +292,17 @@ export async function claudeIconProblems(pluginDir) {
   if (typeof manifest.icon !== "string") return [];
   const iconPath = path.resolve(pluginDir, manifest.icon);
   const problems = [];
+  const icon = await fs.readFile(iconPath).catch(() => null);
+  if (!icon) {
+    problems.push(`icon "${manifest.icon}" is missing`);
+  } else {
+    // The listing did not render a 385px RGB icon; ship a square PNG of at least 512px.
+    const isPng = icon.length >= 24 && icon.subarray(0, 8).equals(PNG_SIGNATURE) && icon.toString("latin1", 12, 16) === "IHDR";
+    const width = isPng ? icon.readUInt32BE(16) : 0;
+    const height = isPng ? icon.readUInt32BE(20) : 0;
+    if (!isPng) problems.push(`icon "${manifest.icon}" is not a PNG`);
+    else if (width !== height || width < 512) problems.push(`icon "${manifest.icon}" is ${width}x${height}; use a square PNG of at least 512px`);
+  }
   for (const file of await walkFiles(pluginDir)) {
     const rel = path.relative(pluginDir, file);
     if (path.basename(file) === ".DS_Store") continue;
@@ -337,34 +345,58 @@ export async function claudeCommandTextProblems(pluginDir) {
   return problems;
 }
 
-async function validateSharedSkills() {
+// src/loomascale/skills is the shared skills source: a real directory, read by Gemini CLI through
+// the root skills symlink and copied by scripts/generate.mjs into every store folder of the
+// all-in plugin and of the full-toolset plugins. plugins/ must match what generate.mjs writes.
+async function validateSources() {
   const source = sourceSkillsDir();
   const stat = await fs.lstat(source).catch(() => null);
   if (!stat || !stat.isDirectory() || stat.isSymbolicLink()) {
-    addError(`plugins/${SOURCE_PLUGIN}/skills must be a real directory (the shared skills source).`);
+    addError(`src/${SOURCE_PLUGIN}/skills must be a real directory (the shared skills source).`);
     return;
   }
   if (!(await pathExists(path.join(source, "getting-started", "SKILL.md")))) {
-    addError(`plugins/${SOURCE_PLUGIN}/skills/getting-started/SKILL.md is missing.`);
+    addError(`src/${SOURCE_PLUGIN}/skills/getting-started/SKILL.md is missing.`);
   }
   const rootLink = path.join(repoRoot, "skills");
   const linkTarget = await fs.realpath(rootLink).catch(() => null);
   if (linkTarget !== (await fs.realpath(source))) {
-    addError(`Root skills (Gemini CLI) must resolve to plugins/${SOURCE_PLUGIN}/skills.`);
+    addError(`Root skills (Gemini CLI) must resolve to src/${SOURCE_PLUGIN}/skills.`);
   }
-  for (const dir of [".codex-plugin", ".claude-plugin", ".cursor-plugin", ".grok-plugin", ".antigravity-plugin"]) {
-    const manifestPath = path.join(repoRoot, "plugins", SOURCE_PLUGIN, dir, "plugin.json");
-    if (!(await pathExists(manifestPath))) continue;
-    const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
-    const declared = typeof manifest.skills === "string" ? manifest.skills : "./skills/";
-    const resolved = path.resolve(path.join(repoRoot, "plugins", SOURCE_PLUGIN), declared);
-    if ((await fs.realpath(resolved).catch(() => null)) !== (await fs.realpath(source))) {
-      addError(`plugins/${SOURCE_PLUGIN}/${dir}/plugin.json skills path "${declared}" does not resolve to its skills directory.`);
+  try {
+    for (const problem of drift()) addError(`${problem}; run \`node scripts/generate.mjs\`.`);
+  } catch (error) {
+    addError(`scripts/generate.mjs failed: ${error.message}`);
+  }
+}
+
+// Each marketplace must point at existing folders of its own store, holding that store's
+// manifest; Claude's folders must also pass the directory review checks.
+async function validateStoreMarketplace(file, store, sourceOf) {
+  const marketplace = await readJsonFile(path.join(repoRoot, file), `${file}`);
+  if (!marketplace) return;
+  for (const entry of marketplace.plugins ?? []) {
+    const source = sourceOf(entry);
+    const expected = `./plugins/${store}/${entry.name}`;
+    if (source !== expected) {
+      addError(`${file}: "${entry.name}" source is "${source}", expected "${expected}".`);
+      continue;
     }
-  }
-  for (const plugin of SHARED_SKILL_PLUGINS) {
-    for (const problem of skillDrift(plugin)) {
-      addError(`${problem}; run \`node scripts/shared-skills.mjs\`.`);
+    const pluginDir = path.join(repoRoot, source);
+    if (!(await pathExists(path.join(pluginDir, STORES[store].manifest)))) {
+      addError(`${file}: ${source} has no ${STORES[store].manifest}.`);
+      continue;
+    }
+    if (store !== "claude") continue;
+    const claudeManifest = JSON.parse(await fs.readFile(path.join(pluginDir, STORES.claude.manifest), "utf8"));
+    if (claudeManifest.icon !== "./.claude-plugin/icon.png") {
+      addError(`${entry.name}: Claude "icon" must be "./.claude-plugin/icon.png", where the directory finds listing icons.`);
+    }
+    for (const problem of await claudeIconProblems(pluginDir)) {
+      addError(`${entry.name}: ${problem} (Claude directory review refuses it).`);
+    }
+    for (const problem of await claudeCommandTextProblems(pluginDir)) {
+      addWarning(`${entry.name}: ${problem} reads like a setup command to Claude's directory review.`);
     }
   }
 }
@@ -479,20 +511,15 @@ async function main() {
 
     await validateComponentFrontmatter(pluginDir, entry.name);
 
-    for (const problem of await claudeIconProblems(pluginDir)) {
-      addError(`${entry.name}: ${problem} (Claude directory review refuses it).`);
-    }
-    for (const problem of await claudeCommandTextProblems(pluginDir)) {
-      addWarning(`${entry.name}: ${problem} reads like a setup command to Claude's directory review.`);
-    }
-
     const mcpPath = path.join(pluginDir, "mcp.json");
     if (!(await pathExists(mcpPath))) {
       addWarning(`${entry.name}: no mcp.json file found (only needed when using MCP servers).`);
     }
   }
 
-  await validateSharedSkills();
+  await validateStoreMarketplace(".claude-plugin/marketplace.json", "claude", (entry) => entry.source);
+  await validateStoreMarketplace(".agents/plugins/marketplace.json", "codex", (entry) => entry.source?.path);
+  await validateSources();
   summarizeAndExit();
 }
 

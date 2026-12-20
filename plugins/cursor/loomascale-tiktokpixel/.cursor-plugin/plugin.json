@@ -1,0 +1,23 @@
+{
+  "name": "loomascale-tiktokpixel",
+  "displayName": "Google Ads MCP by LoomaScale",
+  "version": "1.0.26",
+  "description": "Google Ads MCP for Cursor: find wasted spend in search terms, add negative keywords, audit conversion tracking, research keywords with Keyword Planner, launch paused campaigns and apply approved changes. Includes Meta, TikTok, LinkedIn and Reddit Ads tools.",
+  "author": {
+    "name": "LoomaScale"
+  },
+  "homepage": "https://loomascale.com",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "google ads",
+    "google ads mcp",
+    "cursor",
+    "mcp",
+    "ppc",
+    "negative keywords",
+    "google keyword planner",
+    "performance max"
+  ],
+  "logo": "./assets/icon.png"
+}

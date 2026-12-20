@@ -1,0 +1,15 @@
+interface:
+  display_name: "LoomaScale integration workflows"
+  short_description: "Manage ads, analyze GA4 and edit tracking settings"
+  default_prompt: "Pick the right connected integrations, complete my marketing task and verify the result."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "loomascale-adlibrary"
+      description: "LoomaScale advertising, analytics, search, commerce and tracking tools, including approved GA4 configuration writes"
+      transport: "streamable_http"
+      url: "https://api.loomascale.com/mcp/adlibrary"
+
+policy:
+  allow_implicit_invocation: true

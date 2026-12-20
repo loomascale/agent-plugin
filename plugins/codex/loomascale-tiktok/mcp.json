@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "loomascale-tiktok": {
+      "type": "streamable-http",
+      "url": "https://api.loomascale.com/mcp/tiktok"
+    }
+  }
+}

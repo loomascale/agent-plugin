@@ -20,28 +20,28 @@ The table links to each plugin's setup and examples.
 
 | Plugin | MCP endpoint | Use it for |
 |---|---|---|
-| [Google Ads and Meta Ads MCP (`loomascale`)](plugins/loomascale) | `https://api.loomascale.com/mcp` | Google Ads and Meta Ads audits, campaign management and public competitor ad analysis; TikTok Ads reporting and budget changes; LinkedIn Ads, Reddit Ads, GA4, GTM, GSC, GMC and Google Business Profile analysis |
-| [Meta Ads MCP (`loomascale-meta`)](plugins/loomascale-meta) | `https://api.loomascale.com/mcp/meta` | Facebook and Instagram ad audits, delivery and Meta Pixel diagnosis, Meta Ad Library research, approved campaign changes |
-| [Meta Pixel MCP (`loomascale-metapixel`)](plugins/loomascale-metapixel) | `https://api.loomascale.com/mcp/metapixel` | Read-only Meta Pixel and Conversions API checks: event counts by browser and server, Event Match Quality and Meta's suggested fixes |
-| [TikTok Ads MCP (`loomascale-tiktok`)](plugins/loomascale-tiktok) | `https://api.loomascale.com/mcp/tiktok` | TikTok Ads audits, video creative and audience analysis, delivery and ad review diagnosis, previewed changes and paused Smart+ campaigns first, plus Google Ads, Meta, LinkedIn and Reddit Ads tools |
-| [Google Ads MCP (`loomascale-tiktokpixel`)](plugins/loomascale-tiktokpixel) | `https://api.loomascale.com/mcp/tiktokpixel` | Google Ads first: wasted spend in search terms, negative keywords, conversion tracking audits, Keyword Planner research, paused campaign launches and approved changes, plus Meta, TikTok, LinkedIn and Reddit Ads tools |
-| [Reddit Ads MCP (`loomascale-reddit`)](plugins/loomascale-reddit) | `https://api.loomascale.com/mcp/reddit` | Reddit Ads reports by campaign, subreddit and keyword, ad rejections, Reddit Pixel event checks and approved budget, bid and targeting changes first, plus Google Ads, Meta, TikTok and LinkedIn Ads tools |
-| [Microsoft Ads MCP (`loomascale-msads`)](plugins/loomascale-msads) | `https://api.loomascale.com/mcp/msads` | Read-only Microsoft Ads (Bing Ads) reports, search terms, placements, UET and conversion goal checks, and keyword research; early access |
-| [LinkedIn Ads MCP (`loomascale-linkedin`)](plugins/loomascale-linkedin) | `https://api.loomascale.com/mcp/linkedin` | LinkedIn Ads reports, leads by job title, seniority and industry, waste audits and previewed campaign changes |
-| [Google Ads Keyword Planner MCP (`loomascale-keywords`)](plugins/loomascale-keywords) | `https://api.loomascale.com/mcp/keywords` | Google Ads keyword research first: keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit, plus the full Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
-| [Google, Meta and TikTok Ad Library MCP (`loomascale-adlibrary`)](plugins/loomascale-adlibrary) | `https://api.loomascale.com/mcp/adlibrary` | Competitor ad research in the Google Ads Transparency Center, Meta Ad Library and TikTok ad library (Europe only), no ad account needed, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools once connected |
-| [YouTube Ads MCP (`loomascale-youtube`)](plugins/loomascale-youtube) | `https://api.loomascale.com/mcp/youtube` | YouTube ad reports by in-stream, in-feed and Shorts, video watch rates, wasted spend, paused Demand Gen launches and approved changes first, plus the full Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
-| [Google Analytics 4 MCP (`loomascale-ga4`)](plugins/loomascale-ga4) | `https://api.loomascale.com/mcp/ga4` | Google Analytics 4 traffic, conversion and funnel reports first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
-| [Google Tag Manager MCP (`loomascale-gtm`)](plugins/loomascale-gtm) | `https://api.loomascale.com/mcp/gtm` | Google Tag Manager tracking audits and confirmed publishes first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
-| [Google Search Console MCP (`loomascale-gsc`)](plugins/loomascale-gsc) | `https://api.loomascale.com/mcp/gsc` | Google Search Console clicks, keyword opportunities, indexing and sitemaps first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
-| [SEO MCP (`loomascale-seo`)](plugins/loomascale-seo) | `https://api.loomascale.com/mcp/seo` | SEO from your own Search Console and GA4 data: queries near page one, traffic drops, indexing and organic conversions |
-| [Google Merchant Center MCP (`loomascale-gmc`)](plugins/loomascale-gmc) | `https://api.loomascale.com/mcp/gmc` | Google Merchant Center disapprovals, feed errors and product updates first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
-| [Google Business Profile MCP (`loomascale-gbp`)](plugins/loomascale-gbp) | `https://api.loomascale.com/mcp/gbp` | Google Business Profile local SEO performance, Google reviews with approved replies and business listing updates first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
+| [Google Ads and Meta Ads MCP (`loomascale`)](src/loomascale) | `https://api.loomascale.com/mcp` | Google Ads and Meta Ads audits, campaign management and public competitor ad analysis; TikTok Ads reporting and budget changes; LinkedIn Ads, Reddit Ads, GA4, GTM, GSC, GMC and Google Business Profile analysis |
+| [Meta Ads MCP (`loomascale-meta`)](src/loomascale-meta) | `https://api.loomascale.com/mcp/meta` | Facebook and Instagram ad audits, delivery and Meta Pixel diagnosis, Meta Ad Library research, approved campaign changes |
+| [Meta Pixel MCP (`loomascale-metapixel`)](src/loomascale-metapixel) | `https://api.loomascale.com/mcp/metapixel` | Read-only Meta Pixel and Conversions API checks: event counts by browser and server, Event Match Quality and Meta's suggested fixes |
+| [TikTok Ads MCP (`loomascale-tiktok`)](src/loomascale-tiktok) | `https://api.loomascale.com/mcp/tiktok` | TikTok Ads audits, video creative and audience analysis, delivery and ad review diagnosis, previewed changes and paused Smart+ campaigns first, plus Google Ads, Meta, LinkedIn and Reddit Ads tools |
+| [Google Ads MCP (`loomascale-tiktokpixel`)](src/loomascale-tiktokpixel) | `https://api.loomascale.com/mcp/tiktokpixel` | Google Ads first: wasted spend in search terms, negative keywords, conversion tracking audits, Keyword Planner research, paused campaign launches and approved changes, plus Meta, TikTok, LinkedIn and Reddit Ads tools |
+| [Reddit Ads MCP (`loomascale-reddit`)](src/loomascale-reddit) | `https://api.loomascale.com/mcp/reddit` | Reddit Ads reports by campaign, subreddit and keyword, ad rejections, Reddit Pixel event checks and approved budget, bid and targeting changes first, plus Google Ads, Meta, TikTok and LinkedIn Ads tools |
+| [Microsoft Ads MCP (`loomascale-msads`)](src/loomascale-msads) | `https://api.loomascale.com/mcp/msads` | Read-only Microsoft Ads (Bing Ads) reports, search terms, placements, UET and conversion goal checks, and keyword research; early access |
+| [LinkedIn Ads MCP (`loomascale-linkedin`)](src/loomascale-linkedin) | `https://api.loomascale.com/mcp/linkedin` | LinkedIn Ads reports, leads by job title, seniority and industry, waste audits and previewed campaign changes |
+| [Google Ads Keyword Planner MCP (`loomascale-keywords`)](src/loomascale-keywords) | `https://api.loomascale.com/mcp/keywords` | Google Ads keyword research first: keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit, plus the full Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
+| [Google, Meta and TikTok Ad Library MCP (`loomascale-adlibrary`)](src/loomascale-adlibrary) | `https://api.loomascale.com/mcp/adlibrary` | Competitor ad research in the Google Ads Transparency Center, Meta Ad Library and TikTok ad library (Europe only), no ad account needed, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools once connected |
+| [YouTube Ads MCP (`loomascale-youtube`)](src/loomascale-youtube) | `https://api.loomascale.com/mcp/youtube` | YouTube ad reports by in-stream, in-feed and Shorts, video watch rates, wasted spend, paused Demand Gen launches and approved changes first, plus the full Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
+| [Google Analytics 4 MCP (`loomascale-ga4`)](src/loomascale-ga4) | `https://api.loomascale.com/mcp/ga4` | Google Analytics 4 traffic, conversion and funnel reports first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
+| [Google Tag Manager MCP (`loomascale-gtm`)](src/loomascale-gtm) | `https://api.loomascale.com/mcp/gtm` | Google Tag Manager tracking audits and confirmed publishes first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
+| [Google Search Console MCP (`loomascale-gsc`)](src/loomascale-gsc) | `https://api.loomascale.com/mcp/gsc` | Google Search Console clicks, keyword opportunities, indexing and sitemaps first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
+| [SEO MCP (`loomascale-seo`)](src/loomascale-seo) | `https://api.loomascale.com/mcp/seo` | SEO from your own Search Console and GA4 data: queries near page one, traffic drops, indexing and organic conversions |
+| [Google Merchant Center MCP (`loomascale-gmc`)](src/loomascale-gmc) | `https://api.loomascale.com/mcp/gmc` | Google Merchant Center disapprovals, feed errors and product updates first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
+| [Google Business Profile MCP (`loomascale-gbp`)](src/loomascale-gbp) | `https://api.loomascale.com/mcp/gbp` | Google Business Profile local SEO performance, Google reviews with approved replies and business listing updates first, plus Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools |
 
 
 ## How do I get started with LoomaScale?
 
-Start with the full plugin’s [getting-started skill](plugins/loomascale/skills/getting-started/SKILL.md).
+Start with the full plugin’s [getting-started skill](src/loomascale/skills/getting-started/SKILL.md).
 It checks your connections and plan access, then shows one connected account’s
 last 30 days beside the 30 days before. Choose
 a follow-up such as finding costly search terms, comparing ads with website
@@ -50,7 +50,7 @@ directly from the menu.
 
 In Codex, use `$getting-started`. In Claude Code, Cursor or Grok Build, ask: "Help me get
 started with LoomaScale for my business." See the
-[getting-started guide](plugins/loomascale/README.md#how-do-i-get-started-with-loomascale)
+[getting-started guide](src/loomascale/README.md#how-do-i-get-started-with-loomascale)
 for what to expect.
 
 The GA4, Tag Manager, Search Console, Merchant Center, Business Profile and Reddit Ads
@@ -63,7 +63,7 @@ sample search.
 ## How can I analyze competitors' ads?
 
 Install `loomascale` and use its
-[competitor-ad-research skill](plugins/loomascale/skills/competitor-ad-research/SKILL.md)
+[competitor-ad-research skill](src/loomascale/skills/competitor-ad-research/SKILL.md)
 to compare competitors' Google Ads, Meta Ads and TikTok Ads creatives, messaging, offers and disclosed
 landing pages. TikTok's public library covers ads shown in Europe only. Results include public ad-library links, dates and coverage limits.
 LoomaScale sign-in is required; connecting your own ad account is unnecessary.
@@ -72,7 +72,7 @@ Public records do not reveal private budgets, conversions or ROAS.
 Example: "Research example.com's Google ads in the US and compare its messaging with
 the Meta ads from the competitor's official Page. Cite examples and explain any coverage limits."
 
-See the [Google Ads and Meta Ads MCP guide](plugins/loomascale/README.md) for skills, example prompts and what the tools can change.
+See the [Google Ads and Meta Ads MCP guide](src/loomascale/README.md) for skills, example prompts and what the tools can change.
 
 ## Install
 
@@ -147,7 +147,7 @@ Install the main `loomascale` plugin with the Antigravity CLI. The plugin adds t
 MCP server and the bundled workflow skills.
 
 ```text
-agy plugin install https://github.com/loomascale/agent-plugin/tree/main/plugins/loomascale
+agy plugin install https://github.com/loomascale/agent-plugin/tree/main/plugins/antigravity/loomascale
 ```
 
 Open `/plugin`, expand **loomascale** under Installed and choose **Sign in**. Then finish
@@ -207,30 +207,43 @@ anywhere. Google, Meta, TikTok, LinkedIn and Reddit are connected in the LoomaSc
 ## Repository layout
 
 ```text
-.claude-plugin/marketplace.json   Claude Code and Codex marketplace listing all plugins
-.cursor-plugin/marketplace.json   Cursor marketplace listing all plugins
-gemini-extension.json             Gemini CLI extension (main plugin only)
-skills -> plugins/loomascale/skills  Skills for the Gemini CLI extension
-scripts/validate-template.mjs     Cursor manifest and repository validator
-scripts/validate-template.test.mjs Validation regression tests
-scripts/schemas/                 Pinned official Cursor JSON schemas
-plugins/<name>/
-  .antigravity-plugin/plugin.json Antigravity manifest (main plugin only)
-  mcp_config.json                 Antigravity MCP config (main plugin only)
+src/<name>/                       Source: edit here
   .claude-plugin/plugin.json      Claude Code manifest
-  .grok-plugin/plugin.json        Grok Build manifest
   .codex-plugin/plugin.json       Codex manifest
   .cursor-plugin/plugin.json      Cursor manifest
+  .grok-plugin/plugin.json        Grok Build manifest
+  .antigravity-plugin/plugin.json Antigravity manifest (main plugin only)
+  plugin.json                     agent-plugins.org manifest for Hermes Agent (main plugin only)
   .mcp.json                       MCP server (Claude Code, Grok Build)
-  mcp.json                        MCP server (Codex, Cursor)
-  skills/                         Agent Skills
-  assets/                         logo
+  mcp.json                        MCP server (Codex, Cursor, Hermes Agent)
+  mcp_config.json                 MCP server (Antigravity, main plugin only)
+  skills/                         Agent Skills (src/loomascale/skills is shared)
+  assets/                         Logo
   README.md
+plugins/<store>/<name>/           Generated: what each client installs
+.claude-plugin/marketplace.json   Claude Code marketplace -> plugins/claude/
+.agents/plugins/marketplace.json  Codex marketplace -> plugins/codex/ (generated)
+.cursor-plugin/marketplace.json   Cursor marketplace -> plugins/cursor/
+gemini-extension.json             Gemini CLI extension (main plugin only)
+skills -> src/loomascale/skills   Skills for the Gemini CLI extension
+scripts/generate.mjs              Writes plugins/ from src/
+scripts/build-openai-zip.sh       Zips plugins/codex/ for the OpenAI portal
+scripts/validate-template.mjs     Manifest and repository validator
+scripts/validate-template.test.mjs Validation regression tests
+scripts/schemas/                  Pinned official Cursor JSON schemas
 ```
 
-Each plugin folder stands on its own, because clients install only that folder.
+### Why does each client get its own plugin folder?
 
-### How do I validate the Cursor publishing files?
+Each folder under `plugins/<store>/` holds only one client's manifest, MCP config, skills and
+images, so it passes that client's plugin directory review as it is. Clients install only the
+plugin folder, and each review reads every file in it.
+
+`scripts/generate.mjs` writes `plugins/claude`, `plugins/codex`, `plugins/cursor`,
+`plugins/grok`, `plugins/antigravity` and `plugins/agent-plugins` from `src/`. Edit `src/`,
+then run `node scripts/generate.mjs`; the validator fails when `plugins/` is out of date.
+
+### How do I validate the plugin folders?
 
 From the repository root, install the validation dependencies and run both checks:
 
@@ -240,8 +253,10 @@ npm run validate
 npm test
 ```
 
-The validator uses pinned copies of the [official Cursor JSON schemas](https://github.com/cursor/plugins/tree/main/schemas)
-in `scripts/schemas/` and checks the plugin paths and bundled files. Validation runs
+`npm run validate` first checks that `plugins/` matches `src/`. It then checks the Cursor
+manifests against pinned copies of the [official Cursor JSON schemas](https://github.com/cursor/plugins/tree/main/schemas)
+in `scripts/schemas/`, the marketplace paths, and the Claude folders against the directory
+review's image and setup-text rules. Validation runs
 offline after dependencies are installed. You can also invoke it directly with
 `node scripts/validate-template.mjs`.
 

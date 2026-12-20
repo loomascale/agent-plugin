@@ -1,0 +1,25 @@
+{
+  "name": "loomascale-adlibrary",
+  "displayName": "Google, Meta and TikTok Ad Library MCP by LoomaScale",
+  "version": "1.0.26",
+  "description": "Ad Library MCP for Cursor: research competitors' public Google, Facebook, Instagram and TikTok ads. No ad account needed. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads account tools once you connect an account.",
+  "author": {
+    "name": "LoomaScale"
+  },
+  "homepage": "https://loomascale.com",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "meta ad library",
+    "google ads transparency center",
+    "ad library mcp",
+    "cursor",
+    "mcp",
+    "competitor ads",
+    "competitor ad research",
+    "facebook ad library",
+    "tiktok ad library",
+    "tiktok ads"
+  ],
+  "logo": "./assets/icon.png"
+}

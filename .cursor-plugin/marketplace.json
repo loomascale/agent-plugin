@@ -10,87 +10,87 @@
   "plugins": [
     {
       "name": "loomascale",
-      "source": "./plugins/loomascale",
+      "source": "./plugins/cursor/loomascale",
       "description": "Google Ads, Meta Ads and TikTok Ads MCP for Cursor. Audit spend, compare video ads, approve campaign changes and research competitors' Google, Meta and TikTok ads."
     },
     {
       "name": "loomascale-meta",
-      "source": "./plugins/loomascale-meta",
+      "source": "./plugins/cursor/loomascale-meta",
       "description": "Meta Ads MCP for Cursor: audit Facebook and Instagram ad spend, delivery and creatives, research the Ad Library and change campaigns on request."
     },
     {
       "name": "loomascale-metapixel",
-      "source": "./plugins/loomascale-metapixel",
+      "source": "./plugins/cursor/loomascale-metapixel",
       "description": "Meta Pixel MCP for Cursor: pixel and Conversions API event counts, Event Match Quality, CAPI coverage and Meta's suggested fixes. Read-only."
     },
     {
       "name": "loomascale-tiktok",
-      "source": "./plugins/loomascale-tiktok",
+      "source": "./plugins/cursor/loomascale-tiktok",
       "description": "TikTok Ads MCP for Cursor: audit spend, video creatives and audiences, diagnose delivery and ad review, and preview budget or bid changes. Includes Google Ads, Meta, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-tiktokpixel",
-      "source": "./plugins/loomascale-tiktokpixel",
+      "source": "./plugins/cursor/loomascale-tiktokpixel",
       "description": "TikTok Pixel MCP for Cursor: pixel and Events API event counts, attributed events, pixel-to-ad-group mapping and TikTok's tracking diagnostics. Includes TikTok Ads campaign tools and Google Ads, Meta, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-reddit",
-      "source": "./plugins/loomascale-reddit",
+      "source": "./plugins/cursor/loomascale-reddit",
       "description": "Reddit Ads MCP for Cursor: spend and conversions by campaign, subreddit and keyword, ad copy and rejections, and Reddit Pixel checks. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools."
     },
     {
       "name": "loomascale-msads",
-      "source": "./plugins/loomascale-msads",
+      "source": "./plugins/cursor/loomascale-msads",
       "description": "Microsoft Ads (Bing Ads) MCP for Cursor: campaign and keyword reports, search terms, placements, UET checks and keyword research. Read-only, early access."
     },
     {
       "name": "loomascale-linkedin",
-      "source": "./plugins/loomascale-linkedin",
+      "source": "./plugins/cursor/loomascale-linkedin",
       "description": "LinkedIn Ads MCP for Cursor: campaign reports, leads by job title and seniority, wasted spend, and previewed budget or bid changes."
     },
     {
       "name": "loomascale-keywords",
-      "source": "./plugins/loomascale-keywords",
+      "source": "./plugins/cursor/loomascale-keywords",
       "description": "Google Ads Keyword Planner MCP for Cursor: keyword ideas, search volume, bid ranges, campaign forecasts and ad group fit. Includes the full Google Ads toolset and Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-adlibrary",
-      "source": "./plugins/loomascale-adlibrary",
+      "source": "./plugins/cursor/loomascale-adlibrary",
       "description": "Ad Library MCP for Cursor: research competitors' public Google, Facebook, Instagram and TikTok ads. No ad account needed. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads account tools once you connect an account."
     },
     {
       "name": "loomascale-youtube",
-      "source": "./plugins/loomascale-youtube",
+      "source": "./plugins/cursor/loomascale-youtube",
       "description": "YouTube Ads MCP for Cursor: report views, view rate and conversions by surface, launch paused Demand Gen campaigns and apply approved changes. Includes the full Google Ads toolset and Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-ga4",
-      "source": "./plugins/loomascale-ga4",
+      "source": "./plugins/cursor/loomascale-ga4",
       "description": "Google Analytics 4 MCP for Cursor: analyze traffic, conversions, revenue and funnels. Change key events and stream settings after a dry run and approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-gtm",
-      "source": "./plugins/loomascale-gtm",
+      "source": "./plugins/cursor/loomascale-gtm",
       "description": "Google Tag Manager (GTM) MCP for Cursor: audit conversion tracking, draft workspace fixes and publish only the container version you confirm. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-gsc",
-      "source": "./plugins/loomascale-gsc",
+      "source": "./plugins/cursor/loomascale-gsc",
       "description": "Google Search Console MCP for Cursor: analyze SEO traffic, keywords and CTR, inspect URL indexing and submit sitemaps on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-seo",
-      "source": "./plugins/loomascale-seo",
+      "source": "./plugins/cursor/loomascale-seo",
       "description": "SEO MCP for Cursor: Search Console keyword and page opportunities, indexing and sitemaps, plus GA4 organic landing-page and conversion reports."
     },
     {
       "name": "loomascale-gmc",
-      "source": "./plugins/loomascale-gmc",
+      "source": "./plugins/cursor/loomascale-gmc",
       "description": "Google Merchant Center MCP for Cursor: diagnose disapprovals and feed errors, review Shopping performance and update eligible product data on request. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools."
     },
     {
       "name": "loomascale-gbp",
-      "source": "./plugins/loomascale-gbp",
+      "source": "./plugins/cursor/loomascale-gbp",
       "description": "Google Business Profile MCP for Cursor: analyze local SEO performance, reply to Google reviews and update business listings on approval. Includes Google Ads, Meta, TikTok, LinkedIn and Reddit Ads tools."
     }
   ]

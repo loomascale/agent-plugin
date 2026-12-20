@@ -2,7 +2,8 @@
   "name": "loomascale-agent-plugin-validation",
   "private": true,
   "scripts": {
-    "validate": "node scripts/validate-template.mjs",
+    "generate": "node scripts/generate.mjs",
+    "validate": "node scripts/generate.mjs --check && node scripts/validate-template.mjs",
     "test": "node --test scripts/validate-template.test.mjs",
     "zip:openai": "bash scripts/build-openai-zip.sh",
     "version:patch": "node scripts/bump-patch.mjs"

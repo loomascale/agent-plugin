@@ -1,0 +1,30 @@
+{
+  "name": "loomascale-reddit",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "1.0.25",
+  "description": "Review Reddit Ads spend and conversions by campaign, ad group, ad, subreddit and keyword, and check that your Reddit Pixel receives events. Includes Google Ads, Meta, TikTok and LinkedIn Ads tools. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "privacyPolicyUrl": "https://loomascale.com/privacy",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "reddit ads",
+    "reddit ads mcp",
+    "reddit ads audit",
+    "reddit ads reporting",
+    "subreddit targeting",
+    "keyword targeting",
+    "reddit pixel",
+    "conversions api",
+    "cost per conversion",
+    "ad rejections",
+    "google ads",
+    "meta ads",
+    "tiktok ads",
+    "linkedin ads"
+  ]
+}

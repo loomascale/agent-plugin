@@ -1,0 +1,59 @@
+{
+  "author": {
+    "name": "LoomaScale"
+  },
+  "description": "Research Google Ads keywords in ChatGPT with Keyword Planner data: ideas, search volume, bid ranges, forecasts and ad group fit. Also includes the full Google Ads toolset and Meta, TikTok, LinkedIn and Reddit Ads tools.",
+  "keywords": [
+    "google keyword planner",
+    "google ads keyword planner",
+    "keyword planner mcp",
+    "google ads keyword research",
+    "keyword ideas",
+    "search volume",
+    "keyword forecast",
+    "cpc estimates",
+    "ad group themes",
+    "ppc keyword research",
+    "google ads mcp",
+    "google ads",
+    "meta ads",
+    "tiktok ads",
+    "linkedin ads",
+    "reddit ads",
+    "google analytics 4"
+  ],
+  "interface": {
+    "displayName": "Google Keyword Planner | Looma",
+    "shortDescription": "Google Ads keyword research",
+    "developerName": "LoomaScale",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "brandColor": "#155DFC",
+    "capabilities": [
+      "Keyword ideas from seed keywords, a landing page or site, with monthly searches, competition and top-of-page bid ranges",
+      "Search volume, monthly trend, competition and bid ranges for your own keyword list, up to 10,000 keywords per call",
+      "Forecast cost, clicks, conversions and average CPC or CPA for a proposed Search campaign before you create it",
+      "See which of your existing ad groups each keyword belongs in, with the match type to use",
+      "Narrow results by location, language and search network",
+      "Keyword research is read-only; adding keywords or building campaigns needs your approval",
+      "Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads audits, with campaign changes only on your approval",
+      "Competitor ad research in Google Ads Transparency Center, Meta Ad Library and TikTok ad library",
+      "GA4, Google Tag Manager, Search Console, Merchant Center and Business Profile tools in the same plugin"
+    ],
+    "category": "Business & Operations",
+    "defaultPrompt": [
+      "Help me get started with LoomaScale: check my connected accounts, show my last 30 days and suggest what to look into next.",
+      "Find keyword ideas for \"emergency plumber\" in the United States with monthly search volume and bid ranges.",
+      "Forecast cost and clicks next month for my keyword list with a $20 daily budget."
+    ],
+    "longDescription": "Research Google Ads keywords in ChatGPT with LoomaScale, using Google Keyword Planner data from your own Google Ads account. Built for advertisers, small businesses and agencies planning Search campaigns.\n\nWhich keywords should I target?\nFind new keyword ideas from seed keywords, a landing page or a whole website, each with average monthly searches, competition and low and high top-of-page bid estimates. Narrow ideas by location, language and search network.\n\nHow much search volume does my list get?\nCheck average monthly searches, searches per month for up to about four years, competition and bid ranges for up to 10,000 keywords you already have.\n\nWhat would a campaign cost?\nForecast cost, clicks and average CPC, or conversions and average CPA, for a proposed Search campaign with your keywords, locations, languages, bidding strategy and budget, before you create anything. A forecast is an estimate, not a guarantee.\n\nWhere do new keywords fit?\nSee which of your existing ad groups each keyword belongs in, with the match type to use.\n\nCan it change my account?\nKeyword research is read-only: it creates no keyword plans and changes nothing. Adding keywords, building campaigns and other Google Ads changes are previewed first and applied only after your approval; new campaigns start paused.\n\nWhat else does this plugin include?\nLoomaScale's ad platform and Google data tools, with Google Ads first in setup. Audit Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads and Reddit Ads for wasted spend and tracking gaps; campaign changes are previewed and applied only after your approval, and new campaigns start paused. Research competitors' public ads in Google Ads Transparency Center, Meta Ad Library and TikTok's ad library. Work with Google Analytics 4, Google Tag Manager, Google Search Console, Google Merchant Center and Google Business Profile from the same chat. Each source is connected separately in LoomaScale.\n\nHow do I connect Google Ads?\nSign in to LoomaScale and connect your Google Ads account through Google, then ask your question in ChatGPT. Helper tools check your usage allowance, list the data sources you can connect, or send a feature request when you ask.\n\nLoomaScale is an independent product and is not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit.",
+    "privacyPolicyURL": "https://loomascale.com/privacy",
+    "supportURL": "https://loomascale.com/contact",
+    "termsOfServiceURL": "https://loomascale.com/terms",
+    "websiteURL": "https://loomascale.com/"
+  },
+  "mcpServers": "./mcp.json",
+  "name": "loomascale-keywords",
+  "skills": "./skills/",
+  "version": "1.0.26"
+}
