@@ -1,0 +1,25 @@
+{
+  "name": "loomascale-tiktok-ads",
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "TikTok Ads | LoomaScale",
+  "version": "1.0.0",
+  "description": "Audit and manage TikTok Ads in Claude with LoomaScale: spend and cost per conversion, video hook and hold rates, audience breakdowns and delivery diagnostics, with budget, bid and status changes previewed for approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "privacyPolicyUrl": "https://loomascale.com/privacy",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "tiktok ads",
+    "tiktok ads manager",
+    "tiktok ads mcp",
+    "tiktok ads audit",
+    "tiktok advertising",
+    "tiktok creative analytics",
+    "smart+",
+    "tiktok pixel"
+  ]
+}

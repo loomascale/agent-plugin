@@ -1,0 +1,24 @@
+{
+  "name": "loomascale-instagram-ads",
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "Instagram Ads | LoomaScale",
+  "version": "1.0.0",
+  "description": "Audit and manage Instagram Ads in Claude with LoomaScale: spend, results and CPA by placement, including Feed, Stories and Reels, creative fatigue and delivery issues, with campaign changes applied after your approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "privacyPolicyUrl": "https://loomascale.com/privacy",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "instagram ads",
+    "instagram advertising",
+    "instagram ads manager",
+    "meta ads",
+    "instagram reels ads",
+    "instagram stories ads",
+    "creative fatigue"
+  ]
+}

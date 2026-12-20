@@ -1,0 +1,24 @@
+{
+  "name": "loomascale-google-tag-manager",
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "Google Tag Manager | LoomaScale",
+  "version": "1.0.0",
+  "description": "Audit and edit Google Tag Manager (GTM) in Claude with LoomaScale: paused tags, missing triggers, duplicate Google tags and consent settings, with GA4 and Google Ads tags edited in a workspace and published only after you confirm. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "privacyPolicyUrl": "https://loomascale.com/privacy",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "google tag manager",
+    "gtm",
+    "tag manager",
+    "conversion tracking",
+    "ga4 tags",
+    "google ads conversion tag",
+    "tracking audit"
+  ]
+}

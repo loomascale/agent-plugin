@@ -1,0 +1,24 @@
+{
+  "name": "loomascale-meta-pixel",
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "Meta Pixel | LoomaScale",
+  "version": "1.0.0",
+  "description": "Check your Meta Pixel (Facebook Pixel) and Conversions API in Claude with LoomaScale: browser and server event counts, Event Match Quality, deduplication and Meta's dataset diagnostics with suggested fixes. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "privacyPolicyUrl": "https://loomascale.com/privacy",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "meta pixel",
+    "facebook pixel",
+    "conversions api",
+    "capi",
+    "event match quality",
+    "pixel tracking",
+    "meta ads tracking"
+  ]
+}

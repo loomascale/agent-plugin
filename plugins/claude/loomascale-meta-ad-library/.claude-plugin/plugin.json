@@ -1,0 +1,25 @@
+{
+  "name": "loomascale-meta-ad-library",
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "Meta Ad Library | LoomaScale",
+  "version": "1.0.0",
+  "description": "Research competitors' Facebook and Instagram ads from the Meta Ad Library in Claude with LoomaScale, plus their Google and TikTok ads. Public ad records are sourced from SearchApi; no Meta, Google or TikTok account is needed for them. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "privacyPolicyUrl": "https://loomascale.com/privacy",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "meta ad library",
+    "meta ads library",
+    "facebook ad library",
+    "ad library",
+    "competitor ads",
+    "competitor ad research",
+    "google ads transparency center",
+    "tiktok ad library"
+  ]
+}

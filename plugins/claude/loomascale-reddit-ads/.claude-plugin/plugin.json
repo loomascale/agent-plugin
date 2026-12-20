@@ -1,0 +1,24 @@
+{
+  "name": "loomascale-reddit-ads",
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "Reddit Ads | LoomaScale",
+  "version": "1.0.0",
+  "description": "Audit Reddit Ads in Claude with LoomaScale: spend, conversions and ROAS by campaign, subreddit and keyword, ad rejections and Reddit Pixel events, with budget, bid and targeting edits applied after your approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "privacyPolicyUrl": "https://loomascale.com/privacy",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "reddit ads",
+    "reddit advertising",
+    "reddit ads mcp",
+    "reddit ads manager",
+    "subreddit targeting",
+    "reddit pixel",
+    "reddit ads audit"
+  ]
+}

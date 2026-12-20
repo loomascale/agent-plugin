@@ -1,0 +1,27 @@
+{
+  "name": "loomascale-google-ads",
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "Google Ads | LoomaScale",
+  "version": "1.0.0",
+  "description": "Audit and manage Google Ads in Claude with LoomaScale: wasted spend, search terms and negative keywords, conversion tracking, impression share, Keyword Planner research, and paused Search, Performance Max, Shopping and Demand Gen launches. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "privacyPolicyUrl": "https://loomascale.com/privacy",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "google ads",
+    "google ads mcp",
+    "google ads audit",
+    "google adwords",
+    "adwords",
+    "ppc",
+    "paid search",
+    "negative keywords",
+    "performance max",
+    "google ads manager"
+  ]
+}

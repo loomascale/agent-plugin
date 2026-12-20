@@ -1,0 +1,25 @@
+{
+  "name": "loomascale-google-search-console",
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "Google Search Console | LoomaScale",
+  "version": "1.0.0",
+  "description": "Analyze Google Search Console in Claude with LoomaScale: clicks, impressions, CTR and positions by query and page, keyword opportunities, URL indexing inspection and sitemap status, with sitemap changes on request. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "privacyPolicyUrl": "https://loomascale.com/privacy",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "google search console",
+    "search console",
+    "gsc",
+    "seo",
+    "google webmaster tools",
+    "url inspection",
+    "sitemap",
+    "organic traffic"
+  ]
+}

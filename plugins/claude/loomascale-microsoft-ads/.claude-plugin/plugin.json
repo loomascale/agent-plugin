@@ -1,0 +1,25 @@
+{
+  "name": "loomascale-microsoft-ads",
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "Microsoft Ads | LoomaScale",
+  "version": "1.0.0",
+  "description": "Analyze Microsoft Ads (Bing Ads) in Claude with LoomaScale, in early access: spend, conversions, CPA and ROAS, search terms and negative keywords, UET tag and conversion goal checks, and Microsoft keyword research. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "privacyPolicyUrl": "https://loomascale.com/privacy",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "microsoft ads",
+    "microsoft advertising",
+    "bing ads",
+    "bing ads mcp",
+    "search terms",
+    "negative keywords",
+    "uet tag",
+    "ppc"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "loomascale-google-business-profile",
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "Google Business Profile | LoomaScale",
+  "version": "1.0.0",
+  "description": "Manage Google Business Profile (formerly Google My Business) in Claude with LoomaScale: local SEO performance on Search and Maps, Google reviews with replies you approve, listing audits and profile updates. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "author": {
+    "name": "LoomaScale",
+    "url": "https://loomascale.com"
+  },
+  "homepage": "https://loomascale.com",
+  "privacyPolicyUrl": "https://loomascale.com/privacy",
+  "repository": "https://github.com/loomascale/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "google business profile",
+    "google my business",
+    "gmb",
+    "google business",
+    "local seo",
+    "google reviews",
+    "review management",
+    "google maps"
+  ]
+}

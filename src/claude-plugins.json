@@ -1,0 +1,660 @@
+{
+  "server": {
+    "name": "loomascale",
+    "url": "https://api.loomascale.com/mcp"
+  },
+  "disclosure": "After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+  "toolset": "The full LoomaScale toolset on the same connection: Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, Google Analytics 4, Search Console, Tag Manager, Merchant Center and Business Profile, with changes applied only after your approval",
+  "plugins": [
+    {
+      "id": "loomascale-google-ads",
+      "integration": "Google Ads",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Google Ads connected. No API key or Google Ads developer token is needed.",
+      "description": "Audit and manage Google Ads in Claude with LoomaScale: wasted spend, search terms and negative keywords, conversion tracking, impression share, Keyword Planner research, and paused Search, Performance Max, Shopping and Demand Gen launches.",
+      "keywords": [
+        "google ads",
+        "google ads mcp",
+        "google ads audit",
+        "google adwords",
+        "adwords",
+        "ppc",
+        "paid search",
+        "negative keywords",
+        "performance max",
+        "google ads manager"
+      ],
+      "intro": "Audit and manage Google Ads from Claude: find wasted spend in search terms, check conversion tracking, research keywords and launch campaigns that stay paused until you activate them.",
+      "bullets": [
+        "Wasted spend: campaigns, ad groups, ads, keywords and search terms ranked by spend without conversions",
+        "Search terms: the queries that triggered your ads, the keyword each matched and whether it is already excluded; negative keywords and brand exclusions added on approval",
+        "Performance: impressions, clicks, cost, CTR, average CPC, conversions and conversion value by account, campaign, ad group, ad or keyword, split by device, day, hour or network, with search impression share lost to budget or rank",
+        "Conversion tracking: every conversion action with its counting, attribution and primary status, and the conversions each recorded",
+        "Keyword research: Google Keyword Planner ideas, search volume, competition, bid ranges, forecasts and ad group themes",
+        "Launches: Search, Performance Max, Shopping and Demand Gen campaigns, created paused until you activate them",
+        "Approved changes: status, budgets, bidding, targeting, responsive search ads, keywords, sitelinks, callouts, conversion goals, offline conversions and Customer Match lists",
+        "Read-only Google Ads Query Language (GAQL) queries, and comparisons across accounts under a manager (MCC) account",
+        "Daily budgets above your spend cap are refused"
+      ],
+      "prompts": [
+        "Which Google Ads search terms wasted money in the last 30 days, and which negative keywords should I add?",
+        "Is my Google Ads conversion tracking set up right? Check for duplicate, idle or misconfigured conversion actions.",
+        "Which of my Google Ads campaigns are losing search impression share to budget or rank?"
+      ],
+      "related": [
+        "loomascale-google-keyword-planner",
+        "loomascale-youtube-ads"
+      ]
+    },
+    {
+      "id": "loomascale-google-business-profile",
+      "integration": "Google Business Profile",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Google Business Profile connected. No API key is needed.",
+      "description": "Manage Google Business Profile (formerly Google My Business) in Claude with LoomaScale: local SEO performance on Search and Maps, Google reviews with replies you approve, listing audits and profile updates.",
+      "keywords": [
+        "google business profile",
+        "google my business",
+        "gmb",
+        "google business",
+        "local seo",
+        "google reviews",
+        "review management",
+        "google maps"
+      ],
+      "intro": "Track and improve your Google Business Profile (formerly Google My Business) from Claude: local search performance, Google reviews and replies, and profile details.",
+      "bullets": [
+        "Google Business Profile (GBP, formerly Google My Business or GMB): accounts, locations and full profile details",
+        "Local SEO performance: Google Search and Maps impressions, calls, direction requests and website clicks by day",
+        "Google Maps SEO reports: compare two periods of visibility and customer actions across up to 20 locations",
+        "Local search keywords: the monthly search terms that showed your profile, with Google's privacy thresholds",
+        "Google reviews: ratings, comments and owner replies across locations, with average rating and review count",
+        "Review management: draft a personal reply to each review and publish it only after you approve the exact text",
+        "Business listing audit: missing description, hours, categories, attributes, phone or website link",
+        "Update description, website, phones, hours, categories and attributes after a dry run and your approval"
+      ],
+      "prompts": [
+        "Analyze my Google Business Profile and show my biggest opportunities to improve local visibility.",
+        "Show my recent Google reviews that have no owner reply and draft a reply to each. Don't publish anything until I approve.",
+        "Compare my Google Business Profile impressions, calls and direction requests for the last 30 days with the 30 days before."
+      ]
+    },
+    {
+      "id": "loomascale-google-analytics",
+      "integration": "Google Analytics",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Google Analytics connected. No API key is needed.",
+      "description": "Analyze Google Analytics 4 (GA4) in Claude with LoomaScale: traffic, conversions, revenue and funnels, with key event, custom dimension, audience and Google Ads link changes applied after a dry run and your approval.",
+      "keywords": [
+        "google analytics",
+        "google analytics 4",
+        "ga4",
+        "ga4 mcp",
+        "website analytics",
+        "funnel analysis",
+        "key events",
+        "marketing analytics"
+      ],
+      "intro": "Analyze Google Analytics 4 (GA4) from Claude: traffic, conversions, revenue and funnels. Requested setting changes run only after a dry run and your approval.",
+      "bullets": [
+        "Google Analytics 4 account and property discovery",
+        "Website traffic, source/medium, channels, users, sessions and engagement reports",
+        "Landing page, event, key event and ecommerce revenue analysis",
+        "Period comparisons to investigate traffic and conversion changes",
+        "Ordered event funnels, completion rates and drop-offs by device",
+        "Realtime activity and event reports for the last 30 minutes",
+        "Key event, custom dimension, custom metric, audience, Google Ads link and attribution changes, each approved after a dry run"
+      ],
+      "prompts": [
+        "Show my Google Analytics website traffic and most popular pages for the last seven complete days.",
+        "Compare my GA4 traffic sources, key events and revenue for the last 30 complete days with the previous 30.",
+        "Preview marking generate_lead as a GA4 key event counted once per session. Show a dry run for approval; do not apply it."
+      ],
+      "related": [
+        "loomascale-google-tag-manager"
+      ]
+    },
+    {
+      "id": "loomascale-google-search-console",
+      "integration": "Google Search Console",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Google Search Console connected. No API key, service account or Google Cloud project is needed.",
+      "description": "Analyze Google Search Console in Claude with LoomaScale: clicks, impressions, CTR and positions by query and page, keyword opportunities, URL indexing inspection and sitemap status, with sitemap changes on request.",
+      "keywords": [
+        "google search console",
+        "search console",
+        "gsc",
+        "seo",
+        "google webmaster tools",
+        "url inspection",
+        "sitemap",
+        "organic traffic"
+      ],
+      "intro": "Analyze your Google Search Console data from Claude: which queries and pages earn clicks, where rankings slipped, and whether your pages are indexed.",
+      "bullets": [
+        "Google Search Console property discovery with access and verification status",
+        "SEO reports: clicks, impressions, CTR and average keyword position by query, page, country, device and date",
+        "Organic traffic comparisons to identify pages and queries gaining or losing clicks",
+        "Keyword opportunities near top search positions, with brand terms excluded",
+        "Low-CTR pages with high impressions and estimated click potential",
+        "URL Inspection: stored indexing status, Google-selected canonical and last crawl",
+        "Sitemap status, plus sitemap submission, resubmission and removal on request",
+        "No indexing requests: Google offers no public API for them on normal pages"
+      ],
+      "prompts": [
+        "Compare my Google Search Console traffic over the last 28 days with the previous 28. Which pages lost clicks?",
+        "Find non-brand keywords with high impressions and low CTR in my Search Console data.",
+        "Is my homepage indexed in Google? Check its canonical URL and my sitemap errors in Search Console."
+      ],
+      "related": [
+        "loomascale-seo"
+      ]
+    },
+    {
+      "id": "loomascale-google-tag-manager",
+      "integration": "Google Tag Manager",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Google Tag Manager connected. No API key is needed.",
+      "description": "Audit and edit Google Tag Manager (GTM) in Claude with LoomaScale: paused tags, missing triggers, duplicate Google tags and consent settings, with GA4 and Google Ads tags edited in a workspace and published only after you confirm.",
+      "keywords": [
+        "google tag manager",
+        "gtm",
+        "tag manager",
+        "conversion tracking",
+        "ga4 tags",
+        "google ads conversion tag",
+        "tracking audit"
+      ],
+      "intro": "Audit and edit Google Tag Manager (GTM) from Claude: find tracking gaps in your container, edit tags in a workspace, and publish only the exact version you confirm.",
+      "bullets": [
+        "Audit Google Tag Manager conversion tracking in the published container or a named draft workspace",
+        "Find paused tags, missing firing triggers and possible duplicate GA4 configuration or Google tags",
+        "Review marketing-tag consent settings, legacy Universal Analytics tags and unused triggers or variables",
+        "Cross-check website conversion tags against Google Ads conversion actions when that account is connected",
+        "Create and edit GA4 event, Google tag and Google Ads conversion tags in a workspace you choose",
+        "Preview the difference from the live version, then publish only the exact version you confirm"
+      ],
+      "prompts": [
+        "Audit my Google Tag Manager conversion tracking for paused tags, missing triggers and possible duplicate Google tags.",
+        "Create a GA4 generate_lead event tag in my GTM Default Workspace. Ask me which trigger to use. Do not publish.",
+        "Show unpublished changes in my GTM workspace and compare a saved version with the live container. Do not publish."
+      ],
+      "related": [
+        "loomascale-google-analytics"
+      ]
+    },
+    {
+      "id": "loomascale-meta-ad-library",
+      "integration": "Meta Ad Library",
+      "version": "1.0.0",
+      "adLibrary": true,
+      "need": "You need a [LoomaScale](https://loomascale.com) account on a trial or a paid plan; the Free plan does not include competitor ad research ([plans](https://loomascale.com/pricing)). No ad account needs to be connected.",
+      "description": "Research competitors' Facebook and Instagram ads from the Meta Ad Library in Claude with LoomaScale, plus their Google and TikTok ads. Public ad records are sourced from SearchApi; no Meta, Google or TikTok account is needed for them.",
+      "keywords": [
+        "meta ad library",
+        "meta ads library",
+        "facebook ad library",
+        "ad library",
+        "competitor ads",
+        "competitor ad research",
+        "google ads transparency center",
+        "tiktok ad library"
+      ],
+      "intro": "Research competitors' public Facebook and Instagram ads from the Meta Ad Library in Claude, and compare them with their Google and TikTok ads.",
+      "bullets": [
+        "Finds a competitor's Facebook Page by brand, company or Page name",
+        "Lists a competitor's Facebook and Instagram ads in one country, with text, headline, call to action, links, carousel cards, images and videos",
+        "Reads the payer, selected audience and accounts reached that Meta publishes for ads delivered in the EU and UK",
+        "Lists the Google ads associated with a competitor website or advertiser for a country and date range",
+        "Lists a competitor's TikTok ads in a European country with video, text, dates and TikTok's audience estimate",
+        "Public ad records come from SearchApi (searchapi.io) under LoomaScale's key; you connect no Meta, Google or TikTok account for them",
+        "Public library data has no budgets, spend, bids, targeting interests or conversions"
+      ],
+      "prompts": [
+        "Show my competitor's active Facebook and Instagram ads from the Meta Ad Library.",
+        "Compare the offers and calls to action in the Meta ads of my two main competitors in Germany.",
+        "What ads is Gymshark running on Facebook, Instagram and TikTok in the UK right now?"
+      ],
+      "related": [
+        "loomascale-facebook-ad-library"
+      ]
+    },
+    {
+      "id": "loomascale-facebook-ad-library",
+      "integration": "Facebook Ad Library",
+      "version": "1.0.0",
+      "adLibrary": true,
+      "need": "You need a [LoomaScale](https://loomascale.com) account on a trial or a paid plan; the Free plan does not include competitor ad research ([plans](https://loomascale.com/pricing)). No ad account needs to be connected.",
+      "description": "Search the Facebook Ad Library in Claude with LoomaScale: competitors' Facebook and Instagram ads with copy, creatives and calls to action, plus their Google and TikTok ads. Public ad records are sourced from SearchApi; no Facebook account is needed.",
+      "keywords": [
+        "facebook ad library",
+        "facebook ads library",
+        "meta ad library",
+        "facebook ads",
+        "competitor ads",
+        "competitor ad research",
+        "instagram ads"
+      ],
+      "intro": "Search the Facebook Ad Library from Claude: see which Facebook and Instagram ads your competitors run, and what copy, creatives and offers they use.",
+      "bullets": [
+        "Finds a competitor's Facebook Page by brand, company or Page name",
+        "Lists a competitor's Facebook and Instagram ads in one country, with text, headline, call to action, links, carousel cards, images and videos",
+        "Reads the payer, selected audience and accounts reached that Meta publishes for ads delivered in the EU and UK",
+        "Compares the same competitor's Google ads and TikTok ads (TikTok's library covers Europe only)",
+        "Public ad records come from SearchApi (searchapi.io) under LoomaScale's key; you connect no Facebook, Google or TikTok account for them",
+        "Public library data has no budgets, spend, bids, targeting interests or conversions"
+      ],
+      "prompts": [
+        "What ads is my competitor running on Facebook and Instagram in the United States right now?",
+        "Compare the headlines and calls to action in my two main competitors' Facebook ads.",
+        "What ads is Gymshark running on Facebook, Instagram and TikTok in the UK right now?"
+      ],
+      "related": [
+        "loomascale-meta-ad-library"
+      ]
+    },
+    {
+      "id": "loomascale-seo",
+      "integration": "SEO",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Google Search Console connected. Connect Google Analytics 4 as well for the conversion questions. No API key is needed.",
+      "description": "Improve SEO in Claude with LoomaScale, from your own Google Search Console and GA4 data: queries closest to page one, low-CTR titles, lost clicks, indexing and sitemaps, and which organic pages convert.",
+      "keywords": [
+        "seo",
+        "seo tools",
+        "seo audit",
+        "google search console",
+        "keyword rankings",
+        "organic traffic",
+        "technical seo",
+        "ga4"
+      ],
+      "intro": "Improve your SEO from Claude with your own Google Search Console and GA4 data: which queries are closest to the top, which pages lost clicks, and which organic traffic converts.",
+      "bullets": [
+        "Ranks queries in positions 4 to 20 by the clicks a top-3 position would add, with brand terms excluded",
+        "Finds page-one queries and pages whose titles earn fewer clicks than their position should",
+        "Compares organic clicks, impressions, CTR and position between two periods by query, page, country and device",
+        "Inspects a URL's stored index status, the canonical Google chose and its last crawl",
+        "Reports sitemap processing and errors, and submits or removes a sitemap when you ask",
+        "With GA4 connected: organic sessions, engagement and key events by landing page",
+        "Cannot request indexing (Google has no API for it) and never edits your website"
+      ],
+      "prompts": [
+        "Which of my Google queries are closest to the top 3, and which pages should I improve first?",
+        "Which of my pages lost the most Google clicks this month, and why?",
+        "Which pages get organic traffic from Google but no conversions in GA4?"
+      ],
+      "related": [
+        "loomascale-google-search-console"
+      ]
+    },
+    {
+      "id": "loomascale-meta-ads",
+      "integration": "Meta Ads",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Meta Ads connected. No API key or Meta app is needed.",
+      "description": "Audit and manage Meta Ads (Facebook and Instagram) in Claude with LoomaScale: spend, results, CPA and ROAS, wasted ad sets, delivery issues, creative fatigue and Meta Pixel health, with campaign changes applied after your approval.",
+      "keywords": [
+        "meta ads",
+        "meta ads manager",
+        "facebook ads",
+        "instagram ads",
+        "meta ads mcp",
+        "meta pixel",
+        "creative fatigue",
+        "meta ads audit"
+      ],
+      "intro": "Audit and manage Meta Ads (Facebook and Instagram ads) from Claude: find ad sets that spend without results, diagnose delivery and change campaigns only after you approve.",
+      "bullets": [
+        "Meta Ads performance: spend, results, CPA and ROAS by campaign, ad set, ad, placement, age or gender",
+        "Wasted spend: ad sets and ads spending without results",
+        "Delivery diagnosis: account status, delivery issues, rejected ads and today's pacing",
+        "Creative review: ad copy, previews and signs of fatigue",
+        "Meta Pixel and Conversions API health: received events and Event Match Quality",
+        "Create paused campaigns, ad sets and ads; activate only after you approve the budget",
+        "Change budgets, status, targeting and bidding on request, checked against your daily spend cap",
+        "Manage custom audiences, A/B tests and lift studies; delete paused objects you name"
+      ],
+      "prompts": [
+        "Audit my Meta Ads for the last 30 days: which ad sets and ads spent money without results?",
+        "Why did my Meta Ads CPA go up this week? Compare it with last week by campaign and placement.",
+        "Which of my Meta ads show signs of creative fatigue?"
+      ],
+      "related": [
+        "loomascale-facebook-ads",
+        "loomascale-instagram-ads",
+        "loomascale-meta-pixel"
+      ]
+    },
+    {
+      "id": "loomascale-google-merchant-center",
+      "integration": "Google Merchant Center",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Google Merchant Center connected. No API key is needed.",
+      "description": "Fix Google Merchant Center in Claude with LoomaScale: product disapprovals, account issues, feed processing errors and Google Shopping clicks by product, with product and feed changes made on request.",
+      "keywords": [
+        "google merchant center",
+        "merchant center",
+        "gmc",
+        "google shopping",
+        "product feed",
+        "product disapprovals",
+        "shopping ads",
+        "free listings"
+      ],
+      "intro": "Diagnose and fix Google Merchant Center from Claude: product disapprovals, feed errors and the products that earn Google Shopping clicks.",
+      "bullets": [
+        "Merchant Center diagnostics: account issues and product disapprovals by destination and country",
+        "Disapproved, pending and active products with Google's item issues and help links",
+        "Google Shopping ads and free listings clicks, impressions and CTR by product",
+        "Product feed audits: data sources, fetch schedules, processing status and row errors",
+        "Shipping settings and return policies (read-only)",
+        "Update titles, prices, availability and other product attributes on eligible API sources, on request"
+      ],
+      "prompts": [
+        "Why are my Google Shopping products disapproved? Check my Merchant Center diagnostics and prioritize the issues.",
+        "Audit my Merchant Center product feeds for processing errors and failed fetches. Don't change anything.",
+        "Which products get the most clicks from Google Shopping ads and free listings in my Merchant Center account?"
+      ]
+    },
+    {
+      "id": "loomascale-google-keyword-planner",
+      "integration": "Google Keyword Planner",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Google Ads connected. No API key or developer token is needed.",
+      "description": "Research keywords with Google Keyword Planner in Claude with LoomaScale: keyword ideas from seeds or a website, monthly search volume, competition, bid ranges, campaign forecasts and ad group fit.",
+      "keywords": [
+        "google keyword planner",
+        "keyword planner",
+        "keyword research",
+        "search volume",
+        "keyword ideas",
+        "google ads keyword planner",
+        "keyword forecast",
+        "ppc keywords"
+      ],
+      "intro": "Research keywords with Google Keyword Planner from Claude: ideas, monthly search volume, competition, bid ranges and forecasts, without opening Google Ads.",
+      "bullets": [
+        "Keyword ideas from seed keywords, a landing page or a whole website, with average monthly searches, competition and top-of-page bid ranges",
+        "Search volume, monthly trend, competition and bid ranges for a keyword list you already have, up to 10,000 keywords per call",
+        "Forecast cost, clicks, conversions and average CPC or CPA for a proposed Search campaign before you create it",
+        "Which of your existing ad groups each keyword belongs in, with the match type to use",
+        "Results narrowed by location, language and search network",
+        "Keyword research is read-only: it creates no keyword plans and changes nothing"
+      ],
+      "prompts": [
+        "Find keyword ideas for \"emergency plumber\" in Chicago with monthly search volume and bid ranges.",
+        "How seasonal are these keywords over the last four years: ski rental, snowboard lessons, lift tickets?",
+        "Forecast cost and clicks next month for my keyword list with Maximize Clicks and a $20 daily budget."
+      ],
+      "related": [
+        "loomascale-google-ads",
+        "loomascale-youtube-ads"
+      ]
+    },
+    {
+      "id": "loomascale-facebook-ads",
+      "integration": "Facebook Ads",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Meta Ads connected. No API key or Meta app is needed.",
+      "description": "Audit and manage Facebook Ads in Claude with LoomaScale: spend, results, CPA and ROAS by campaign and placement, wasted ad sets, delivery issues and creative fatigue, with changes applied after your approval.",
+      "keywords": [
+        "facebook ads",
+        "facebook ads manager",
+        "facebook advertising",
+        "meta ads",
+        "facebook ads audit",
+        "facebook pixel",
+        "facebook ad campaigns"
+      ],
+      "intro": "Audit and manage Facebook Ads from Claude: see where spend goes, find ad sets without results, and change campaigns only after you approve.",
+      "bullets": [
+        "Facebook Ads performance: spend, results, CPA and ROAS by campaign, ad set, ad, placement, age or gender",
+        "Wasted spend: ad sets and ads spending without results",
+        "Delivery diagnosis: account status, delivery issues, rejected ads and today's pacing",
+        "Creative review: ad copy, previews and signs of fatigue",
+        "Facebook Pixel (Meta Pixel) and Conversions API health: received events and Event Match Quality",
+        "Create paused campaigns, ad sets and ads; activate only after you approve the budget",
+        "Change budgets, status, targeting and bidding on request, checked against your daily spend cap"
+      ],
+      "prompts": [
+        "Audit my Facebook Ads for the last 30 days: which ad sets and ads spent money without results?",
+        "Why did my Facebook ads CPA go up this week? Compare it with last week by campaign and placement.",
+        "Is my Facebook Pixel receiving Purchase events, and how good is its Event Match Quality?"
+      ],
+      "related": [
+        "loomascale-meta-ads",
+        "loomascale-instagram-ads",
+        "loomascale-meta-pixel"
+      ]
+    },
+    {
+      "id": "loomascale-tiktok-ads",
+      "integration": "TikTok Ads",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with TikTok Ads connected. No API key is needed.",
+      "description": "Audit and manage TikTok Ads in Claude with LoomaScale: spend and cost per conversion, video hook and hold rates, audience breakdowns and delivery diagnostics, with budget, bid and status changes previewed for approval.",
+      "keywords": [
+        "tiktok ads",
+        "tiktok ads manager",
+        "tiktok ads mcp",
+        "tiktok ads audit",
+        "tiktok advertising",
+        "tiktok creative analytics",
+        "smart+",
+        "tiktok pixel"
+      ],
+      "intro": "Audit and manage TikTok Ads from Claude: compare video creatives, find ad groups that spend without conversions, and approve every change before it runs.",
+      "bullets": [
+        "TikTok Ads performance: spend, conversions and cost per conversion by campaign, ad group or ad",
+        "Video creative analysis: hook rate, hold rate and completion rate by ad, video or Smart+ creative",
+        "Audience breakdowns by age, gender, country, placement, platform, language, network or interest",
+        "Delivery diagnosis: TikTok's ad group diagnostics, ad review reasons and creative fatigue (where TikTok enables it)",
+        "TikTok Pixel event counts, browser and server, for up to 30 days",
+        "Preview, then apply, status, budget, bid, targeting, schedule and name changes you approve",
+        "Create paused Upgraded Smart+ website campaigns, ad groups and ads from your creative library",
+        "Daily budgets above your spend cap are refused"
+      ],
+      "prompts": [
+        "Audit my TikTok Ads for the last 30 days: which ad groups and ads spent money without conversions?",
+        "Which of my TikTok videos hook and hold viewers best? Compare view rates and cost per conversion by video.",
+        "Why is my TikTok ad group not delivering? Check TikTok's diagnostics and ad review."
+      ]
+    },
+    {
+      "id": "loomascale-reddit-ads",
+      "integration": "Reddit Ads",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Reddit Ads connected. No API key is needed.",
+      "description": "Audit Reddit Ads in Claude with LoomaScale: spend, conversions and ROAS by campaign, subreddit and keyword, ad rejections and Reddit Pixel events, with budget, bid and targeting edits applied after your approval.",
+      "keywords": [
+        "reddit ads",
+        "reddit advertising",
+        "reddit ads mcp",
+        "reddit ads manager",
+        "subreddit targeting",
+        "reddit pixel",
+        "reddit ads audit"
+      ],
+      "intro": "Audit Reddit Ads from Claude: which subreddits and keywords convert, which ads were rejected, and whether your Reddit Pixel receives events.",
+      "bullets": [
+        "Reddit Ads performance: spend, impressions, clicks, conversions and cost per conversion by campaign, ad group or ad",
+        "Breakdowns by day or hour, subreddit, keyword, interest, country, region, placement, device OS, gender or language",
+        "Click-through and view-through conversions, purchase value and ROAS, counted with your account's attribution windows",
+        "Ad review: headlines, body copy, calls to action, destination URLs and Reddit's rejection reasons",
+        "Reddit Pixel checks: when each standard and custom event last arrived, and the events never received",
+        "Approved Reddit edits: pause, resume, budgets, bids, targeting, schedules and ad landing pages"
+      ],
+      "prompts": [
+        "Audit my Reddit Ads for the last 30 days: which ad groups and ads spent money without conversions?",
+        "Which subreddits and keywords in my Reddit campaigns cost the most per conversion?",
+        "Is my Reddit Pixel receiving Purchase and Lead events?"
+      ]
+    },
+    {
+      "id": "loomascale-microsoft-ads",
+      "integration": "Microsoft Ads",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Microsoft Ads connected. No API key, developer token or Microsoft Entra app is needed.",
+      "description": "Analyze Microsoft Ads (Bing Ads) in Claude with LoomaScale, in early access: spend, conversions, CPA and ROAS, search terms and negative keywords, UET tag and conversion goal checks, and Microsoft keyword research.",
+      "keywords": [
+        "microsoft ads",
+        "microsoft advertising",
+        "bing ads",
+        "bing ads mcp",
+        "search terms",
+        "negative keywords",
+        "uet tag",
+        "ppc"
+      ],
+      "intro": "Analyze Microsoft Ads (Bing Ads) from Claude, in early access: campaign results, search terms that waste spend, and whether your UET tag records conversions.",
+      "bullets": [
+        "Microsoft Ads (Bing Ads) reports: clicks, spend, conversions, CPA and ROAS by campaign, ad group, ad or keyword",
+        "Breakdowns by day, week or month, device, network, match type and position, with impression share and quality score",
+        "Search terms report to find wasted ad spend and negative keywords, plus results by location and publisher website",
+        "Campaign structure: campaigns, ad groups, ads, keywords, negative keywords, targeting and editorial rejections",
+        "Conversion tracking checks: UET tag status, conversion goals and conversions recorded per goal",
+        "Keyword research on the Microsoft search network: keyword ideas, search volume history and click and cost forecasts"
+      ],
+      "prompts": [
+        "Compare my Microsoft Ads campaigns over the last 30 days by spend, conversions, cost per conversion and impression share.",
+        "Which search terms in my Microsoft Ads account spent money without conversions in the last 30 days?",
+        "Are my UET tag and conversion goals in Microsoft Ads recording conversions?"
+      ]
+    },
+    {
+      "id": "loomascale-youtube-ads",
+      "integration": "YouTube Ads",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Google Ads connected. There is no separate YouTube connection. No API key or Google Ads developer token is needed.",
+      "description": "Analyze and manage YouTube Ads in Claude with LoomaScale: views, view rate and cost per view, Demand Gen results by in-stream, in-feed and Shorts, watch-through rates, and paused Demand Gen launches.",
+      "keywords": [
+        "youtube ads",
+        "youtube advertising",
+        "youtube ads mcp",
+        "demand gen",
+        "video ads",
+        "youtube shorts ads",
+        "view rate"
+      ],
+      "intro": "Analyze and manage YouTube ads from Claude: compare in-stream, in-feed and Shorts results, see which videos keep viewers watching, and launch paused Demand Gen campaigns.",
+      "bullets": [
+        "YouTube ad reports: spend, impressions, views, view rate, cost per view, clicks and conversions by account, campaign, ad group or ad",
+        "YouTube surfaces: Demand Gen results split by in-stream, in-feed and Shorts",
+        "Watch-through: the 25%, 50%, 75% and 100% watch rates of each video ad",
+        "Waste and pacing: campaigns, audiences and locations that spend without conversions, and today's spend against daily budgets",
+        "Demand Gen launches: a new video campaign from videos already on YouTube, created paused until you activate it",
+        "Preview, then apply, status, budget, bidding, ad group targeting and YouTube channel changes you approve"
+      ],
+      "prompts": [
+        "How did my YouTube ads do over the last 30 days, split by in-stream, in-feed and Shorts?",
+        "Which of my YouTube video ads keep viewers watching to the end?",
+        "Create a paused Demand Gen campaign for my YouTube video with a $10 daily budget in the United States."
+      ],
+      "related": [
+        "loomascale-google-ads",
+        "loomascale-google-keyword-planner"
+      ]
+    },
+    {
+      "id": "loomascale-linkedin-ads",
+      "integration": "LinkedIn Ads",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with LinkedIn Ads connected. No API key or LinkedIn developer app is needed.",
+      "description": "Analyze LinkedIn Ads in Claude with LoomaScale: leads, conversions and cost per lead, results by job title, seniority and industry, and waste audits, with status, budget and bidding changes previewed for approval.",
+      "keywords": [
+        "linkedin ads",
+        "linkedin advertising",
+        "linkedin ads mcp",
+        "linkedin campaign manager",
+        "b2b ads",
+        "cost per lead",
+        "linkedin lead gen"
+      ],
+      "intro": "Analyze LinkedIn Ads from Claude: which job titles, seniorities and industries your leads come from, and which campaigns spend without leads.",
+      "bullets": [
+        "LinkedIn Ads reports: impressions, clicks, CTR, spend, CPC, leads, conversions and cost per lead by account, campaign group, campaign or creative, compared with the previous period",
+        "Professional demographics: results by job title, seniority, industry, company, job function, company size or country",
+        "Waste audit: campaigns, creatives and audience segments that spent without leads or conversions, ranked by money lost",
+        "Campaign detail: settings, targeting, creatives, review status and approximate audience size",
+        "Preview, then apply, status, budget, bidding, targeting, end date, delivery and name changes you approve",
+        "Daily budgets above your spend cap are refused"
+      ],
+      "prompts": [
+        "How did my LinkedIn campaigns do over the last 30 days compared with the 30 days before?",
+        "Which job titles and seniorities are my LinkedIn leads coming from, and which ones spend without leads?",
+        "Where am I wasting money on LinkedIn Ads?"
+      ]
+    },
+    {
+      "id": "loomascale-instagram-ads",
+      "integration": "Instagram Ads",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Meta Ads connected; Instagram ads run through your Meta ad account. No API key or Meta app is needed.",
+      "description": "Audit and manage Instagram Ads in Claude with LoomaScale: spend, results and CPA by placement, including Feed, Stories and Reels, creative fatigue and delivery issues, with campaign changes applied after your approval.",
+      "keywords": [
+        "instagram ads",
+        "instagram advertising",
+        "instagram ads manager",
+        "meta ads",
+        "instagram reels ads",
+        "instagram stories ads",
+        "creative fatigue"
+      ],
+      "intro": "Audit and manage Instagram ads from Claude: compare placements, spot creative fatigue, and change campaigns only after you approve. Instagram ads run through your Meta ad account.",
+      "bullets": [
+        "Instagram ad performance: spend, results, CPA and ROAS by campaign, ad set, ad, placement, age or gender",
+        "Wasted spend: ad sets and ads spending without results",
+        "Delivery diagnosis: account status, delivery issues, rejected ads and today's pacing",
+        "Creative review: ad copy, previews and signs of fatigue",
+        "Create paused campaigns, ad sets and ads; activate only after you approve the budget",
+        "Change budgets, status, targeting and bidding on request, checked against your daily spend cap"
+      ],
+      "prompts": [
+        "Compare my Instagram Feed, Stories and Reels placements over the last 30 days by spend and CPA.",
+        "Which of my Instagram ads show signs of creative fatigue?",
+        "Audit my Meta Ads for the last 30 days: which Instagram ad sets spent money without results?"
+      ],
+      "related": [
+        "loomascale-meta-ads",
+        "loomascale-facebook-ads",
+        "loomascale-meta-pixel"
+      ]
+    },
+    {
+      "id": "loomascale-meta-pixel",
+      "integration": "Meta Pixel",
+      "version": "1.0.0",
+      "need": "You need a [LoomaScale](https://loomascale.com) account with Meta Ads connected. No API key, access token or Meta app is needed.",
+      "description": "Check your Meta Pixel (Facebook Pixel) and Conversions API in Claude with LoomaScale: browser and server event counts, Event Match Quality, deduplication and Meta's dataset diagnostics with suggested fixes.",
+      "keywords": [
+        "meta pixel",
+        "facebook pixel",
+        "conversions api",
+        "capi",
+        "event match quality",
+        "pixel tracking",
+        "meta ads tracking"
+      ],
+      "intro": "Check your Meta Pixel (Facebook Pixel) and Conversions API from Claude: whether events arrive, how well they match, and what Meta suggests you fix.",
+      "bullets": [
+        "Lists the pixels (datasets) your ad account can use, when each last received an event, and your custom conversions",
+        "Counts PageView, Lead, Purchase and other events over the last seven days, split into browser (pixel) and server (Conversions API) events",
+        "Reads Event Match Quality per web event, match key coverage, CAPI coverage, deduplication and upload delay",
+        "Reports Meta's own dataset diagnostics with affected event counts and suggested fixes",
+        "Shows which ad sets optimize for each pixel event, which website audiences use it, and how reported conversions changed",
+        "The pixel checks are read-only: they add nothing to your site and send no events"
+      ],
+      "prompts": [
+        "Is my Meta Pixel still firing, and which events did it get this week?",
+        "Why is my Event Match Quality low, and is my Conversions API set up correctly?",
+        "My Meta conversions dropped yesterday. Is it tracking or the ads?"
+      ],
+      "related": [
+        "loomascale-meta-ads",
+        "loomascale-facebook-ads",
+        "loomascale-instagram-ads"
+      ]
+    }
+  ]
+}
