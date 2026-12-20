@@ -1,7 +1,7 @@
 {
   "name": "loomascale-youtube-ads",
   "icon": "./.claude-plugin/icon.png",
-  "displayName": "YouTube Ads | LoomaScale",
+  "displayName": "YouTube Ads by LoomaScale",
   "version": "1.0.0",
   "description": "Analyze and manage YouTube Ads in Claude with LoomaScale: views, view rate and cost per view, Demand Gen results by in-stream, in-feed and Shorts, watch-through rates, and paused Demand Gen launches. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {

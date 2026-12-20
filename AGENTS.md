@@ -26,8 +26,12 @@ the slice plugins and endpoints.
 - Every sub-plugin is defined in `src/claude-plugins.json` and connects to the all-in server
   `https://api.loomascale.com/mcp` (the `ALL` endpoint, every tool) with the all-in skills.
   `generate.mjs` writes each `plugins/claude/<id>/`: manifest with `displayName`
-  "`{integration} | LoomaScale`", icon, `.mcp.json` and a README rendered from the entry plus
+  "`{integration} by LoomaScale`", icon, `.mcp.json` and a README rendered from the entry plus
   the all-in README's Skills, change-disclosure and authentication sections.
+- Keep the "by LoomaScale" form. Claude's directory policy refused "Google Ads | LoomaScale" with
+  "Name could be a brand's own; maker not clear" (Dec 20 2026): a name that holds a brand must
+  say who makes it ("<Brand> Reports by <Your name>"), and one refusal makes the directory refuse
+  every other plugin from the organization automatically until it is cleared.
 - Name each sub-plugin after the integration's highest-volume search term (Google Ads Keyword
   Planner, US). The "Ads Manager" terms rank higher for Meta, Facebook and TikTok but are the
   platforms' own product names, so they stay in descriptions and keywords, not in `displayName`.

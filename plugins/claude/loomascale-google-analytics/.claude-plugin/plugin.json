@@ -1,7 +1,7 @@
 {
   "name": "loomascale-google-analytics",
   "icon": "./.claude-plugin/icon.png",
-  "displayName": "Google Analytics | LoomaScale",
+  "displayName": "Google Analytics by LoomaScale",
   "version": "1.0.0",
   "description": "Analyze Google Analytics 4 (GA4) in Claude with LoomaScale: traffic, conversions, revenue and funnels, with key event, custom dimension, audience and Google Ads link changes applied after a dry run and your approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {

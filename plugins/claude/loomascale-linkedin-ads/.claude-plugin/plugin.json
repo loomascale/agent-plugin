@@ -1,7 +1,7 @@
 {
   "name": "loomascale-linkedin-ads",
   "icon": "./.claude-plugin/icon.png",
-  "displayName": "LinkedIn Ads | LoomaScale",
+  "displayName": "LinkedIn Ads by LoomaScale",
   "version": "1.0.0",
   "description": "Analyze LinkedIn Ads in Claude with LoomaScale: leads, conversions and cost per lead, results by job title, seniority and industry, and waste audits, with status, budget and bidding changes previewed for approval. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {

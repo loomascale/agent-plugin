@@ -252,7 +252,7 @@ function claudeSubPluginFiles() {
     const manifest = {
       name: entry.id,
       icon: "./.claude-plugin/icon.png",
-      displayName: `${entry.integration} | LoomaScale`,
+      displayName: `${entry.integration} by LoomaScale`,
       version: entry.version,
       description: `${entry.description} ${config.disclosure}`,
       author: allIn.author,
