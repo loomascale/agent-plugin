@@ -12,13 +12,9 @@ with `{}`, then `loomascale_get_user` with `{}`, even when the provider is disco
 Use the Microsoft Ads row with `tools_in_current_plugin: true`. A focused plugin normally
 returns `all_sources: false`. Keep in-chat tasks scoped to Microsoft Ads.
 
-Microsoft Ads is in early access. When there is no Microsoft Ads row and no `msads_`
-tool is listed, tell the user their LoomaScale account is not in the early access group
-yet and offer to send a request with `loomascale_request_feature`. Stop there.
-
-Proceed with an active trial, the Free plan, a paid plan or legacy access. Every
-Microsoft Ads tool reads, so the Free plan (`readOnly: true`) can run the snapshot
-within its daily task allowance. If a plan is required, show the returned plan
+Proceed with an active trial, the Free plan, a paid plan or legacy access. The Free plan
+(`readOnly: true`) allows reads within a daily task allowance, so run the snapshot
+without asking the user to pay first and offer changes as recommendations only. If a plan is required, show the returned plan
 link. If a check fails, offer sign-in or retry.
 
 For `not_connected`, offer **Connect Microsoft Ads** to see weekly spend and
@@ -53,5 +49,5 @@ can I help you with?**:
 - **See results by location** — Which countries and cities spend without converting?
 - **Research keywords** — Ideas and search volume on the Microsoft search network.
 
-Use [Microsoft Ads analysis](../loomascale-msads/SKILL.md) for selected tasks. Every
-tool reads: offer changes as recommendations to make in Microsoft Advertising.
+Use [Microsoft Ads analysis and changes](../loomascale-msads/SKILL.md) for selected tasks.
+Offer a change only when the plan allows it, and preview it with `dry_run:true` first.

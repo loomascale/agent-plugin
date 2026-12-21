@@ -87,6 +87,8 @@ done
   manifest). It declares no MCP, and the portal rejects the upload with "This package omits
   the plugin's existing MCP". `scripts/build-openai-zip.sh` zips `plugins/codex/<name>/`, which
   never holds it; keep `plugin.json` out of the `codex` entry in `STORES`.
+- **No `$schema` in `src/<name>/mcp.json`.** The portal rejects the upload with "`$schema` is
+  invalid: Extra inputs are not permitted." (`$schema` stays allowed in manifests.)
 - **Each server in `src/<name>/mcp.json` must declare `extensions.com.openai.auth.type`.**
   Without it, the portal rejects the upload with "Declare extensions.com.openai.auth.type for
   the MCP server." The portal reads auth from `mcp.json`. LoomaScale servers use OAuth with

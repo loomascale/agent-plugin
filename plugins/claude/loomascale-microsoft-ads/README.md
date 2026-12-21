@@ -1,6 +1,6 @@
 # Microsoft Ads MCP plugin for Claude by LoomaScale
 
-Analyze Microsoft Ads (Bing Ads) from Claude, in early access: campaign results, search terms that waste spend, and whether your UET tag records conversions.
+Analyze and manage Microsoft Ads (Bing Ads) from Claude: campaign results, search terms that waste spend, whether your UET tag records conversions, and the budget, bid and negative keyword changes you approve.
 
 `loomascale-microsoft-ads` connects Claude to the LoomaScale MCP server at `https://api.loomascale.com/mcp`, the same
 server and skills as the all-in LoomaScale plugin, listed under Microsoft Ads.
@@ -16,6 +16,7 @@ connections and see a snapshot of your last 30 days. See the [getting-started sk
 - Campaign structure: campaigns, ad groups, ads, keywords, negative keywords, targeting and editorial rejections
 - Conversion tracking checks: UET tag status, conversion goals and conversions recorded per goal
 - Keyword research on the Microsoft search network: keyword ideas, search volume history and click and cost forecasts
+- Previewed changes you approve: pause or resume, campaign and shared budgets, keyword bids and negative keywords
 - The full LoomaScale toolset on the same connection: Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, Google Analytics 4, Search Console, Tag Manager, Merchant Center and Business Profile, with changes applied only after your approval
 
 ## Example prompts

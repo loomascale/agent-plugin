@@ -3,12 +3,9 @@
 `loomascale-msads` is a Microsoft Ads (Bing Ads) MCP plugin for Cursor, Claude Code, Codex
 and Grok Build. It connects to your Microsoft Advertising accounts through LoomaScale to
 report campaign and keyword results, find search terms that spend without conversions,
-check UET tags and conversion goals, and research keywords on the Microsoft search
-network. Microsoft Ads access is read-only.
-
-**Early access.** Microsoft Ads is offered to invited LoomaScale accounts first. If the
-Microsoft Ads tools are not listed after you sign in, ask for access through
-[LoomaScale contact](https://loomascale.com/contact).
+check UET tags and conversion goals, research keywords on the Microsoft search network,
+and make the changes you approve: pause or resume campaigns, ad groups, ads and keywords,
+set campaign and shared budgets and keyword bids, and add or remove negative keywords.
 
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/msads` and
 ships skills that tell the model how to use its tools safely.
@@ -23,7 +20,8 @@ Choose the plugin's first suggested prompt or ask “Help me get started with Lo
 - Campaign structure: campaigns, ad groups, ads, keywords, negative keywords, targeting and editorial rejections
 - Conversion tracking checks: UET tag status, conversion goals and conversions recorded per goal
 - Keyword research on the Microsoft search network: keyword ideas, search volume history and click and cost forecasts
-- Read-only and in early access: it changes nothing in your Microsoft Advertising accounts
+- Change history, Microsoft's recommendations, budget opportunities and auction insights
+- Previewed changes you approve: pause or resume campaigns, ad groups, ads and keywords; campaign and shared daily budgets; keyword bids; negative keywords on a campaign or ad group
 
 ## Example prompts
 
@@ -31,6 +29,7 @@ Choose the plugin's first suggested prompt or ask “Help me get started with Lo
 - "Which search terms in my Microsoft Ads account spent money without conversions in the last 30 days?"
 - "Are my UET tag and conversion goals in Microsoft Ads recording conversions?"
 - "Find Microsoft Ads keyword ideas for 'running shoes' in the United States with monthly search volume."
+- "Add the wasted search terms from last month as exact-match negatives to my top campaign. Show me the list first."
 
 ## How do I set up the Microsoft Ads MCP plugin?
 
@@ -49,10 +48,14 @@ Step-by-step setup is in the
 
 ## What can the LoomaScale MCP server change in my accounts?
 
-Every account tool is read-only. In plain words, this plugin's MCP server:
+Most tools only read. The tools below change something in your Microsoft Advertising
+accounts. Each one shows a dry run first and runs only after you approve it in chat. In
+plain words, this plugin's MCP server can:
 
-- **Sends:** only a feature request you ask for, to the LoomaScale team as a text message.
-- **Does not** publish, delete, spend money, pay or change access in any account.
+- **Change:** pause or resume campaigns, ad groups, ads and keywords, and add or remove negative keywords.
+- **Spend money:** raise campaign or shared daily budgets and keyword bids, and resume paused campaigns. A daily budget above the spend cap you set in LoomaScale is refused. No tool adds a payment method, pays an invoice or buys anything.
+- **Send:** only a feature request you ask for, to the LoomaScale team as a text message.
+- **Does not** create or delete campaigns, ad groups, ads or keywords, or change access in any account.
 
 ## Questions
 
@@ -63,9 +66,10 @@ accounts, through the [Microsoft Advertising API](https://learn.microsoft.com/en
 
 ### Can it change my Microsoft Ads campaigns?
 
-No. Every Microsoft Ads tool reads. It recommends changes such as negative keywords or
-site exclusions; you make them in Microsoft Advertising. Choosing a default ad account
-only changes a LoomaScale setting.
+Yes, after you approve. It can pause or resume campaigns, ad groups, ads and keywords,
+change campaign and shared daily budgets and keyword bids, and add or remove negative
+keywords. Every change is shown as a dry run first. It does not create campaigns; site
+exclusions are still made in Microsoft Advertising. The Free plan is read-only.
 
 ### Why are some search terms missing from the report?
 
@@ -82,7 +86,7 @@ comparable with Google's. For Google data use the
 
 Use `loomascale-msads` when Microsoft Ads is the only platform you work with. The
 [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale) covers Google Ads, Meta Ads
-and the other integrations, and carries the Microsoft Ads tools for accounts in early access.
+and the other integrations, and carries the same Microsoft Ads tools.
 
 ## How does authentication work?
 
@@ -98,7 +102,7 @@ Network endpoints:
 - `https://loomascale.com/oauth-consent`: sign-in and consent screen
 
 Your Microsoft, Google and Meta connections live in the LoomaScale dashboard, not in
-this plugin. Nothing in Microsoft Advertising is changed.
+this plugin. Changes run only after you approve them.
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Microsoft,

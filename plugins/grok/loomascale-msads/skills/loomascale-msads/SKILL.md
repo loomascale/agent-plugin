@@ -1,6 +1,6 @@
 ---
 name: loomascale-msads
-description: Analyze the user's connected Microsoft Ads (Microsoft Advertising, formerly Bing Ads) accounts with LoomaScale. Use for campaign, ad group, ad and keyword performance, impression share, quality score, search terms and negative keyword candidates, results by location or publisher website, campaign structure and targeting, editorial rejections, UET tags and conversion goals, and keyword research on the Microsoft search network. Read-only. Do not invoke for changing campaigns, Bing Webmaster Tools, organic search or other ad platforms.
+description: Analyze the user's connected Microsoft Ads (Microsoft Advertising, formerly Bing Ads) accounts with LoomaScale. Use for campaign, ad group, ad and keyword performance, impression share, quality score, search terms and negative keyword candidates, results by location or publisher website, campaign structure and targeting, editorial rejections, UET tags and conversion goals, and keyword research on the Microsoft search network, and approved changes: pausing or resuming campaigns, ad groups, ads and keywords, campaign and shared budgets, keyword bids, and negative keywords. Do not invoke for Bing Webmaster Tools, organic search or other ad platforms.
 ---
 
 # Microsoft Ads with LoomaScale
@@ -10,8 +10,9 @@ This package connects to `https://api.loomascale.com/mcp/msads`. Inspect availab
 tool descriptions and input schemas; a client may add a namespace to the tool names
 used here. Live schemas take precedence over this guide.
 
-Microsoft Ads is in early access and read-only: no tool changes anything in Microsoft
-Advertising.
+Reads change nothing. Five tools change the account, each only after the user approves:
+`msads_set_status`, `msads_update_budget`, `msads_update_keyword_bid`,
+`msads_add_negative_keywords` and `msads_remove_negative_keywords`.
 
 ## Resolve the ad account
 
@@ -34,24 +35,30 @@ stores a default in LoomaScale; it changes nothing in Microsoft Advertising.
 | Who and where does a campaign target? | `msads_get_targeting` |
 | Why was an ad or keyword rejected? | `msads_get_editorial_issues` |
 | Which keywords should I add, and what would they cost? | `msads_find_locations`, then `msads_keyword_ideas`, `msads_keyword_historical_metrics`, `msads_keyword_forecast_metrics` |
+| What changed recently, and what does Microsoft recommend? | `msads_list_change_history`, `msads_list_recommendations`, `msads_get_budget_opportunities` |
+| Who competes in my auctions? | `msads_get_auction_insights` |
 | Account status, currency and time zone | `msads_get_account` |
 
 Read [Microsoft Ads tools](references/microsoft-ads.md) for report limits, argument
 combinations and how to read each result.
 
-## Recommend, never claim a change
+## Preview every change, then apply it on approval
 
-Every tool reads. When the evidence supports a change (a negative keyword, a paused
-keyword, a site exclusion, a bid or budget change), name the campaign, ad group or
-keyword and say the change is made in Microsoft Advertising. Never claim a change ran.
+Keep audits read-only. Never change anything as a side effect of an analysis. Every
+change tool takes `dry_run:true`: call it first, show the proposed change, and repeat
+without it only after the user approves. Daily budgets above the user's spend cap are
+refused, and so is resuming a campaign whose budget is above it. No tool creates or
+deletes campaigns, ad groups, ads or keywords, and site exclusions are made in
+Microsoft Advertising.
 
 ## Handle access and helper tools accurately
 
 - If authorization is missing or Microsoft Ads is not connected, use the link the tool
   returns or the [LoomaScale connections dashboard](https://loomascale.com/dashboard/connections).
-- When the Microsoft Ads tools are not in the tool list, the account is not in the early
-  access group yet. Say so plainly; `loomascale_request_feature` sends a request to the
-  LoomaScale team when the user asks for one.
+- On the Free plan (`readOnly: true` in `loomascale_get_user`) only reads work. Offer a
+  change as a recommendation and give the dashboard link from the refusal.
+- `loomascale_request_feature` sends a message to the LoomaScale team. Call it only when
+  the user asks to send a feature request.
 - For a plan or trial refusal, relay the refusal as given: it names what ran out, the reset date, the dashboard link and, after an ended trial, how to extend it. That allowance is not an ad budget.
 - A report that answers "still generating" is not an error: call the tool again with the
   same arguments and it picks the report up. Never retry any other refusal.
@@ -63,4 +70,4 @@ keyword and say the change is made in Microsoft Advertising. Never claim a chang
 
 Name the ad account, date range, time zone and currency. Say when a figure is null
 because Microsoft reported nothing, which is not zero. Follow `nextCursor` before
-calling a list complete.
+calling a list complete. Claim a change only after the tool reports success.

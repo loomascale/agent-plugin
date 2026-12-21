@@ -326,7 +326,7 @@
     {
       "name": "loomascale-microsoft-ads",
       "source": "./plugins/claude/loomascale-microsoft-ads",
-      "description": "Analyze Microsoft Ads (Bing Ads) in Claude with LoomaScale, in early access: spend, conversions, CPA and ROAS, search terms and negative keywords, UET tag and conversion goal checks, and Microsoft keyword research. The same connection also reads and, after your approval, changes Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, GA4, Search Console, Tag Manager, Merchant Center and Business Profile. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
+      "description": "Analyze and manage Microsoft Ads (Bing Ads) in Claude with LoomaScale: spend, conversions, CPA and ROAS, search terms and negative keywords, UET tag and conversion goal checks, Microsoft keyword research, and budget, bid and status changes you approve. The same connection also reads and, after your approval, changes Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, GA4, Search Console, Tag Manager, Merchant Center and Business Profile. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
       "version": "1.0.2",
       "category": "productivity",
       "keywords": [

@@ -498,7 +498,7 @@
       "integration": "Microsoft Ads",
       "version": "1.0.2",
       "need": "You need a [LoomaScale](https://loomascale.com) account with Microsoft Ads connected. No API key, developer token or Microsoft Entra app is needed.",
-      "description": "Analyze Microsoft Ads (Bing Ads) in Claude with LoomaScale, in early access: spend, conversions, CPA and ROAS, search terms and negative keywords, UET tag and conversion goal checks, and Microsoft keyword research.",
+      "description": "Analyze and manage Microsoft Ads (Bing Ads) in Claude with LoomaScale: spend, conversions, CPA and ROAS, search terms and negative keywords, UET tag and conversion goal checks, Microsoft keyword research, and budget, bid and status changes you approve.",
       "keywords": [
         "microsoft ads",
         "microsoft advertising",
@@ -509,14 +509,15 @@
         "uet tag",
         "ppc"
       ],
-      "intro": "Analyze Microsoft Ads (Bing Ads) from Claude, in early access: campaign results, search terms that waste spend, and whether your UET tag records conversions.",
+      "intro": "Analyze and manage Microsoft Ads (Bing Ads) from Claude: campaign results, search terms that waste spend, whether your UET tag records conversions, and the budget, bid and negative keyword changes you approve.",
       "bullets": [
         "Microsoft Ads (Bing Ads) reports: clicks, spend, conversions, CPA and ROAS by campaign, ad group, ad or keyword",
         "Breakdowns by day, week or month, device, network, match type and position, with impression share and quality score",
         "Search terms report to find wasted ad spend and negative keywords, plus results by location and publisher website",
         "Campaign structure: campaigns, ad groups, ads, keywords, negative keywords, targeting and editorial rejections",
         "Conversion tracking checks: UET tag status, conversion goals and conversions recorded per goal",
-        "Keyword research on the Microsoft search network: keyword ideas, search volume history and click and cost forecasts"
+        "Keyword research on the Microsoft search network: keyword ideas, search volume history and click and cost forecasts",
+        "Previewed changes you approve: pause or resume, campaign and shared budgets, keyword bids and negative keywords"
       ],
       "prompts": [
         "Compare my Microsoft Ads campaigns over the last 30 days by spend, conversions, cost per conversion and impression share.",

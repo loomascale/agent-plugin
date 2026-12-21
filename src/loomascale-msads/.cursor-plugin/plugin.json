@@ -2,7 +2,7 @@
   "name": "loomascale-msads",
   "displayName": "Microsoft Ads MCP by LoomaScale",
   "version": "1.0.27",
-  "description": "Microsoft Ads (Bing Ads) MCP for Cursor: campaign and keyword reports, search terms, placements, UET checks and keyword research. Read-only, early access.",
+  "description": "Microsoft Ads (Bing Ads) MCP for Cursor: campaign and keyword reports, search terms, UET checks, keyword research, and budget, bid, status and negative keyword changes you approve.",
   "author": {
     "name": "LoomaScale"
   },
