@@ -2,7 +2,7 @@
   "name": "loomascale-meta-ads",
   "icon": "./.claude-plugin/icon.png",
   "displayName": "Meta Ads by LoomaScale",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Audit and manage Meta Ads (Facebook and Instagram) in Claude with LoomaScale: spend, results, CPA and ROAS, wasted ad sets, delivery issues, creative fatigue and Meta Pixel health, with campaign changes applied after your approval. The same connection also reads and, after your approval, changes Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, GA4, Search Console, Tag Manager, Merchant Center and Business Profile. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",

@@ -387,6 +387,17 @@ async function validateStoreMarketplace(file, store, sourceOf) {
       addError(`${file}: ${source} has no ${STORES[store].manifest}.`);
       continue;
     }
+    if (store === "codex") {
+      // ChatGPT runs this skill when the user clicks "Set up" after installing the plugin.
+      const codexManifest = JSON.parse(await fs.readFile(path.join(pluginDir, STORES.codex.manifest), "utf8"));
+      const onboarding = codexManifest.onboardingSkill;
+      if (typeof onboarding !== "string" || !onboarding.startsWith("./") || !onboarding.endsWith("/SKILL.md")) {
+        addError(`${entry.name}: Codex "onboardingSkill" must be a "./skills/<name>/SKILL.md" path.`);
+      } else {
+        await validateReferencedPath(pluginDir, "onboardingSkill", onboarding, entry.name);
+      }
+      continue;
+    }
     if (store !== "claude") continue;
     const claudeManifest = JSON.parse(await fs.readFile(path.join(pluginDir, STORES.claude.manifest), "utf8"));
     if (entry.name !== SOURCE_PLUGIN && (entry.description !== claudeManifest.description || entry.version !== claudeManifest.version)) {

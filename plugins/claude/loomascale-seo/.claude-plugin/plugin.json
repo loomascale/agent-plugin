@@ -2,7 +2,7 @@
   "name": "loomascale-seo",
   "icon": "./.claude-plugin/icon.png",
   "displayName": "SEO by LoomaScale",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Improve SEO in Claude with LoomaScale, from your own Google Search Console and GA4 data: queries closest to page one, low-CTR titles, lost clicks, indexing and sitemaps, and which organic pages convert. The same connection also reads and, after your approval, changes Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, GA4, Search Console, Tag Manager, Merchant Center and Business Profile. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",

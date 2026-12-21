@@ -57,6 +57,7 @@
   },
   "mcpServers": "./mcp.json",
   "name": "loomascale-gbp",
+  "onboardingSkill": "./skills/getting-started/SKILL.md",
   "skills": "./skills/",
-  "version": "1.0.27"
+  "version": "1.0.28"
 }

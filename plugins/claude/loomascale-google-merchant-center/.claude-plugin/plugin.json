@@ -2,7 +2,7 @@
   "name": "loomascale-google-merchant-center",
   "icon": "./.claude-plugin/icon.png",
   "displayName": "Google Merchant Center by LoomaScale",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Fix Google Merchant Center in Claude with LoomaScale: product disapprovals, account issues, feed processing errors and Google Shopping clicks by product, with product and feed changes made on request. The same connection also reads and, after your approval, changes Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, GA4, Search Console, Tag Manager, Merchant Center and Business Profile. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",

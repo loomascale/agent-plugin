@@ -63,8 +63,9 @@
   },
   "mcpServers": "./mcp.json",
   "name": "loomascale-tiktokpixel",
+  "onboardingSkill": "./skills/getting-started/SKILL.md",
   "skills": "./skills/",
-  "version": "1.0.26",
+  "version": "1.0.27",
   "extensions": {
     "com.openai": {
       "review": {
