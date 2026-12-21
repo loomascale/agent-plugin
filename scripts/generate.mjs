@@ -140,6 +140,11 @@ function imagesFor(plugin, store, manifestText, manifest) {
 }
 
 // Every generated file: path relative to the repo root -> Buffer.
+// Copies kept at paths a live directory submission reads from. A submission's plugin path can't
+// change, so "Ads & Marketing Insights by LoomaScale" (published from plugins/loomascale before the
+// per-client layout) keeps reading the Claude folder there.
+export const LEGACY_PATHS = { "plugins/claude/loomascale": "plugins/loomascale" };
+
 export function expectedFiles() {
   const files = new Map();
   for (const plugin of sourcePlugins()) {
@@ -163,6 +168,11 @@ export function expectedFiles() {
     }
   }
   for (const [rel, content] of claudeSubPluginFiles()) files.set(rel, content);
+  for (const [from, to] of Object.entries(LEGACY_PATHS)) {
+    for (const [rel, content] of [...files]) {
+      if (rel.startsWith(`${from}/`)) files.set(`${to}/${rel.slice(from.length + 1)}`, content);
+    }
+  }
   files.set(".agents/plugins/marketplace.json", Buffer.from(codexMarketplace(), "utf8"));
   return files;
 }

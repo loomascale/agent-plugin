@@ -166,10 +166,13 @@ test("Claude command text: flags setup wording, allows $schema and mcpServers", 
 });
 
 test("generated client folders are up to date and hold only their own client's files", async () => {
-  const { drift, expectedFiles, STORES } = await import("./generate.mjs");
+  const { drift, expectedFiles, STORES, LEGACY_PATHS } = await import("./generate.mjs");
   assert.deepEqual(drift(), []);
   const manifests = Object.values(STORES).map((store) => store.manifest);
-  for (const rel of expectedFiles().keys()) {
+  const legacy = Object.entries(LEGACY_PATHS);
+  for (const key of expectedFiles().keys()) {
+    const [from, to] = legacy.find(([, to]) => key.startsWith(`${to}/`)) ?? [];
+    const rel = from ? `${from}/${key.slice(to.length + 1)}` : key;
     const match = rel.match(/^plugins\/([^/]+)\/[^/]+\/(.+)$/);
     if (!match) continue;
     const [, store, file] = match;

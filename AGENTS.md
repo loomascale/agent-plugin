@@ -11,6 +11,10 @@ folder gets the plugin's one source image at the path its `icon` names, and no o
 - Never edit `plugins/` or `.agents/` by hand; run `node scripts/generate.mjs` after any change
   under `src/` or to `.claude-plugin/marketplace.json`, and commit both.
 - `node scripts/validate-template.mjs` (`make check`) fails when `plugins/` is out of date.
+- `plugins/loomascale/` is a generated copy of `plugins/claude/loomascale/` (`LEGACY_PATHS` in
+  `generate.mjs`): the published Claude directory listing "Ads & Marketing Insights by LoomaScale"
+  reads that fixed path, and without it every push fails with "No files at the plugin path".
+  Never remove it.
 - Marketplaces point at their own client's folders: `.claude-plugin/marketplace.json` at
   `./plugins/claude/<name>`, `.cursor-plugin/marketplace.json` at `./plugins/cursor/<name>`.
 - A file a new client needs goes into `src/<name>/` and the client's entry in `STORES` in
