@@ -159,7 +159,9 @@ export function expectedFiles() {
       for (const rel of spec.files) {
         const file = path.join(src, rel);
         if (!fs.existsSync(file)) throw new Error(`src/${plugin}/${rel} is missing (needed by ${store})`);
-        files.set(`${out}/${rel}`, fs.readFileSync(file));
+        let content = fs.readFileSync(file);
+        if (store === "agent-plugins" && rel === "mcp.json") content = withAgentPluginsSchema(content);
+        files.set(`${out}/${rel}`, content);
       }
       for (const [rel, content] of skills) files.set(`${out}/skills/${rel}`, content);
       for (const [rel, file] of imagesFor(plugin, store, manifestText, JSON.parse(manifestText))) {
@@ -168,13 +170,74 @@ export function expectedFiles() {
     }
   }
   for (const [rel, content] of claudeSubPluginFiles()) files.set(rel, content);
+  relinkReadmes(files);
   for (const [from, to] of Object.entries(LEGACY_PATHS)) {
     for (const [rel, content] of [...files]) {
-      if (rel.startsWith(`${from}/`)) files.set(`${to}/${rel.slice(from.length + 1)}`, content);
+      if (!rel.startsWith(`${from}/`)) continue;
+      const inner = rel.slice(from.length + 1);
+      // The copy sits one folder higher, so a link to a sibling of the source folder points at it.
+      const copy = inner === "README.md"
+        ? Buffer.from(content.toString("utf8").replace(README_LINK, (whole, target, anchor = "") => {
+            if (!target.startsWith("../")) return whole;
+            const sibling = path.posix.normalize(path.posix.join(from, target));
+            return files.has(sibling) || [...files.keys()].some((k) => k.startsWith(`${sibling}/`))
+              ? `](${REPO_URL}/tree/main/${sibling}${anchor})`
+              : whole;
+          }), "utf8")
+        : content;
+      files.set(`${to}/${inner}`, copy);
     }
   }
   files.set(".agents/plugins/marketplace.json", Buffer.from(codexMarketplace(), "utf8"));
   return files;
+}
+
+// Hermes Agent reads mcp.json as an Agent Plugins v1 file only when it names that schema; without
+// it, validation fails with "server declaration 'loomascale' has no matching mcp.json server".
+// src/<plugin>/mcp.json has no $schema because the OpenAI portal rejects one, so it is added
+// here for the agent-plugins folder alone.
+const AGENT_PLUGINS_MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json";
+
+function withAgentPluginsSchema(content) {
+  const config = JSON.parse(content.toString("utf8"));
+  const { $schema, ...rest } = config;
+  return Buffer.from(JSON.stringify({ $schema: AGENT_PLUGINS_MCP_SCHEMA, ...rest }, null, 2) + "\n", "utf8");
+}
+
+// A README is written for src/<plugin>/, one folder above its generated copy and next to every
+// other source plugin. A relative link that no longer resolves from plugins/<store>/<plugin>/
+// (the repository's THIRD_PARTY_NOTICES.md, or a sibling plugin this store does not ship) becomes
+// a GitHub link to the same file in the repository, so no copy carries a dead link.
+const REPO_URL = "https://github.com/loomascale/agent-plugin";
+const README_LINK = /\]\((?!https?:|mailto:|#)([^)\s#]+)(#[^)\s]*)?\)/g;
+
+function relinkReadmes(files) {
+  const dirs = new Set();
+  for (const rel of files.keys()) {
+    for (let dir = path.posix.dirname(rel); dir !== "."; dir = path.posix.dirname(dir)) dirs.add(dir);
+  }
+  const existsGenerated = (rel) => files.has(rel) || dirs.has(rel);
+  for (const [rel, content] of files) {
+    const match = /^plugins\/[^/]+\/([^/]+)\/README\.md$/.exec(rel);
+    if (!match) continue;
+    const plugin = match[1];
+    const here = path.posix.dirname(rel);
+    const relinked = content.toString("utf8").replace(README_LINK, (whole, target, anchor = "") => {
+      if (existsGenerated(path.posix.normalize(path.posix.join(here, target)))) return whole;
+      const sourceTarget = path.posix.normalize(path.posix.join("src", plugin, target));
+      // A sibling plugin: its Cursor folder is complete (the src/ README links shared skills
+      // that only the generated folders hold).
+      const sibling = /^src\/([^/]+)$/.exec(sourceTarget);
+      if (sibling && dirs.has(`plugins/cursor/${sibling[1]}`)) {
+        return `](${REPO_URL}/tree/main/plugins/cursor/${sibling[1]}${anchor})`;
+      }
+      const sourceFile = path.join(repoRoot, sourceTarget);
+      if (!fs.existsSync(sourceFile)) return whole;
+      const kind = fs.statSync(sourceFile).isDirectory() ? "tree" : "blob";
+      return `](${REPO_URL}/${kind}/main/${sourceTarget}${anchor})`;
+    });
+    files.set(rel, Buffer.from(relinked, "utf8"));
+  }
 }
 
 // Claude sub-plugins: one Claude-only plugin per integration, all on the all-in server, built

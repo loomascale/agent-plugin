@@ -89,6 +89,9 @@ done
   never holds it; keep `plugin.json` out of the `codex` entry in `STORES`.
 - **No `$schema` in `src/<name>/mcp.json`.** The portal rejects the upload with "`$schema` is
   invalid: Extra inputs are not permitted." (`$schema` stays allowed in manifests.)
+  `generate.mjs` adds it back to `plugins/agent-plugins/*/mcp.json` only: Hermes refuses an
+  Agent Plugins `mcp.json` without it ("server declaration 'loomascale' has no matching mcp.json
+  server").
 - **Each server in `src/<name>/mcp.json` must declare `extensions.com.openai.auth.type`.**
   Without it, the portal rejects the upload with "Declare extensions.com.openai.auth.type for
   the MCP server." The portal reads auth from `mcp.json`. LoomaScale servers use OAuth with

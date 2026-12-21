@@ -168,4 +168,4 @@ this plugin. Changes run only after you approve them.
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok or
 LinkedIn. [Privacy](https://loomascale.com/privacy), [terms](https://loomascale.com/terms),
-[contact](https://loomascale.com/contact). MIT licensed; see [third-party notices](../../THIRD_PARTY_NOTICES.md).
+[contact](https://loomascale.com/contact). MIT licensed; see [third-party notices](https://github.com/loomascale/agent-plugin/blob/main/THIRD_PARTY_NOTICES.md).
