@@ -66,6 +66,9 @@ The OpenAI plugin portal (platform.openai.com -> Plugins) validates every
   the limit, the upload fails with "Description must be 4,000 characters or fewer." Cut
   sentences that repeat another section first; keep every question heading, capability claim
   and stated limit. Aim for about 3,900 so a small edit does not tip it over.
+- **Getting started skill: `extensions["com.openai"].onboardingSkill`**, a `./skills/<name>/SKILL.md`
+  path. ChatGPT runs it from the "Set up" prompt after install. It is ignored at the manifest's
+  top level (Dec 21 2026 upload showed no prompt); `validate-template.mjs` enforces the nesting.
 - **`interface.defaultPrompt` (conversation starters): each entry must be 128 characters or
   fewer.** Over the limit, the upload fails with "Conversation starter N: Prompt must be 128
   characters or fewer." The same prompt usually also lives in the plugin's `README.md` and the

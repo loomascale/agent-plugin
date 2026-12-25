@@ -16,7 +16,7 @@
     "meta ads mcp"
   ],
   "interface": {
-    "displayName": "Meta Facebook Pixel | LoomaS",
+    "displayName": "Meta Facebook Pixel | Looma",
     "shortDescription": "Meta Pixel and CAPI checks",
     "developerName": "LoomaScale",
     "composerIcon": "./assets/icon.png",
@@ -44,9 +44,8 @@
   },
   "mcpServers": "./mcp.json",
   "name": "loomascale-metapixel",
-  "onboardingSkill": "./skills/getting-started-metapixel/SKILL.md",
   "skills": "./skills/",
-  "version": "1.0.26",
+  "version": "1.0.29",
   "extensions": {
     "com.openai": {
       "review": {
@@ -101,7 +100,8 @@
             }
           ]
         }
-      }
+      },
+      "onboardingSkill": "./skills/getting-started-metapixel/SKILL.md"
     }
   }
 }

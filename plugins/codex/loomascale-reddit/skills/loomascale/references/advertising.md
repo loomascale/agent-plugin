@@ -252,7 +252,7 @@ Preserve unrelated targeting and note that a change can restart learning.
   scope and explain any refusal.
 
 TikTok Ads changes are limited to existing objects: `looma_set_status(tiktok_ads, campaign/adgroup/ad)` (ENABLED or
-DISABLED; it cannot delete), `looma_update_budget(tiktok_ads, campaign/adgroup)` (the amount only; the budget
+DISABLED), `looma_update_budget(tiktok_ads, campaign/adgroup)` (the amount only; the budget
 stays daily or lifetime, and an object with no budget of its own is refused),
 `looma_update_entity(tiktok_ads, bidding)` (only the bid the ad group's strategy already uses),
 `looma_update_entity(tiktok_ads, campaign/adgroup/ad)`, `looma_update_entity(tiktok_ads, adgroup_targeting)` (each list given replaces
@@ -264,6 +264,11 @@ inside an Upgraded Smart+ ad, by the `adMaterialIds` from the `MATERIAL` report,
 Call each with `dry_run:true`, show the proposed change, and
 repeat without it after approval. They work on manual, Smart+ and Upgraded Smart+
 campaigns; an Upgraded Smart+ ad is addressed by its `smartPlusAdId`.
+
+`looma_delete_entity(tiktok_ads, campaign)` permanently deletes one campaign with its ad groups and
+ads. The campaign must already be paused, and `params_json` must repeat its exact current name as
+`confirm_name`. Call it with `dry_run:true` first, say that it cannot be undone, and offer to leave
+the campaign paused instead. Single ad groups and ads cannot be deleted; pause them.
 
 TikTok creation covers Upgraded Smart+ campaigns that send people to a website:
 `looma_create_entity(tiktok_ads, campaign)` (objective `SALES` or `LEAD_GENERATION`; a budget here

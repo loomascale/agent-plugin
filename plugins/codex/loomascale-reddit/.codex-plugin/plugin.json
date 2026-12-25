@@ -52,7 +52,11 @@
   },
   "mcpServers": "./mcp.json",
   "name": "loomascale-reddit",
-  "onboardingSkill": "./skills/getting-started/SKILL.md",
   "skills": "./skills/",
-  "version": "1.0.26"
+  "version": "1.0.29",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/getting-started/SKILL.md"
+    }
+  }
 }

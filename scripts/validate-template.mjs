@@ -390,9 +390,13 @@ async function validateStoreMarketplace(file, store, sourceOf) {
     if (store === "codex") {
       // ChatGPT runs this skill when the user clicks "Set up" after installing the plugin.
       const codexManifest = JSON.parse(await fs.readFile(path.join(pluginDir, STORES.codex.manifest), "utf8"));
-      const onboarding = codexManifest.onboardingSkill;
+      // OpenAI reads it only under extensions["com.openai"]; a top-level copy is ignored.
+      if ("onboardingSkill" in codexManifest) {
+        addError(`${entry.name}: move Codex "onboardingSkill" under extensions["com.openai"]; ChatGPT ignores it at the top level.`);
+      }
+      const onboarding = codexManifest.extensions?.["com.openai"]?.onboardingSkill;
       if (typeof onboarding !== "string" || !onboarding.startsWith("./") || !onboarding.endsWith("/SKILL.md")) {
-        addError(`${entry.name}: Codex "onboardingSkill" must be a "./skills/<name>/SKILL.md" path.`);
+        addError(`${entry.name}: Codex extensions["com.openai"].onboardingSkill must be a "./skills/<name>/SKILL.md" path.`);
       } else {
         await validateReferencedPath(pluginDir, "onboardingSkill", onboarding, entry.name);
       }

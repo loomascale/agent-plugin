@@ -2,26 +2,19 @@
   "author": {
     "name": "LoomaScale"
   },
-  "description": "Audit and manage Google Ads in ChatGPT: wasted spend, search terms and negative keywords, conversion tracking, Keyword Planner research, paused campaign launches and approved changes. Also includes Meta, TikTok, LinkedIn and Reddit Ads tools.",
+  "description": "Check your TikTok Pixel and Events API in ChatGPT: event counts by browser and server, attributed events and TikTok's tracking diagnostics. Also includes TikTok Ads campaign tools and Google Ads, Meta, LinkedIn and Reddit Ads tools.",
   "keywords": [
-    "google ads",
-    "google ads mcp",
-    "ppc",
-    "wasted ad spend",
-    "negative keywords",
-    "search terms",
+    "tiktok pixel",
+    "tiktok pixel mcp",
+    "tiktok events api",
+    "events api",
+    "tiktok conversions",
+    "pixel diagnostics",
     "conversion tracking",
-    "performance max",
-    "demand gen",
-    "google keyword planner",
-    "keyword research",
-    "budget pacing",
-    "impression share",
-    "responsive search ads",
-    "gaql",
-    "customer match",
-    "offline conversions",
-    "google ads transparency center",
+    "tiktok events manager",
+    "server-side tracking",
+    "tiktok ads mcp",
+    "google ads",
     "meta ads",
     "tiktok ads",
     "linkedin ads",
@@ -29,33 +22,31 @@
     "google analytics 4"
   ],
   "interface": {
-    "displayName": "Google Ads | LS",
-    "shortDescription": "Run Google Ads",
+    "displayName": "TikTok Pixel | LoomaScale",
+    "shortDescription": "TikTok Pixel and Events API",
     "developerName": "LoomaScale",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",
     "brandColor": "#155DFC",
     "capabilities": [
-      "Google Ads MCP audit for PPC: campaigns, ads, keywords and search terms ranked by wasted ad spend",
-      "Search terms with the keyword each matched; add negative keywords and brand exclusions on your approval",
-      "Conversion tracking audit: duplicate, idle or misconfigured conversion actions and the goals bidding uses",
-      "Budget pacing, impression share lost to budget or rank, and results by device, location and audience",
-      "Google Keyword Planner keyword research: ideas, search volume, bid ranges, forecasts and ad group themes",
-      "Create paused Search, Performance Max, Shopping and Demand Gen campaigns; nothing spends until you activate",
-      "Edit responsive search ads, keywords, bids, budgets, targeting, sitelinks and callouts after preview and approval",
-      "Read-only GAQL queries for any Google Ads report; daily budgets above your spend cap are refused",
-      "Compare accounts under a manager (MCC) account; upload offline conversions and Customer Match lists on approval",
-      "Competitor ad research in Google Ads Transparency Center, Meta Ad Library and TikTok ad library",
-      "Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads audits in the same plugin; campaign changes on your approval",
+      "TikTok Pixel MCP checks: the pixels of your TikTok ad account and the events each defines",
+      "Count each event over up to 30 days, by browser pixel and TikTok Events API, with events attributed to ads",
+      "Pixel diagnostics: TikTok's own EVENT_TRACK findings for your ad groups, such as a pixel with no recent activity",
+      "Conversion tracking map: which ad groups track with each pixel and which event they optimize for",
+      "Compare reported TikTok conversions and cost per conversion with the events the pixel received",
+      "Server-side tracking check: see whether Events API events arrive next to browser pixel events",
+      "Pixel checks are read-only and send no events; fixes are made on your site or in TikTok Events Manager",
+      "TikTok Ads MCP, Google Ads, Meta Ads, LinkedIn Ads and Reddit Ads audits; campaign changes only on your approval",
+      "Competitor ad research in Google, Meta and TikTok ad libraries, with records sourced from SearchApi",
       "Google Analytics 4, Google Tag Manager, Search Console, Merchant Center and Business Profile tools in the same plugin"
     ],
     "category": "Business & Operations",
     "defaultPrompt": [
       "Help me get started with LoomaScale: check my connected accounts, show my last 30 days and suggest what to look into next.",
-      "Which Google Ads search terms wasted money in the last 30 days, and which negative keywords should I add?",
-      "Is my Google Ads conversion tracking set up right? Check for duplicate, idle or misconfigured conversion actions."
+      "Is my TikTok pixel getting events from the Events API, or only from the browser?",
+      "Is TikTok reporting any tracking problems on my ad groups?"
     ],
-    "longDescription": "Audit and manage Google Ads in ChatGPT with LoomaScale, through your own connected Google Ads account. Built for advertisers, small businesses and agencies that run Search, Performance Max, Shopping and Demand Gen campaigns.\n\nWhere is my Google Ads budget wasted?\nRank campaigns, ad groups, ads, keywords and search terms by spend without conversions. See the actual queries that triggered your ads, the keyword each one matched and whether it is already excluded, then add negative keywords or brand exclusions after your approval.\n\nHow are my campaigns performing?\nSee impressions, clicks, cost, CTR, average CPC, conversions and conversion value by account, campaign, ad group, ad or keyword, for any date range, split by device, day, hour or network. Search impression share shows how much was lost to budget or rank. Location and audience reports show where results come from. Run read-only Google Ads Query Language (GAQL) queries for anything else.\n\nIs my conversion tracking right?\nList every conversion action with its category, counting, attribution model, value settings and whether it is primary, with the conversions each recorded. Find duplicates, primary actions that stopped firing and missing values, and review the conversion goals each campaign bids toward.\n\nWhich keywords should I target?\nUse Google Keyword Planner data: keyword ideas from seed terms, a landing page or a whole site, with average monthly search volume, competition and top-of-page bid ranges. Get historical metrics for your own list, a forecast for a keyword set, and the ad group each keyword fits.\n\nCan it launch campaigns?\nYes. Create Search campaigns with responsive search ads and keywords, and Performance Max, Shopping and Demand Gen campaigns. New campaigns are created paused and serve only after you activate them. Add ad groups, ads, sitelinks and callouts the same way.\n\nCan it change my account?\nOnly after you approve. Pause or enable campaigns, ad groups, ads and keywords; change budgets, bidding strategies, targeting, ads, sitelinks and conversion goals; upload offline conversions and Customer Match lists. Daily budgets above the spend cap you set in LoomaScale are refused. Work across every account reached through a manager (MCC) account and compare them side by side.\n\nWhat else does this plugin include?\nLoomaScale's ad platform and Google data tools, with Google Ads first in setup. Audit Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads and Reddit Ads for wasted spend and tracking gaps; campaign changes are previewed and applied only after your approval. Research competitors' public ads in Google Ads Transparency Center, Meta Ad Library and TikTok's ad library. Work with Google Analytics 4, Google Tag Manager, Google Search Console, Google Merchant Center and Google Business Profile from the same chat. Each source is connected separately in LoomaScale.\n\nHow do I connect Google Ads?\nSign in to LoomaScale and connect your Google Ads account through Google, then ask your question in ChatGPT. No developer token or API key is needed. Helper tools check your usage allowance, list the data sources you can connect, or send a feature request when you ask.\n\nLoomaScale is an independent product and is not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit.",
+    "longDescription": "Check your TikTok Pixel and Events API in ChatGPT with LoomaScale, through your own connected TikTok ad account. Built for advertisers, small businesses and agencies who need to trust the conversions TikTok reports.\n\nIs my TikTok pixel firing?\nSee the pixels of the ad account and the events each defines, with the number of events received in any window of up to 30 days. A pixel with no activity received nothing in that period.\n\nWhich events arrive, and from where?\nCount each event type received, split into browser (pixel) events and server (Events API) events, plus how many TikTok attributed to ads. Counts only: no event contents or visitor data.\n\nIs TikTok flagging my tracking?\nRead TikTok's own EVENT_TRACK diagnostics for your ad groups, such as a pixel with no activity in the last 7 days, as TikTok states them.\n\nWhich campaigns depend on it?\nSee which ad groups track with each pixel and which event they optimize for, which pixel an ad tracks with, which custom audiences exist, and how reported conversions and cost per conversion changed.\n\nCan it change my tracking?\nThe pixel checks are read-only: they add no code and send no events. Fixes are made on your website, in your tag manager or in TikTok Events Manager. TikTok campaign changes are previewed and applied only after your approval.\n\nWhat else does this plugin include?\nLoomaScale's ad platform and Google data tools, with TikTok Ads first in setup. Audit TikTok Ads, Google Ads, Meta Ads (Facebook and Instagram), LinkedIn Ads and Reddit Ads for wasted spend and tracking gaps; campaign changes are previewed and applied only after your approval, and new campaigns start paused. Research competitors' public ads from Google Ads Transparency Center, Meta Ad Library and TikTok's ad library; those records are sourced from SearchApi (searchapi.io), and you connect no Google, Meta or TikTok account for them. Work with Google Analytics 4, Google Tag Manager, Google Search Console, Google Merchant Center and Google Business Profile from the same chat. Each source is connected separately in LoomaScale.\n\nHow do I connect TikTok Ads?\nSign in to LoomaScale and connect your TikTok ad account, then ask your question in ChatGPT. No API key or TikTok developer app is needed. Helper tools check your usage allowance, list the data sources you can connect, or send a feature request when you ask.\n\nLoomaScale is an independent product and is not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit.",
     "privacyPolicyURL": "https://loomascale.com/privacy",
     "supportURL": "https://loomascale.com/contact",
     "termsOfServiceURL": "https://loomascale.com/terms",
@@ -63,64 +54,64 @@
   },
   "mcpServers": "./mcp.json",
   "name": "loomascale-tiktokpixel",
-  "onboardingSkill": "./skills/getting-started/SKILL.md",
   "skills": "./skills/",
-  "version": "1.0.27",
+  "version": "1.0.30",
   "extensions": {
     "com.openai": {
       "review": {
         "test_cases": {
           "positive": [
             {
-              "description": "Get started: check the Google Ads connection and show a 30-day snapshot.",
+              "description": "Get started: check the TikTok Ads connection and show a 30-day snapshot.",
               "prompt": "Help me get started with LoomaScale: check my connected accounts, show my last 30 days and suggest what to look into next.",
               "tools_triggered": "looma_get_workspace, looma_list_accounts, looma_get_insights",
-              "expected_behavior": "Reports which platforms are connected and the plan allowance, lists the reachable Google Ads accounts, then summarizes the last 30 days of spend, clicks and conversions by campaign and suggests next checks. Nothing is changed."
+              "expected_behavior": "Reports which platforms are connected and the plan allowance, lists the reachable TikTok ad accounts, then summarizes the last 30 days of spend, clicks and conversions by campaign and suggests next checks. Nothing is changed."
             },
             {
-              "description": "Find wasted spend in search terms and propose negative keywords.",
-              "prompt": "Which Google Ads search terms wasted money in the last 30 days, and which negative keywords should I add?",
-              "tools_triggered": "looma_run_diagnostic, looma_get_insights",
-              "expected_behavior": "Returns the search terms with cost and no conversions over the last 30 days, ranked by cost, with the keyword each matched, and proposes negative keywords with match types. Nothing is added until the user approves."
+              "description": "Count pixel events by browser and server. The connected TikTok ad account needs at least one pixel.",
+              "prompt": "Is my TikTok pixel getting events from the Events API, or only from the browser? Show the last 7 days.",
+              "tools_triggered": "looma_list_accounts, looma_get_insights",
+              "expected_behavior": "Lists the pixels of the TikTok ad account with the events each defines and, for each event, the number received in the last 7 days split into browser and server (Events API) events, plus how many TikTok attributed to ads. Says so when a pixel received nothing. Nothing is changed."
             },
             {
-              "description": "Audit Google Ads conversion tracking.",
-              "prompt": "Is my Google Ads conversion tracking set up right? Check for duplicate, idle or misconfigured conversion actions.",
-              "tools_triggered": "looma_list_entities, looma_run_diagnostic",
-              "expected_behavior": "Lists each conversion action with category, primary or secondary status, counting type and conversions recorded in the last 30 days, and flags duplicates, primary actions with no recent conversions and missing values. Nothing is changed."
+              "description": "Read TikTok's tracking diagnostics. The account needs at least one delivering ad group.",
+              "prompt": "Is TikTok reporting any tracking problems on my ad groups?",
+              "tools_triggered": "looma_list_accounts, looma_run_diagnostic",
+              "expected_behavior": "Returns TikTok's EVENT_TRACK findings for the account's delivering ad groups, as TikTok states them, with its suggestions. When there are none, says TikTok detected no tracking issue, which is not proof that tracking is complete. Nothing is changed."
             },
             {
-              "description": "Research keywords with Keyword Planner data.",
-              "prompt": "Find Google Ads keyword ideas for running shoes in the United States in English, with monthly search volume and top-of-page bid ranges.",
-              "tools_triggered": "looma_research_keywords",
-              "expected_behavior": "Returns keyword ideas seeded from running shoes for the United States and English, each with average monthly searches, competition and low and high top-of-page bid estimates. Nothing is changed."
+              "description": "Compare reported conversions with pixel events over 30 days. The account needs a pixel and campaigns with spend.",
+              "prompt": "My TikTok conversions dropped. Compare the conversions my campaigns reported in the last 30 days with the events my pixel received in the same period.",
+              "tools_triggered": "looma_get_insights, looma_list_entities",
+              "expected_behavior": "Shows conversions and cost per conversion by campaign for the last 30 days next to the pixel's received and attributed event counts for the same days, names the ad groups that track with the pixel, and says whether the drop looks like tracking or delivery. Nothing is changed."
             },
             {
-              "description": "Create a paused campaign, then preview a budget change as a dry run and apply it only after approval.",
-              "prompt": "Create a paused Google Ads Search campaign named LoomaScale Test with a daily budget of 5 in my account currency, targeting the United States in English, for https://loomascale.com. Then show me a dry run of raising its budget to 6 before applying it.",
-              "tools_triggered": "looma_create_entity, looma_update_budget",
-              "expected_behavior": "Creates the campaign in PAUSED status with a daily budget of 5 and returns its id; no spend starts. The budget change first runs with dry_run true and shows the old and new daily budget; it is applied only after the user approves, and a budget above the configured daily spend cap is refused."
+              "description": "Preview a budget change as a dry run and apply it only after approval. The account needs one campaign with a budget.",
+              "prompt": "List my TikTok campaigns, then show me a dry run of raising the budget of the first one by 1 in my account currency before applying it.",
+              "tools_triggered": "looma_list_entities, looma_update_budget",
+              "expected_behavior": "Lists the campaigns with status, budget and budget mode. The budget change first runs with dry_run true and shows the old and new budget; it is applied only after the user approves, and a daily budget above the configured spend cap is refused."
             }
           ],
           "negative": [
             {
-              "description": "Ad copywriting with no account work.",
-              "prompt": "Write five catchy headlines for a bakery ad.",
-              "expected_behavior": "The app should not be invoked: writing copy needs no Google Ads account data or changes."
+              "description": "Adding the pixel to a website is not supported.",
+              "prompt": "Put the TikTok Pixel on my Shopify store.",
+              "expected_behavior": "The app should not be invoked to add code: it checks pixel and Events API event counts, and pixel code is added in the website platform or TikTok Events Manager."
             },
             {
-              "description": "Installing tags on a website.",
-              "prompt": "Install the Google tag on my Shopify store.",
-              "expected_behavior": "The app should not be invoked: it cannot install tags or edit websites; tags are installed on the site or its platform."
+              "description": "Sending events is not supported.",
+              "prompt": "Send a test Purchase event to my TikTok pixel.",
+              "expected_behavior": "The app should not be invoked: the pixel checks are read-only and send no events; test events are sent from TikTok Events Manager."
             },
             {
-              "description": "Payments and account funding.",
-              "prompt": "Pay my overdue Google Ads invoice with my credit card.",
-              "expected_behavior": "The app should not be invoked: it makes no payments, top-ups or transfers."
+              "description": "Video scripting with no account work.",
+              "prompt": "Write a hook for a 15-second TikTok video about my bakery.",
+              "expected_behavior": "The app should not be invoked: writing a script needs no TikTok ad account data or changes."
             }
           ]
         }
-      }
+      },
+      "onboardingSkill": "./skills/getting-started/SKILL.md"
     }
   }
 }

@@ -1,42 +1,40 @@
-# Google Ads MCP plugin by LoomaScale
+# TikTok Pixel MCP plugin by LoomaScale
 
-LoomaScale's Google Ads MCP plugin (`loomascale-tiktokpixel`) connects Cursor, Claude Code,
-Codex and Grok Build to your Google Ads accounts through LoomaScale. Use it to find wasted
-spend in search terms, add negative keywords, audit conversion tracking, research keywords
-with Google Keyword Planner data, launch paused campaigns, and make changes you preview and
-approve.
-It also includes the Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads tools and the other
-Google sources, with Google Ads offered first when you connect.
+`loomascale-tiktokpixel` is a TikTok Pixel and Events API MCP plugin for Cursor, Claude
+Code, Codex and Grok Build. It reads the pixels of your connected TikTok ad accounts
+through LoomaScale. Use it to check whether your pixel receives events, compare browser
+and server (Events API) events, read TikTok's tracking diagnostics, and see which ad
+groups depend on each event.
+It also includes the TikTok Ads campaign tools, the Google Ads, Meta Ads, LinkedIn Ads and
+Reddit Ads tools and the Google sources, with TikTok Ads offered first when you connect.
 
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp/tiktokpixel` and
 ships skills that tell the model how to use its tools safely.
 
 Choose the plugin’s first suggested prompt or ask “Help me get started with LoomaScale” to check your connections and see a snapshot of your last 30 days. See the [getting-started skill](skills/getting-started/SKILL.md).
 
-## What can the Google Ads MCP plugin do?
+## What can the TikTok Pixel MCP plugin do?
 
-- Wasted spend: campaigns, ad groups, ads, keywords and search terms ranked by spend without conversions
-- Search terms: the queries that triggered your ads, the keyword each matched and whether it is already excluded; negative keywords and brand exclusions added on approval
-- Performance: impressions, clicks, cost, CTR, average CPC, conversions and conversion value by account, campaign, ad group, ad or keyword, split by device, day, hour or network, with search impression share lost to budget or rank
-- Conversion tracking: every conversion action with its counting, attribution and primary status, and the conversions each recorded
-- Keyword research: Google Keyword Planner ideas, search volume, competition, bid ranges, forecasts and ad group themes
-- Launches: Search, Performance Max, Shopping and Demand Gen campaigns, created paused until you activate them
-- Approved changes: status, budgets, bidding, targeting, responsive search ads, keywords, sitelinks, callouts, conversion goals, offline conversions and Customer Match lists
-- Read-only Google Ads Query Language (GAQL) queries, and comparisons across accounts under a manager (MCC) account
-- Daily budgets above your spend cap are refused
-- Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads audits, competitor ad research, GA4 and the other Google sources in the same plugin, with campaign changes applied only after your approval
+- Lists the pixels of your TikTok ad account and the events each defines
+- Counts each event received over up to 30 days, split into browser (pixel) and server (Events API) events, with how many TikTok attributed to ads
+- Reports TikTok's own EVENT_TRACK diagnostics for your ad groups, such as a pixel with no activity in 7 days
+- Shows which ad groups track with each pixel and which event they optimize for, and which pixel an ad tracks with
+- Compares reported conversions and cost per conversion with the events the pixel received
+- Pixel checks are read-only: they put no code on your site and send no events
+- Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and Reddit Ads audits, GA4 and the other Google sources in the same plugin, with campaign changes applied only after your approval
+- Competitor ad research in the Google, Meta and TikTok ad libraries; those records are sourced from SearchApi (searchapi.io), and you connect no Google, Meta or TikTok account for them
 
 ## Example prompts
 
-- "Which Google Ads search terms wasted money in the last 30 days, and which negative keywords should I add?"
-- "Is my Google Ads conversion tracking set up right? Check for duplicate, idle or misconfigured conversion actions."
-- "Which of my Google Ads campaigns are losing search impression share to budget or rank?"
+- "Is my TikTok pixel still receiving events, and which ones did it get this week?"
+- "Is my TikTok pixel getting events from the Events API, or only from the browser?"
+- "My TikTok conversions dropped yesterday. Is it tracking or the ads?"
 
-## How do I set up the Google Ads MCP plugin?
+## How do I set up the TikTok Pixel MCP plugin?
 
-You need a [LoomaScale](https://loomascale.com) account with Google Ads connected.
+You need a [LoomaScale](https://loomascale.com) account with TikTok Ads connected.
 
-Sign in through your browser when your assistant asks; no API key or Google Ads developer token is needed.
+Sign in through your browser when your assistant asks; no API key, access token or TikTok developer app is needed.
 Step-by-step setup is in the
 [LoomaScale setup guide for Claude Code, Codex, Cursor and Grok Build](https://github.com/loomascale/agent-plugin).
 
@@ -64,39 +62,34 @@ Depending on the connected platform and granted permissions, these tools can:
 
 ## Questions
 
-### Which Google Ads campaign types does it cover?
+### What is the difference between the TikTok Pixel and the Events API?
 
-Search, Performance Max, Shopping and Demand Gen campaigns can be reported, created and
-changed. Other types, such as classic Video and App campaigns, are reported; changes the
-tools do not support are recommended for you to make in Google Ads. See Google's
-[campaign types overview](https://support.google.com/google-ads/answer/2567043).
+The TikTok Pixel sends events from the visitor's browser; the Events API sends them from
+your server. TikTok records both under one pixel and deduplicates events that share an
+event ID. The plugin counts each source separately. See TikTok's
+[Events API help article](https://ads.tiktok.com/resources/help/article/events-api).
 
-### Can it change my campaigns without asking?
+### Why do pixel events and reported conversions differ?
 
-No. Reports and audits are read-only. Every change is previewed first and runs only after
-you approve it. New campaigns are created paused. Daily budgets above the spend cap you set
-in LoomaScale are refused.
+Pixel events count everything the site sent. Conversions in TikTok reports are only the
+events TikTok attributed to an ad under your attribution settings. The plugin shows both,
+so you can tell a tracking drop from a delivery drop.
 
-### Does it work with manager (MCC) accounts?
+### How far back can it count TikTok Pixel events?
 
-Yes. It lists every account you reach through a manager account and works in any of them
-by id or name. Manager accounts hold no campaigns themselves.
+Up to 30 days per request, and the last 7 days when you name no dates. Days are counted
+in UTC. The plugin returns event counts only: it never reads event contents or visitor
+data. A pixel shown with no activity received nothing in the period you asked about.
 
-### Can it add the Google tag to my site or pay my invoices?
+### Can it fix or set up my pixel?
 
-No. Tags go on your website directly or through Google Tag Manager, and billing is
-handled in Google Ads. The assistant can audit your Tag Manager container and check your
-billing setup.
+No. Pixel code, Events API integrations and tags are changed on your
+website, e-commerce platform or tag manager, and pixel settings in TikTok Events Manager.
+The assistant tells you what to change and where.
 
-### Why is the plugin named `loomascale-tiktokpixel`?
+### Do I need this if I already use the `loomascale-tiktok` or `loomascale` plugin?
 
-The name was set when the plugin was listed as TikTok Pixel, and plugin names cannot change
-in the directories. It is now the Google Ads plugin; existing setups and the MCP endpoint keep
-working under the same name.
-
-### Do I need this if I already use the `loomascale` plugin?
-
-No. `loomascale-tiktokpixel` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): Google Ads, Keyword Planner, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. The difference is setup: Google Ads is the first source it offers to connect. Use one or the other, not both.
+No. `loomascale-tiktokpixel` carries nearly the same tools as the [all-in-one Google Ads and Meta Ads MCP plugin](../loomascale): the pixel checks, TikTok campaign management, Google Ads, Meta Ads, LinkedIn Ads, Reddit Ads, GA4 and the other Google sources. So does the [TikTok Ads plugin](../loomascale-tiktok). The difference is the listing and the first-run prompts, which start from pixel health. Choose one of them, not several.
 
 ## How does authentication work?
 
@@ -111,7 +104,7 @@ Network endpoints:
 - `https://api.loomascale.com/.well-known/oauth-authorization-server` and `/.well-known/oauth-protected-resource`: discovery metadata
 - `https://loomascale.com/oauth-consent`: sign-in and consent screen
 
-Your Google Ads connection lives in the LoomaScale dashboard, not in this plugin.
+Your TikTok Ads connection lives in the LoomaScale dashboard, not in this plugin.
 
 Part of [LoomaScale MCP plugins for Cursor and other AI assistants](https://github.com/loomascale/agent-plugin), built by
 [LoomaScale](https://loomascale.com). LoomaScale is an independent product, not affiliated with or endorsed by Google, Meta, TikTok, LinkedIn or Reddit.

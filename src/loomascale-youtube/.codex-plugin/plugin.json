@@ -53,7 +53,11 @@
   },
   "mcpServers": "./mcp.json",
   "name": "loomascale-youtube",
-  "onboardingSkill": "./skills/getting-started/SKILL.md",
   "skills": "./skills/",
-  "version": "1.0.27"
+  "version": "1.0.30",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/getting-started/SKILL.md"
+    }
+  }
 }

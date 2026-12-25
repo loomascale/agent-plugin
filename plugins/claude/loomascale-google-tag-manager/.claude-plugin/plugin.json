@@ -2,7 +2,7 @@
   "name": "loomascale-google-tag-manager",
   "icon": "./.claude-plugin/icon.png",
   "displayName": "Google Tag Manager by LoomaScale",
-  "version": "1.0.2",
+  "version": "1.0.5",
   "description": "Audit and edit Google Tag Manager (GTM) in Claude with LoomaScale: paused tags, missing triggers, duplicate Google tags and consent settings, with GA4 and Google Ads tags edited in a workspace and published only after you confirm. The same connection also reads and, after your approval, changes Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads, Reddit Ads, Microsoft Ads, GA4, Search Console, Tag Manager, Merchant Center and Business Profile. After your approval its tools can send conversions and customer lists, publish, delete, change ad spend, and change Search Console, Merchant Center and GA4 access.",
   "author": {
     "name": "LoomaScale",

@@ -49,9 +49,8 @@
   },
   "mcpServers": "./mcp.json",
   "name": "loomascale-msads",
-  "onboardingSkill": "./skills/getting-started-msads/SKILL.md",
   "skills": "./skills/",
-  "version": "1.0.27",
+  "version": "1.0.30",
   "extensions": {
     "com.openai": {
       "review": {
@@ -106,7 +105,8 @@
             }
           ]
         }
-      }
+      },
+      "onboardingSkill": "./skills/getting-started-msads/SKILL.md"
     }
   }
 }

@@ -44,9 +44,8 @@
   },
   "mcpServers": "./mcp.json",
   "name": "loomascale-linkedin",
-  "onboardingSkill": "./skills/getting-started-linkedin/SKILL.md",
   "skills": "./skills/",
-  "version": "1.0.26",
+  "version": "1.0.29",
   "extensions": {
     "com.openai": {
       "review": {
@@ -101,7 +100,8 @@
             }
           ]
         }
-      }
+      },
+      "onboardingSkill": "./skills/getting-started-linkedin/SKILL.md"
     }
   }
 }

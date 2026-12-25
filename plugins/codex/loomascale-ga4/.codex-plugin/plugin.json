@@ -67,7 +67,11 @@
   },
   "mcpServers": "./mcp.json",
   "name": "loomascale-ga4",
-  "onboardingSkill": "./skills/getting-started/SKILL.md",
   "skills": "./skills/",
-  "version": "1.0.37"
+  "version": "1.0.40",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/getting-started/SKILL.md"
+    }
+  }
 }

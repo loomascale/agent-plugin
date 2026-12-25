@@ -27,7 +27,7 @@
     "google search console"
   ],
   "interface": {
-    "displayName": "Google Tag Manager | LoomaS",
+    "displayName": "Google Tag Manager | Looma",
     "shortDescription": "Audit GTM conversion tracking",
     "developerName": "LoomaScale",
     "composerIcon": "./assets/icon.png",
@@ -61,7 +61,11 @@
   },
   "mcpServers": "./mcp.json",
   "name": "loomascale-gtm",
-  "onboardingSkill": "./skills/getting-started/SKILL.md",
   "skills": "./skills/",
-  "version": "1.0.30"
+  "version": "1.0.33",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/getting-started/SKILL.md"
+    }
+  }
 }

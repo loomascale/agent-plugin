@@ -13,7 +13,7 @@ Google reviews and approved listing updates.
 The plugin connects your AI assistant to the LoomaScale MCP server at `https://api.loomascale.com/mcp` and
 ships skills that tell the model how to use its tools safely.
 
-## What can I do with LoomaScale in Cursor?
+## What can I do with LoomaScale?
 
 - Audit Google Ads campaigns, search terms and conversion tracking; find wasted spend and negative keywords with [waste-audit](skills/waste-audit/SKILL.md)
 - Manage Google Ads Search, Shopping and Performance Max campaigns, ads, keywords, bids and budgets after approval
@@ -148,7 +148,7 @@ Google Ads and Meta Ads campaigns start paused.
 
 ### Which plugin should I use: this one or a single-integration plugin?
 
-Choose `loomascale` if you work across ads and analytics: it covers every integration on one connection. The single-integration plugins ([Meta Ads](../loomascale-meta), [Meta Pixel](../loomascale-metapixel), [TikTok Ads](../loomascale-tiktok), [Google Ads](../loomascale-tiktokpixel), [LinkedIn Ads](../loomascale-linkedin), [Reddit Ads](../loomascale-reddit), [Google Ads Keyword Planner](../loomascale-keywords), [Google and Meta Ad Library](../loomascale-adlibrary), [YouTube Ads](../loomascale-youtube), [Google Analytics 4](../loomascale-ga4), [Google Tag Manager](../loomascale-gtm), [Google Search Console](../loomascale-gsc), [SEO](../loomascale-seo), [Google Merchant Center](../loomascale-gmc), [Google Business Profile](../loomascale-gbp), [Microsoft Ads](../loomascale-msads)) are listed under one product. Meta Ads, Meta Pixel, LinkedIn Ads, SEO and Microsoft Ads expose only that product's tools, which keeps the model focused. Google Ads, TikTok Ads, Google Ads Keyword Planner, Ad Library, YouTube Ads, Google Analytics 4, Google Tag Manager, Google Search Console, Google Merchant Center, Google Business Profile and Reddit Ads carry the full LoomaScale toolset, including the write tools listed above.
+Choose `loomascale` if you work across ads and analytics: it covers every integration on one connection. The single-integration plugins ([Meta Ads](../loomascale-meta), [Meta Pixel](../loomascale-metapixel), [TikTok Ads](../loomascale-tiktok), [TikTok Pixel](../loomascale-tiktokpixel), [LinkedIn Ads](../loomascale-linkedin), [Reddit Ads](../loomascale-reddit), [Google Ads Keyword Planner](../loomascale-keywords), [Google and Meta Ad Library](../loomascale-adlibrary), [YouTube Ads](../loomascale-youtube), [Google Analytics 4](../loomascale-ga4), [Google Tag Manager](../loomascale-gtm), [Google Search Console](../loomascale-gsc), [SEO](../loomascale-seo), [Google Merchant Center](../loomascale-gmc), [Google Business Profile](../loomascale-gbp), [Microsoft Ads](../loomascale-msads)) are listed under one product. Meta Ads, Meta Pixel, LinkedIn Ads, SEO and Microsoft Ads expose only that product's tools, which keeps the model focused. Google Ads, TikTok Ads, Google Ads Keyword Planner, Ad Library, YouTube Ads, Google Analytics 4, Google Tag Manager, Google Search Console, Google Merchant Center, Google Business Profile and Reddit Ads carry the full LoomaScale toolset, including the write tools listed above.
 
 ## How does authentication work?
 

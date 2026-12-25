@@ -52,9 +52,8 @@
   },
   "mcpServers": "./mcp.json",
   "name": "loomascale-meta",
-  "onboardingSkill": "./skills/getting-started-meta/SKILL.md",
   "skills": "./skills/",
-  "version": "1.0.28",
+  "version": "1.0.31",
   "extensions": {
     "com.openai": {
       "review": {
@@ -109,7 +108,8 @@
             }
           ]
         }
-      }
+      },
+      "onboardingSkill": "./skills/getting-started-meta/SKILL.md"
     }
   }
 }
