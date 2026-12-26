@@ -1,4 +1,4 @@
-.PHONY: generate check zip bump
+.PHONY: generate check zip bump mirrors
 
 # Write plugins/<store>/<plugin>/ and .agents/plugins/marketplace.json from src/ (scripts/generate.mjs).
 generate:
@@ -16,3 +16,8 @@ zip: generate
 # Bump the patch version of every source manifest and marketplace entry, then regenerate.
 bump:
 	node scripts/bump-patch.mjs
+
+# Export each focused Grok plugin to dist/mirrors/<plugin>/, the content of its own GitHub repo.
+# To publish them: node scripts/export-mirrors.mjs --push [plugin...]
+mirrors: generate
+	node scripts/export-mirrors.mjs

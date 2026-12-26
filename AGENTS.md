@@ -15,6 +15,9 @@ folder gets the plugin's one source image at the path its `icon` names, and no o
   `generate.mjs`): the published Claude directory listing "Ads & Marketing Insights by LoomaScale"
   reads that fixed path, and without it every push fails with "No files at the plugin path".
   Never remove it.
+- `github.com/loomascale/loomascale-*` are generated copies of `plugins/grok/loomascale-*`, one
+  repo each, because grok-build.directory allows one listing per repo. Never edit them; after a
+  release run `node scripts/export-mirrors.mjs --push`.
 - Marketplaces point at their own client's folders: `.claude-plugin/marketplace.json` at
   `./plugins/claude/<name>`, `.cursor-plugin/marketplace.json` at `./plugins/cursor/<name>`.
 - A file a new client needs goes into `src/<name>/` and the client's entry in `STORES` in
